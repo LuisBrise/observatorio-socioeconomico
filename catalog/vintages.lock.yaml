@@ -56,10 +56,10 @@ datasets:
     source_declared_version: null
     validation_status: ok
   wb_wdi:
-    vintage: 2026-10-12T190704Z
-    content_sha256: b76e3064eccccc14ecbb387840681ccc4cc97755ef8886162b810cd8692b5006
-    retrieved_at: '2026-10-12T19:07:04Z'
-    source_declared_version: '2026-10-08'
+    vintage: 2026-11-16T194004Z
+    content_sha256: f6ec60eaf00a14aa578d92415a54570176a90a3e768459212bae59601ae2b537
+    retrieved_at: '2026-11-16T19:40:04Z'
+    source_declared_version: '2026-11-11'
     validation_status: ok
   wid:
     vintage: 2026-10-06T233603Z
