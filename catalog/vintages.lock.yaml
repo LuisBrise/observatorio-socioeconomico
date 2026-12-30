@@ -91,6 +91,12 @@ datasets:
     retrieved_at: '2026-12-30T02:38:03Z'
     source_declared_version: '2026-11-30'
     validation_status: ok
+  vdem:
+    vintage: 2026-12-30T065027Z
+    content_sha256: 120c422bd90551b272955bccbf598b9051712a16ccca7845b0a4108dcb364421
+    retrieved_at: '2026-12-30T06:50:27Z'
+    source_declared_version: '16.0'
+    validation_status: ok
   wb_pip:
     vintage: 2026-10-06T233505Z
     content_sha256: 25370ffe53d396fc33bd25ed0515f860c6643a810fd91461f3a7a975855371d7

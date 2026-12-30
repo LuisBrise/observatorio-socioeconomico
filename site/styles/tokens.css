@@ -77,3 +77,13 @@
 .obs-tabla table { border-collapse: collapse; font-size: .82rem; font-variant-numeric: tabular-nums; margin: .5rem 0; }
 .obs-tabla th, .obs-tabla td { padding: .25rem .8rem .25rem 0; text-align: left; border-bottom: 1px solid var(--obs-grid); }
 .obs-tabla .num { text-align: right; white-space: nowrap; }
+/* En el teléfono, cada fila es una tarjeta: ninguna columna queda fuera de la vista. */
+@media (max-width: 600px) {
+  .obs-apilable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .obs-apilable table, .obs-apilable tbody, .obs-apilable tr { display: block; width: 100%; }
+  .obs-apilable tr { padding: .6rem 0; border-bottom: 1px solid var(--obs-grid); }
+  .obs-apilable td { display: grid; grid-template-columns: 7.5rem 1fr; gap: .6rem; padding: .15rem 0; border: 0; }
+  .obs-apilable td::before { content: attr(data-titulo); color: var(--obs-ink-2, inherit); }
+  .obs-apilable td:first-child { display: block; font-weight: 600; }
+  .obs-apilable td:first-child::before { content: none; }
+}

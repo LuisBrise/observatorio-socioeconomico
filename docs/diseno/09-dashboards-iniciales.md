@@ -126,8 +126,8 @@ Latina y en México desde 1978, según distintas fuentes, y con qué grado de ce
 |---|---|---|---|---|
 | 3.1 | Trayectorias por país | ***Small multiples*** (un panel por país de ALC) del índice de democracia electoral de V-Dem con **banda de intervalo de credibilidad**; México primero y resaltado | La forma de cada trayectoria y el ancho de su incertidumbre | Qué mide el índice; escala 0–1; intervalos |
 | 3.2 | Componentes en México | ***Small multiples*** de 6–8 componentes de V-Dem con eventos anotados (alternancias, reformas, cambios institucionales) | Qué componentes se mueven y cuáles no | Los eventos son contexto, no causas |
-| 3.3 | Acuerdo entre fuentes | **Paneles por país** con V-Dem, Freedom House e IDEA en escala común (percentil mundial), con la región de desacuerdo sombreada | Dónde coinciden y dónde divergen | Conceptos y escalas distintos; IDEA usa insumos parcialmente comunes con V-Dem |
-| 3.4 | Mapa regional | **Mapa** de ALC con el cambio en 10 años (escala divergente con 0 como centro) + tabla de clasificación de régimen | El patrón geográfico del cambio | El cambio en 10 años depende del año de inicio: ventana fija por regla |
+| 3.3 | Acuerdo entre fuentes (implementado solo para México, como tabla con cifras citadas; ver D-036) | **Paneles por país** con V-Dem, Freedom House e IDEA en escala común (percentil mundial), con la región de desacuerdo sombreada | Dónde coinciden y dónde divergen | Conceptos y escalas distintos; IDEA usa insumos parcialmente comunes con V-Dem |
+| 3.4 | Mapa regional (implementado como gráfica de cambio con márgenes; ver D-035) | **Mapa** de ALC con el cambio en 10 años (escala divergente con 0 como centro) + tabla de clasificación de régimen | El patrón geográfico del cambio | El cambio en 10 años depende del año de inicio: ventana fija por regla |
 | 3.5 | El debate | **Recuadro** con los argumentos de Little y Meng (2024) y la respuesta de Knutsen et al. (2024), atribuidos, con la evidencia de cada parte | — | Es un debate académico abierto |
 
 **Advertencias anticipadas:** son juicios expertos; las versiones nuevas revisan años

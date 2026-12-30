@@ -1,0 +1,25 @@
+# México en International IDEA y Freedom House, para compararlo con V-Dem (dashboard D3).
+# 2016 es el primer año con página pública de México en el sitio actual de Freedom House (edición 2017).
+anio_inicio: "2016"
+anio_fin: "2025"
+citas:
+  - fuente: International IDEA
+    url: https://www.idea.int/democracytracker/gsod-indices
+    mide: "Representación: elecciones creíbles, sufragio, partidos libres, gobierno electo, Congreso y democracia local (0 a 1)"
+    escala: 1
+    inicio: {valor: 0.607, bajo: 0.570, alto: 0.644}
+    fin: {valor: 0.550, bajo: 0.511, alto: 0.590}
+    descripcion: "Lugar 83 de 173 países en representación"
+    referencia: "The Global State of Democracy Indices, 1975–2025, v. 10 (2026), variable representation_est; límites de 68 %."
+    archivo_sha256: f3dd093861549fb438142c10a554dcee7036366ae6d569c01b5c9f3c473d2f35
+    consultado: 2026-12-30
+  - fuente: Freedom House
+    url: https://freedomhouse.org/country/mexico/freedom-world/2026
+    url_inicio: https://freedomhouse.org/country/mexico/freedom-world/2017
+    mide: "Derechos políticos y libertades civiles (0 a 100)"
+    escala: 100
+    inicio: {valor: 65}
+    fin: {valor: 58}
+    descripcion: "«Parcialmente libre»; lo describe como democracia electoral desde 2000"
+    referencia: "Freedom in the World, ediciones 2017 (cubre 2016) y 2026 (cubre 2025), página de México. No publica margen de incertidumbre."
+    consultado: 2026-12-30

@@ -72,7 +72,12 @@
 - id: pol
   nombre: Política y gobierno
   subdimensiones:
-    - {id: pol.democracia, nombre: Calidad democrática}
+    - id: pol.democracia
+      nombre: Calidad democrática
+      conceptos:
+        - {id: pol.democracia.indices, nombre: Índices de democracia}
+        - {id: pol.democracia.componentes, nombre: Componentes de la democracia}
+        - {id: pol.democracia.regimen, nombre: Clasificación de régimen}
     - {id: pol.elecciones, nombre: Elecciones y competencia}
     - {id: pol.representacion, nombre: Representación}
     - {id: pol.opinion, nombre: Opinión pública}

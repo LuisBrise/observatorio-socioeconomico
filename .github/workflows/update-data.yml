@@ -76,6 +76,12 @@ jobs:
             true-*|*-04|*-05|*-10|*-11) scripts/actualizar.sh fmi_weo ;;
             *) echo "fmi_weo: fuera de los meses de publicación, no se consulta" | tee -a run.log ;;
           esac
+      - name: Descargar y validar V-Dem (una versión nueva cada marzo)
+        run: |
+          case "$COMPLETO-$(date -u +%m)" in
+            true-*|*-03|*-04|*-05) scripts/actualizar.sh vdem ;;
+            *) echo "vdem: fuera de los meses de publicación, no se consulta" | tee -a run.log ;;
+          esac
       - name: Descargar y validar ONU WPP (revisiones bienales, publicadas en julio)
         run: |
           case "$COMPLETO-$(date -u +%m)" in

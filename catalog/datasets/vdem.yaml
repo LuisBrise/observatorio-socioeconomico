@@ -1,0 +1,69 @@
+id: vdem
+nombre: V-Dem, país-año (versión 16)
+fuente: vdem
+conector: vdem
+url: https://www.v-dem.net/data/the-v-dem-dataset/
+acceso:
+  metodo: descarga_masiva
+  endpoint: https://raw.githubusercontent.com/vdeminstitute/vdemdata/HEAD/data/vdem.RData
+  credenciales: ninguna
+  formato: RData (paquete oficial vdemdata del Instituto V-Dem)
+licencia:
+  nombre: CC BY-SA 4.0
+  url: https://www.v-dem.net/data/the-v-dem-dataset/
+  redistribucion: permitida_con_atribucion
+cobertura:
+  geografica: 179 países y territorios en 2025; no incluye Antigua y Barbuda, Bahamas, Belice, Dominica, Granada, San Cristóbal
+    y Nieves, Santa Lucía ni San Vicente y las Granadinas
+  temporal: 1789–2025 en la fuente; aquí, desde 1970
+  poblacion: Regímenes políticos nacionales
+frecuencia: anual
+rezago_tipico_dias: 80
+calendario: Una versión nueva cada año, en marzo.
+metodologia: https://www.v-dem.net/about/v-dem-project/methodology/
+revisiones: >
+  Cada versión recalcula toda la historia con nuevos codificadores y un modelo de medición actualizado: los valores de
+  años pasados cambian. No se deben comparar valores de versiones distintas.
+limitaciones: >
+  Juicios de expertos agregados con un modelo estadístico, no conteos. Los límites (codelow, codehigh) son
+  intervalos de credibilidad de 68 %, más estrechos que uno de 95 %. Los aspectos ligados a una elección solo se evalúan
+  en años electorales. V-Dem codifica por separado Cisjordania y Gaza, Somalilandia y Zanzíbar, y Estados
+  que ya no existen (Alemania Oriental, Vietnam del Sur, Yemen del Sur): se conservan como unidades propias de la
+  fuente y no se usan en grupos de países.
+archivos:
+  - https://raw.githubusercontent.com/vdeminstitute/vdemdata/HEAD/DESCRIPTION
+  - https://raw.githubusercontent.com/vdeminstitute/vdemdata/HEAD/data/vdem.RData
+series:
+  - {codigo: v2x_polyarchy, indicador: pol.democracia.indices.electoral, unidad: índice (0-1), origen: vdem}
+  - {codigo: v2x_polyarchy_codelow, indicador: pol.democracia.indices.electoral, unidad: índice (0-1), origen: vdem, variante: inferior_68}
+  - {codigo: v2x_polyarchy_codehigh, indicador: pol.democracia.indices.electoral, unidad: índice (0-1), origen: vdem, variante: superior_68}
+  - {codigo: v2x_libdem, indicador: pol.democracia.indices.liberal, unidad: índice (0-1), origen: vdem}
+  - {codigo: v2x_libdem_codelow, indicador: pol.democracia.indices.liberal, unidad: índice (0-1), origen: vdem, variante: inferior_68}
+  - {codigo: v2x_libdem_codehigh, indicador: pol.democracia.indices.liberal, unidad: índice (0-1), origen: vdem, variante: superior_68}
+  - {codigo: v2xel_frefair, indicador: pol.democracia.componentes.elecciones_limpias, unidad: índice (0-1), origen: vdem}
+  - {codigo: v2xel_frefair_codelow, indicador: pol.democracia.componentes.elecciones_limpias, unidad: índice (0-1), origen: vdem, variante: inferior_68}
+  - {codigo: v2xel_frefair_codehigh, indicador: pol.democracia.componentes.elecciones_limpias, unidad: índice (0-1), origen: vdem, variante: superior_68}
+  - {codigo: v2x_frassoc_thick, indicador: pol.democracia.componentes.libertad_asociacion, unidad: índice (0-1), origen: vdem}
+  - {codigo: v2x_frassoc_thick_codelow, indicador: pol.democracia.componentes.libertad_asociacion, unidad: índice (0-1), origen: vdem, variante: inferior_68}
+  - {codigo: v2x_frassoc_thick_codehigh, indicador: pol.democracia.componentes.libertad_asociacion, unidad: índice (0-1), origen: vdem, variante: superior_68}
+  - {codigo: v2x_freexp_altinf, indicador: pol.democracia.componentes.libertad_expresion, unidad: índice (0-1), origen: vdem}
+  - {codigo: v2x_freexp_altinf_codelow, indicador: pol.democracia.componentes.libertad_expresion, unidad: índice (0-1), origen: vdem, variante: inferior_68}
+  - {codigo: v2x_freexp_altinf_codehigh, indicador: pol.democracia.componentes.libertad_expresion, unidad: índice (0-1), origen: vdem, variante: superior_68}
+  - {codigo: v2xcl_rol, indicador: pol.democracia.componentes.igualdad_ley, unidad: índice (0-1), origen: vdem}
+  - {codigo: v2xcl_rol_codelow, indicador: pol.democracia.componentes.igualdad_ley, unidad: índice (0-1), origen: vdem, variante: inferior_68}
+  - {codigo: v2xcl_rol_codehigh, indicador: pol.democracia.componentes.igualdad_ley, unidad: índice (0-1), origen: vdem, variante: superior_68}
+  - {codigo: v2x_jucon, indicador: pol.democracia.componentes.control_judicial, unidad: índice (0-1), origen: vdem}
+  - {codigo: v2x_jucon_codelow, indicador: pol.democracia.componentes.control_judicial, unidad: índice (0-1), origen: vdem, variante: inferior_68}
+  - {codigo: v2x_jucon_codehigh, indicador: pol.democracia.componentes.control_judicial, unidad: índice (0-1), origen: vdem, variante: superior_68}
+  - {codigo: v2xlg_legcon, indicador: pol.democracia.componentes.control_legislativo, unidad: índice (0-1), origen: vdem}
+  - {codigo: v2xlg_legcon_codelow, indicador: pol.democracia.componentes.control_legislativo, unidad: índice (0-1), origen: vdem, variante: inferior_68}
+  - {codigo: v2xlg_legcon_codehigh, indicador: pol.democracia.componentes.control_legislativo, unidad: índice (0-1), origen: vdem, variante: superior_68}
+  - {codigo: v2x_suffr, indicador: pol.democracia.componentes.sufragio, unidad: índice (0-1), origen: vdem}
+  - {codigo: v2x_elecoff, indicador: pol.democracia.componentes.cargos_electos, unidad: índice (0-1), origen: vdem}
+  - {codigo: v2x_regime, indicador: pol.democracia.regimen.clase, unidad: categoría (0-3), origen: vdem}
+  - {codigo: v2x_regime_amb, indicador: pol.democracia.regimen.clase_con_incertidumbre, unidad: categoría (0-9), origen: vdem}
+umbrales:
+  revision_advertencia_pct: 5.0
+  revision_advertencia_share: 0.25
+  caida_cobertura_pct: 2.0
+fecha_alta: 2026-12-30

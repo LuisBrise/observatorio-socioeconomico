@@ -1,0 +1,130 @@
+---
+title: "Democracia e instituciones"
+subtitle: "¿Cómo han evolucionado la democracia y las instituciones en México y América Latina desde 1978, y con qué grado de certeza?"
+---
+
+::: {.callout-note appearance="minimal"}
+**Estado: en construcción.** Las gráficas usan V-Dem; para México se comparan con International IDEA y Freedom
+House, que describen al país de otra manera. Sigue esa comparación para toda la región, si las fuentes autorizan
+usar sus bases completas.
+:::
+
+```{ojs}
+//| echo: false
+import { createCharts, themeTokens } from "../../components/charts.js"
+charts = createCharts({ Plot, document })
+tokens = themeTokens(Generators)
+// OJS exige rutas literales en FileAttachment: una celda por archivo.
+tra = FileAttachment("../../data/d3/trayectorias/data.json").json().catch(() => null)
+traProv = FileAttachment("../../data/d3/trayectorias/provenance.json").json().catch(() => null)
+cmp = FileAttachment("../../data/d3/componentes-mex/data.json").json().catch(() => null)
+cmpProv = FileAttachment("../../data/d3/componentes-mex/provenance.json").json().catch(() => null)
+cam = FileAttachment("../../data/d3/cambio-alc/data.json").json().catch(() => null)
+fue = FileAttachment("../../data/d3/fuentes-mex/data.json").json().catch(() => null)
+fueProv = FileAttachment("../../data/d3/fuentes-mex/provenance.json").json().catch(() => null)
+camProv = FileAttachment("../../data/d3/cambio-alc/provenance.json").json().catch(() => null)
+```
+
+## ¿Qué se mide?
+
+[DATO]{.obs-tag} La democracia no se puede contar como los empleos o las exportaciones. V-Dem, un instituto de la
+Universidad de Gotemburgo, pregunta a expertos de todo el mundo por aspectos concretos (fraude electoral,
+censura, independencia de los jueces) y combina sus respuestas con un modelo estadístico.
+
+- El resultado va de **0 a 1**: qué tan cerca está un país del ideal que V-Dem define, no una calificación escolar.
+- Cada valor trae un **margen de incertidumbre**, porque los expertos no siempre coinciden.
+- No es una encuesta: no dice qué opina la población de su democracia.
+
+```{ojs}
+//| echo: false
+cam === null ? html`` : charts.fraseDemocracia(cam)
+```
+
+## ¿Coinciden otras fuentes?
+
+[ANÁLISIS]{.obs-tag} V-Dem no es la única fuente. Esta tabla pone a México según tres organizaciones que miden
+conceptos parecidos con métodos distintos.
+
+```{ojs}
+//| echo: false
+fue === null ? html`` : charts.fraseFuentes(fue)
+```
+
+```{ojs}
+//| echo: false
+fue === null ? html`<p class="obs-sub">Datos pendientes de publicación.</p>` : html`<div class="obs-chart">
+  ${charts.tablaFuentes(fue)}
+  ${charts.procedencia(fueProv)}
+  ${charts.advertencias(fueProv)}
+</div>`
+```
+
+## Trayectorias por país
+
+[ANÁLISIS]{.obs-tag} El **índice de democracia electoral** combina sufragio, cargos electos, elecciones limpias y
+libertades de asociación y de expresión. México aparece primero; los demás países, en orden alfabético y con la
+misma escala.
+
+```{ojs}
+//| echo: false
+tra === null ? html`<p class="obs-sub">Datos pendientes de publicación.</p>` : html`<div class="obs-chart">
+  ${charts.panelesIntervalo(tra, { tokens, width, compacto: true })}
+  ${charts.procedencia(traProv, { csv: [["series (CSV)", "../../data/d3/trayectorias/series.csv"]] })}
+  ${charts.advertencias(traProv)}
+</div>`
+```
+
+## Qué componentes se mueven en México
+
+[ANÁLISIS]{.obs-tag} El índice general puede esconder movimientos distintos. Estos seis componentes separan las
+elecciones, las libertades y los límites al poder del Ejecutivo, con la mediana de la región como referencia.
+
+```{ojs}
+//| echo: false
+cmp === null ? html`<p class="obs-sub">Datos pendientes de publicación.</p>` : html`<div class="obs-chart">
+  ${charts.panelesIntervalo(cmp, { tokens, width, referencia: "Mediana de la región" })}
+  ${charts.procedencia(cmpProv, { csv: [["series (CSV)", "../../data/d3/componentes-mex/series.csv"]] })}
+  ${charts.advertencias(cmpProv)}
+</div>`
+```
+
+## Qué países cambiaron en diez años
+
+[ANÁLISIS]{.obs-tag} Comparar dos años solo tiene sentido si la diferencia es mayor que la incertidumbre de cada uno.
+La gráfica separa los países donde los dos márgenes no se tocan de aquellos donde el cambio no es concluyente.
+
+```{ojs}
+//| echo: false
+cam === null ? html`<p class="obs-sub">Datos pendientes de publicación.</p>` : html`<div class="obs-chart">
+  ${charts.cambioIntervalos(cam, { tokens, width })}
+  ${charts.procedencia(camProv, { csv: [["valores y clasificación por país (CSV)", "../../data/d3/cambio-alc/filas.csv"]] })}
+  ${charts.advertencias(camProv)}
+</div>`
+```
+
+## El debate sobre cómo se mide
+
+[INTERPRETACIÓN]{.obs-tag} Que la democracia haya retrocedido en el mundo en la última década es una conclusión
+discutida entre especialistas. Estas son dos posturas publicadas en la misma revista académica en 2024:
+
+- **Los juicios de expertos podrían exagerar el retroceso.**
+  [Little y Meng (2024)](https://doi.org/10.1017/S104909652300063X) usan indicadores objetivos, como los resultados
+  electorales de quienes gobiernan, y encuentran poco retroceso mundial. Plantean que parte del deterioro que
+  reportan los expertos puede deberse a un clima de opinión pesimista. Reconocen que podría haber retrocesos que solo
+  un juicio experto detecte.
+- **Los indicadores objetivos dejan fuera lo importante.**
+  [Knutsen y colegas (2024)](https://doi.org/10.1017/S104909652300077X), del equipo de V-Dem, responden que la
+  conclusión depende de cómo se define la democracia. Defienden un concepto amplio, que incluya la calidad de las
+  elecciones, las libertades y el espacio de la oposición, y presentan pruebas contra un sesgo sistemático de sus
+  expertos.
+
+El debate trata del promedio mundial: no resuelve por sí solo qué pasó en un país en particular. El observatorio no
+toma partido; por eso muestra la incertidumbre y las otras fuentes.
+
+## Licencia de estos datos
+
+Los datos y gráficas de esta página derivados de V-Dem se comparten con su misma licencia,
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es): puedes usarlos y adaptarlos si citas la
+fuente y compartes el resultado con la misma licencia. Cita: Coppedge, M., Gerring, J., Knutsen, C. H., Lindberg, S.
+I., Teorell, J. y otros (2026), *V-Dem Country-Year Dataset v16*, Varieties of Democracy Project,
+[doi.org/10.23696/vdemds26](https://doi.org/10.23696/vdemds26).

@@ -17,6 +17,8 @@ website:
         text: México en el largo plazo
       - href: dashboards/d2-pulso/index.qmd
         text: Pulso de México
+      - href: dashboards/d3-democracia/index.qmd
+        text: Democracia
       - href: dashboards/d4-violencia/index.qmd
         text: Violencia letal
       - href: metodologia/index.qmd

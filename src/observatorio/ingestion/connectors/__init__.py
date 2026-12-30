@@ -12,6 +12,7 @@ from observatorio.ingestion.connectors.inegi_tabulados import INEGITabulados
 from observatorio.ingestion.connectors.rnpdno import RNPDNO
 from observatorio.ingestion.connectors.sesnsp import SESNSP
 from observatorio.ingestion.connectors.shcp import SHCP
+from observatorio.ingestion.connectors.vdem import VDem
 from observatorio.ingestion.connectors.wb_pip import WorldBankPIP
 from observatorio.ingestion.connectors.wb_wdi import WorldBankWDI
 from observatorio.ingestion.connectors.wid import WID
@@ -29,6 +30,7 @@ CONNECTORS: dict[str, type] = {
     RNPDNO.name: RNPDNO,
     SESNSP.name: SESNSP,
     SHCP.name: SHCP,
+    VDem.name: VDem,
 }
 
 

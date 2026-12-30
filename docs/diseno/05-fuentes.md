@@ -98,7 +98,7 @@ Agrupadas por el dashboard que alimentan (ver [09 · Dashboards](09-dashboards-i
 
 | Fuente | Qué aporta | Acceso | Frecuencia | Limitaciones |
 |---|---|---|---|---|
-| **V-Dem (v16, marzo de 2026)** | Índices de democracia y cientos de indicadores, **con intervalos de credibilidad**, desde 1789 | Descarga (CSV/R/Stata) | Anual (marzo) | Juicio experto agregado; revisiones retroactivas entre versiones; debate metodológico sobre la medición del retroceso democrático. |
+| **V-Dem (v16, marzo de 2026)** · incorporada | Índices de democracia y cientos de indicadores, **con intervalos de credibilidad**, desde 1789 | Descarga (CSV/R/Stata) | Anual (marzo) | Juicio experto agregado; revisiones retroactivas entre versiones; debate metodológico sobre la medición del retroceso democrático. |
 | **Freedom House · Freedom in the World** | Derechos políticos y libertades civiles | Descarga (Excel) | Anual | Escala ordinal gruesa; metodología y financiamiento propios (vigilar continuidad). |
 | **International IDEA · Global State of Democracy** | Índices con intervalos de confianza | Descarga | Anual | Parcialmente construido con insumos similares a los de V-Dem: no es del todo independiente. |
 | **Banco Mundial · WGI** | Gobernanza (seis dimensiones) con errores estándar | Descarga | Anual | Agregado de percepciones de múltiples fuentes. |
@@ -125,6 +125,9 @@ Agrupadas por el dashboard que alimentan (ver [09 · Dashboards](09-dashboards-i
 | **ACLED** | El acceso abierto gratuito ofrece datos agregados; los datos por evento requieren un nivel de acceso de investigación (con un rezago de 12 meses) o licencias pagadas; los términos limitan la redistribución. | Usar agregados permitidos; considerar UCDP (CC BY) como alternativa abierta para violencia organizada. |
 | **Latinobarómetro / LAPOP** | Registro; términos de uso. | Publicar solo estimaciones agregadas, citando la fuente. |
 | **IHME (GBD)** | Licencia no comercial; registro. | Usar si la licencia es compatible con el sitio. |
+| **International IDEA (GSoD)** | Sin licencia propia para la base; sus términos generales limitan copiar y distribuir. | Citar cifras puntuales con su enlace (`catalog/citas/`); la base completa requiere autorización. |
+| **Freedom House** | Uso no comercial con cita; la base se entrega por solicitud. | Citar cifras puntuales con su enlace; la base completa requiere hacer la solicitud. |
+| **V-Dem** | CC BY-SA 4.0. | Los datos y gráficas derivados se publican con la misma licencia. |
 | **EIU Democracy Index** | Derechos de autor. | Citar resultados publicados; no redistribuir la base. |
 | **UN Comtrade** | Clave de API y cuotas. | Descargas incrementales; caché. |
 | **GADM** | Uso no comercial. | Preferir INEGI, Natural Earth o geoBoundaries. |

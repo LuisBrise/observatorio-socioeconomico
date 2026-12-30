@@ -912,7 +912,173 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
     ]);
   }
 
-  return { mapaPercentiles, legend, serieDistribucion, multiplesReferencia, abanico, lineasTramos, pesas,
+  const fmt2 = new Intl.NumberFormat("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const conMargen = (v, bajo, alto) => `${fmt2.format(v)} (${fmt2.format(bajo)}–${fmt2.format(alto)})`;
+
+  // D3 · Un panel por país o componente, índice de 0 a 1 con su banda de incertidumbre. Todos comparten escala.
+  // `foco` = panel en color (null: todos son del mismo país y van en color).
+  function panelesIntervalo(data, { tokens: t = DEFAULT_TOKENS, width = 720, compacto = false,
+                                    referencia = null } = {}) {
+    const cols = Math.max(compacto ? 2 : 1, Math.floor((width + 20) / (compacto ? 200 : 250)));
+    const panelW = Math.floor((width - (cols - 1) * 20) / cols);
+    const porPanel = d3group(data.series, (d) => d.panel);
+    const eventos = data.eventos ?? [];
+    const paneles = data.paneles.map((p) => {
+      const rows = porPanel.get(p.id);
+      const ultimo = rows.at(-1);
+      const color = data.foco == null || p.id === data.foco ? t.focus : t.ink2;
+      const plot = Plot.plot({
+        document: doc, width: panelW, height: compacto ? 105 : 150, marginLeft: 26, marginRight: 8, marginTop: 8,
+        marginBottom: 20, style: { ...baseStyle(t), fontSize: compacto ? "10px" : "11px" },
+        x: { label: null, tickFormat: "d", ticks: [1980, 2000, 2020], tickSize: 0 },
+        y: { label: null, domain: [0, 1], ticks: [0, 0.5, 1], tickSize: 0 },
+        marks: [
+          Plot.gridY([0, 0.5, 1], { stroke: t.grid, strokeOpacity: 1 }),
+          ...eventos.map((e) => Plot.ruleX([+e.inicio], { stroke: t.axis })),
+          Plot.areaY(rows, { x: year, y1: "bajo", y2: "alto", fill: color, fillOpacity: 0.2 }),
+          ...(referencia ? [Plot.lineY(rows, { x: year, y: "referencia", stroke: t.muted, strokeWidth: 1.5,
+            strokeDasharray: "4,3" })] : []),
+          Plot.lineY(rows, { x: year, y: "value", stroke: color, strokeWidth: 1.8 }),
+          Plot.dot([ultimo], { x: year, y: "value", r: 3.5, fill: color, stroke: t.surface, strokeWidth: 1.5 }),
+          Plot.tip(rows, Plot.pointerX({ x: year, y: "value", fill: t.surface, stroke: t.axis,
+            lineWidth: compacto ? 9 : 14,
+            title: (d) => `${d.period}: ${conMargen(d.value, d.bajo, d.alto)}` +
+              (referencia && d.referencia != null ? `\n${referencia}: ${fmt2.format(d.referencia)}` : "") })),
+        ],
+      });
+      plot.setAttribute("role", "img");
+      plot.setAttribute("aria-label", `${p.titulo}: ${conMargen(ultimo.value, ultimo.bajo, ultimo.alto)} en ` +
+        `${ultimo.period}; ${fmt2.format(rows[0].value)} en ${rows[0].period}.`);
+      plot.style.marginTop = "auto"; // las gráficas quedan alineadas aunque una nota ocupe más líneas
+      return el("div", { style: "display:flex;flex-direction:column" }, [
+        el("p", { class: "obs-panel-title", text: p.titulo }),
+        el("p", { class: "obs-sub", style: "margin:0;font-size:.78rem",
+          text: `${conMargen(ultimo.value, ultimo.bajo, ultimo.alto)} en ${ultimo.period}` }),
+        p.nota ? el("p", { class: "obs-sub", style: "margin:0;font-size:.78rem", text: p.nota }) : null,
+        plot,
+      ]);
+    });
+    return el("div", {}, [
+      legend([
+        { label: "Estimación", color: t.focus },
+        { label: "Margen de incertidumbre", color: t.band, kind: "band" },
+        ...(referencia ? [{ label: referencia, color: t.muted, kind: "dash" }] : []),
+      ]),
+      eventos.length ? el("p", { class: "obs-source",
+        text: `Líneas verticales: cambio de partido en la Presidencia (${eventos.map((e) => e.inicio).join(", ")}).` }) : null,
+      el("div", { style: `display:grid;grid-template-columns:repeat(${cols},minmax(0,1fr));gap:1rem 20px` }, paneles),
+    ]);
+  }
+
+  // D3 · Cambio entre dos años con los dos márgenes a la vista, separando lo que supera la incertidumbre.
+  function cambioIntervalos(data, { tokens: t = DEFAULT_TOKENS, width = 720 } = {}) {
+    const angosto = width < 560;
+    const izq = angosto ? 112 : 150, der = 52;
+    const signo = (v) => (Math.abs(v) < 0.005 ? "" : v > 0 ? "+" : "−") + fmt2.format(Math.abs(v));
+    const color = (d) => (d.geo_id === data.foco ? t.focus : t.ink2);
+    const grafica = (rows, conEje) => {
+      const p = Plot.plot({
+        document: doc, width, height: rows.length * 28 + (conEje ? 26 : 8), marginLeft: izq, marginRight: der,
+        marginTop: 4, marginBottom: conEje ? 22 : 4, style: baseStyle(t),
+        x: { domain: [0, 1], ticks: 5, tickSize: 0, label: null, axis: conEje ? "bottom" : null },
+        y: { domain: rows.map((d) => d.nombre), label: null, axis: null },
+        marks: [
+          Plot.gridX([0, 0.2, 0.4, 0.6, 0.8, 1], { stroke: t.grid, strokeOpacity: 1 }),
+          Plot.ruleY(rows, { y: "nombre", x1: "inicio_bajo", x2: "inicio_alto", stroke: t.muted, strokeWidth: 2,
+            strokeOpacity: 0.55, dy: -4 }),
+          Plot.ruleY(rows, { y: "nombre", x1: "fin_bajo", x2: "fin_alto", stroke: color, strokeWidth: 2, dy: 4 }),
+          Plot.dot(rows, { x: "inicio", y: "nombre", r: 3.5, fill: t.surface, stroke: t.muted, strokeWidth: 1.5, dy: -4 }),
+          Plot.dot(rows, { x: "fin", y: "nombre", r: 4, fill: color, stroke: t.surface, strokeWidth: 1, dy: 4 }),
+          Plot.text(rows, { y: "nombre", text: "nombre", frameAnchor: "left", dx: -8, textAnchor: "end",
+            fill: (d) => (d.geo_id === data.foco ? t.ink : t.ink2), fontWeight: 400, lineWidth: angosto ? 9 : 20 }),
+          Plot.text(rows, { y: "nombre", text: (d) => signo(d.cambio), frameAnchor: "right", dx: der - 4,
+            textAnchor: "end", fill: t.ink, fontVariant: "tabular-nums" }),
+          Plot.tip(rows, Plot.pointer({ x: "fin", y: "nombre", fill: t.surface, stroke: t.axis,
+            lineWidth: angosto ? 14 : 30, maxRadius: 60,
+            title: (d) => `${d.nombre}\n${data.anio_inicio}: ${conMargen(d.inicio, d.inicio_bajo, d.inicio_alto)}\n` +
+              `${data.anio_fin}: ${conMargen(d.fin, d.fin_bajo, d.fin_alto)}\nCambio: ${signo(d.cambio)}` })),
+        ],
+      });
+      p.setAttribute("role", "img");
+      p.setAttribute("aria-label", rows.map((d) => `${d.nombre}: ${signo(d.cambio)}`).join("; "));
+      return p;
+    };
+    const si = data.filas.filter((d) => d.supera_margen), no = data.filas.filter((d) => !d.supera_margen);
+    const celda = (tag, texto, clase) => el(tag, { text: texto, ...(clase ? { class: clase } : {}) });
+    const punto = (relleno, texto) => el("span", {}, [el("i", { style: "display:inline-block;width:9px;height:9px;" +
+      `border-radius:50%;border:2px solid ${relleno ? t.ink2 : t.muted};background:${relleno ? t.ink2 : "transparent"}` }), texto]);
+    return el("div", {}, [
+      el("div", { class: "obs-legend" }, [punto(false, data.anio_inicio), punto(true, data.anio_fin),
+        el("span", { text: "Barra: margen de incertidumbre" }), el("span", { text: "Derecha: cambio" })]),
+      el("p", { class: "obs-panel-title", text: `El cambio supera el margen de incertidumbre (${si.length} países)` }),
+      grafica(si, false),
+      el("p", { class: "obs-panel-title", style: "margin-top:.8rem",
+        text: `El cambio cabe dentro del margen: no concluyente (${no.length} países)` }),
+      grafica(no, true),
+      el("details", {}, [
+        el("summary", { text: "Ver la clasificación de régimen de V-Dem por país en una tabla" }),
+        el("div", { class: "obs-tabla" }, el("table", {}, [
+          el("thead", {}, el("tr", {}, [celda("th", "País"), celda("th", `Índice ${data.anio_fin}`, "num"),
+            celda("th", data.anio_inicio), celda("th", data.anio_fin)])),
+          el("tbody", {}, [...data.filas].sort((a, b) => a.nombre.localeCompare(b.nombre, "es")).map((d) =>
+            el("tr", {}, [celda("td", d.nombre), celda("td", conMargen(d.fin, d.fin_bajo, d.fin_alto), "num"),
+              celda("td", d.clase_inicio), celda("td", d.clase_fin)]))),
+        ])),
+      ]),
+    ]);
+  }
+
+  // D3 · México según varias fuentes: cada una con su escala, su margen (si lo publica) y sus propias palabras.
+  function tablaFuentes(data) {
+    const val = (f, x) => (f.escala === 1 ? (x.bajo == null ? fmt2.format(x.valor) : conMargen(x.valor, x.bajo, x.alto))
+      : `${fmtNum.format(x.valor)} de ${f.escala}`);
+    const cambia = (f) => (f.supera_margen == null ? "No publica margen" : f.supera_margen ? "Sí" : "No: es un cambio no concluyente");
+    const titulos = ["Fuente", "Qué mide", data.anio_inicio, data.anio_fin, "¿El cambio supera su margen?",
+      "Cómo describe a México"];
+    // En el teléfono cada fila se vuelve una tarjeta y data-titulo hace de encabezado.
+    const fila = (celdas) => el("tr", {}, celdas.map((x, i) => el("td", { "data-titulo": titulos[i] }, x)));
+    const citas = data.filas.filter((f) => f.referencia);
+    return el("div", {}, [el("div", { class: "obs-tabla obs-apilable" }, el("table", {}, [
+      el("thead", {}, el("tr", {}, titulos.map((x) => el("th", {}, x)))),
+      el("tbody", {}, data.filas.map((f) => fila([el("a", { href: f.url, text: f.fuente }), f.mide,
+        val(f, f.inicio), val(f, f.fin), cambia(f), f.descripcion]))),
+    ])),
+    el("p", { class: "obs-source", text: "Entre paréntesis, el margen de incertidumbre (68 %)." }),
+    el("details", {}, [
+      el("summary", { text: "De dónde salen las cifras citadas" }),
+      el("ul", {}, citas.map((f) => el("li", {}, [`${f.fuente}: ${f.referencia} Consultado el ${f.consultado}. `,
+        el("a", { href: f.url, text: f.url }),
+        ...(f.url_inicio ? [` (${data.anio_fin}) y `, el("a", { href: f.url_inicio, text: f.url_inicio }),
+          ` (${data.anio_inicio})`] : [])]))),
+    ])]);
+  }
+
+  // D3 · Lo que se puede decir de la comparación, calculado con los datos (no escrito a mano).
+  function fraseFuentes(data) {
+    const f = data.filas, bajan = f.filter((x) => x.fin.valor < x.inicio.valor).length;
+    const dir = bajan === f.length ? `Las ${f.length} fuentes registran una baja en México entre`
+      : bajan === 0 ? `Ninguna de las ${f.length} fuentes registra una baja en México entre`
+      : `${bajan} de ${f.length} fuentes registran una baja en México entre`;
+    const con = f.filter((x) => x.supera_margen != null), si = con.filter((x) => x.supera_margen);
+    const lista = (xs) => xs.map((x) => x.fuente).join(" y ");
+    const margen = si.length === con.length ? `En ${lista(con)} el cambio es mayor que su margen de incertidumbre.`
+      : si.length === 0 ? `En ${lista(con)} el cambio cabe dentro del margen de incertidumbre.`
+      : `En ${lista(si)} el cambio es mayor que su margen de incertidumbre; en ${lista(con.filter((x) => !x.supera_margen))}, no.`;
+    return el("p", { text: `${dir} ${data.anio_inicio} y ${data.anio_fin}. ${margen} Tampoco describen al país de la misma manera.` });
+  }
+
+  // D3 · Frase con el dato de México, escrita con los valores publicados.
+  function fraseDemocracia(data) {
+    const m = data.mexico;
+    const [clase, resto] = m.clase_fin.split(" (");
+    return el("p", {}, [el("span", { class: "obs-tag", text: "DATO" }), " ",
+      `Según V-Dem, el índice de democracia electoral de México es ${conMargen(m.fin, m.fin_bajo, m.fin_alto)} en ` +
+      `${data.anio_fin}, frente a ${conMargen(m.inicio, m.inicio_bajo, m.inicio_alto)} en ${data.anio_inicio}. ` +
+      `Desde ${m.clase_desde}, esa fuente lo clasifica como «${clase.toLowerCase()}»` +
+      (resto ? `, aunque aclara que ${resto.replace(/\)$/, "")}: está cerca del umbral entre ambas categorías.` : ".")]);
+  }
+
+  return { panelesIntervalo, cambioIntervalos, tablaFuentes, fraseFuentes, fraseDemocracia, mapaPercentiles, legend, serieDistribucion, multiplesReferencia, abanico, lineasTramos, pesas,
     panelesDefiniciones, dosFuentes, seriePreliminar, barrasEstatus, lineasSeries, puntosOrdenados, dispersion,
     serieMensual, tarjetas, procedencia, advertencias };
 }

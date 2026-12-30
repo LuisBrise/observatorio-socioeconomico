@@ -3,7 +3,7 @@ name: Archivar versiones en tránsito
 on:
   push:
     branches: [main, claude/brave-goldberg-gapsii]
-    paths: ["archivo/pendientes/*.tar.gz"]
+    paths: ["archivo/pendientes/*.tar.gz", "archivo/pendientes/*.manifest.json"]
   workflow_dispatch:
 permissions:
   contents: write

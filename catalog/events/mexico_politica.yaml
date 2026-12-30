@@ -1,0 +1,26 @@
+# Criterio de inclusión: cambios de partido o coalición en la Presidencia de la República. Es una regla que no
+# depende de juzgar qué reforma o gobierno fue más importante. Descripciones factuales, sin atribución de causas.
+- id: EV-MEX-ALT-2000
+  fecha_inicio: "2000-12"
+  geo: [MEX]
+  tipo: alternancia
+  titulo: Cambio de partido en la Presidencia (2000)
+  descripcion: Toma posesión Vicente Fox (PAN) el 1 de diciembre de 2000; el gobierno anterior era del PRI.
+  fuentes: ["Constitución Política de los Estados Unidos Mexicanos, art. 83 (fecha de toma de posesión).", "INE, resultados de la elección presidencial de 2000."]
+  criterio: Cambio de partido o coalición en la Presidencia de la República.
+- id: EV-MEX-ALT-2012
+  fecha_inicio: "2012-12"
+  geo: [MEX]
+  tipo: alternancia
+  titulo: Cambio de partido en la Presidencia (2012)
+  descripcion: Toma posesión Enrique Peña Nieto (PRI) el 1 de diciembre de 2012; el gobierno anterior era del PAN.
+  fuentes: ["Constitución Política de los Estados Unidos Mexicanos, art. 83 (fecha de toma de posesión).", "INE, resultados de la elección presidencial de 2012."]
+  criterio: Cambio de partido o coalición en la Presidencia de la República.
+- id: EV-MEX-ALT-2018
+  fecha_inicio: "2018-12"
+  geo: [MEX]
+  tipo: alternancia
+  titulo: Cambio de partido en la Presidencia (2018)
+  descripcion: Toma posesión Andrés Manuel López Obrador (Morena) el 1 de diciembre de 2018; el gobierno anterior era del PRI.
+  fuentes: ["Constitución Política de los Estados Unidos Mexicanos, art. 83 (fecha de toma de posesión).", "INE, resultados de la elección presidencial de 2018."]
+  criterio: Cambio de partido o coalición en la Presidencia de la República.

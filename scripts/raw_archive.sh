@@ -4,6 +4,8 @@
 #   scripts/raw_archive.sh restore   # descarga y extrae todos los vintages en data/raw
 #   scripts/raw_archive.sh upload    # sube los vintages locales que aún no están archivados
 #   scripts/raw_archive.sh pendientes  # extrae solo los de archivo/pendientes (en tránsito al release)
+# En tránsito puede haber un .tar.gz o, si la versión es grande, solo su manifiesto (.manifest.json): los
+# archivos se descargan de su dirección original y se comprueba su SHA-256.
 # Requiere `gh` autenticado (GH_TOKEN en CI).
 set -euo pipefail
 TAG=raw-archive
@@ -17,12 +19,20 @@ extraer() {  # extraer <carpeta>: descomprime en $RAW todos los .tar.gz de la ca
   done
 }
 
+desde_manifiestos() {
+  for m in archivo/pendientes/*.manifest.json; do
+    if [ -e "$m" ]; then python3 scripts/restaurar_manifiesto.py "$m" "$RAW"; fi
+  done
+}
+
 case "$mode" in
   pendientes)
     extraer archivo/pendientes
+    desde_manifiestos
     ;;
   restore)
     extraer archivo/pendientes
+    desde_manifiestos
     if ! gh release view "$TAG" >/dev/null 2>&1; then
       echo "Aún no existe el release $TAG: nada más que restaurar."; exit 0
     fi

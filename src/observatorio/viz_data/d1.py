@@ -27,7 +27,8 @@ def _named(df: pl.DataFrame, catalog: Catalog) -> pl.DataFrame:
 def _events(catalog: Catalog, geo: str) -> list[dict]:
     return [{"id": e.id, "inicio": e.fecha_inicio, "fin": e.fecha_fin, "titulo": e.titulo,
              "descripcion": e.descripcion, "fuentes": e.fuentes}
-            for e in catalog.events.values() if geo in e.geo]
+            for e in catalog.events.values()
+            if geo in e.geo and e.tipo in ("crisis_economica", "choque_externo")]
 
 
 def build(paths: Paths, catalog: Catalog) -> list[str]:

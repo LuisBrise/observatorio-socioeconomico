@@ -44,6 +44,7 @@ STATUS_MAP: dict[str, dict[str, str]] = {
     "inegi_poblacion": {"": "A"},
     "inegi_bie_coyuntura": {"": "A"},
     "inegi_pib": {"": "A"},
+    "vdem": {"": "A"},
     "banxico_remesas": {"": "A"},
     "banxico_fiscal": {"": "A"},
     "banxico_comercio": {"": "A"},

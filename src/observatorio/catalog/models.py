@@ -118,7 +118,8 @@ class SeriesSpec(_Base):
     # Variante de la serie: una estimación (dato) o un componente de una proyección
     # probabilística. Los límites de un intervalo nunca se tratan como datos ni como otra fuente.
     variante: Literal["estimacion", "mediana", "inferior_80", "superior_80",
-                      "inferior_95", "superior_95"] = "estimacion"
+                      "inferior_95", "superior_95",
+                      "inferior_68", "superior_68"] = "estimacion"
 
 
 class Dataset(_Base):

@@ -1,0 +1,186 @@
+# Índices de democracia. Son juicios de expertos agregados, no conteos: siempre se muestran con su incertidumbre.
+# Atípicos: los saltos bruscos de estos índices son comunes y reales (golpes de Estado, transiciones, guerras) en
+# decenas de países, así que no se revisan uno por uno; el parser comprueba que cada valor esté dentro de su intervalo.
+- id: pol.democracia.indices.electoral
+  nombre: Índice de democracia electoral
+  concepto: pol.democracia.indices
+  definicion: >
+    Grado en que se cumple el ideal de democracia electoral: sufragio amplio, cargos electos, elecciones limpias, y libertad de asociación y de expresión. Va de 0 (bajo) a 1 (alto).
+  unidad: índice (0-1)
+  facetas: {tipo_medicion: indice_expertos, cadena: proceso, ritmo: estructural, direccion_normativa: neutral,
+            cobertura: [mexico, alc, mundo]}
+  series: ['vdem:v2x_polyarchy', 'vdem:v2x_polyarchy_codelow', 'vdem:v2x_polyarchy_codehigh']
+  rangos_validos: {min: 0, max: 1}
+  atipicos: {z: 1000, cambio_minimo: 100}
+  notas_interpretacion: >
+    Mide la cercanía a un ideal definido por V-Dem. Un cambio menor que la incertidumbre no es concluyente.
+  preguntas: [D3]
+  fecha_alta: 2026-12-30
+
+- id: pol.democracia.indices.liberal
+  nombre: Índice de democracia liberal
+  concepto: pol.democracia.indices
+  definicion: >
+    Democracia electoral más límites al poder del gobierno: igualdad ante la ley, libertades individuales y controles judiciales y legislativos al Ejecutivo. Va de 0 a 1.
+  unidad: índice (0-1)
+  facetas: {tipo_medicion: indice_expertos, cadena: proceso, ritmo: estructural, direccion_normativa: neutral,
+            cobertura: [mexico, alc, mundo]}
+  series: ['vdem:v2x_libdem', 'vdem:v2x_libdem_codelow', 'vdem:v2x_libdem_codehigh']
+  rangos_validos: {min: 0, max: 1}
+  atipicos: {z: 1000, cambio_minimo: 100}
+  notas_interpretacion: >
+    Mide la cercanía a un ideal definido por V-Dem. Un cambio menor que la incertidumbre no es concluyente.
+  preguntas: [D3]
+  fecha_alta: 2026-12-30
+
+- id: pol.democracia.componentes.elecciones_limpias
+  nombre: Elecciones limpias
+  concepto: pol.democracia.componentes
+  definicion: >
+    Grado en que las elecciones son libres y justas: sin fraude, irregularidades sistemáticas, intimidación ni compra de votos. Va de 0 a 1.
+  unidad: índice (0-1)
+  facetas: {tipo_medicion: indice_expertos, cadena: proceso, ritmo: estructural, direccion_normativa: neutral,
+            cobertura: [mexico, alc, mundo]}
+  series: ['vdem:v2xel_frefair', 'vdem:v2xel_frefair_codelow', 'vdem:v2xel_frefair_codehigh']
+  rangos_validos: {min: 0, max: 1}
+  atipicos: {z: 1000, cambio_minimo: 100}
+  notas_interpretacion: >
+    Mide la cercanía a un ideal definido por V-Dem. Un cambio menor que la incertidumbre no es concluyente.
+  preguntas: [D3]
+  fecha_alta: 2026-12-30
+
+- id: pol.democracia.componentes.libertad_asociacion
+  nombre: Libertad de asociación
+  concepto: pol.democracia.componentes
+  definicion: >
+    Grado en que los partidos, incluidos los de oposición, pueden formarse y competir, y las organizaciones civiles pueden operar con libertad. Va de 0 a 1.
+  unidad: índice (0-1)
+  facetas: {tipo_medicion: indice_expertos, cadena: proceso, ritmo: estructural, direccion_normativa: neutral,
+            cobertura: [mexico, alc, mundo]}
+  series: ['vdem:v2x_frassoc_thick', 'vdem:v2x_frassoc_thick_codelow', 'vdem:v2x_frassoc_thick_codehigh']
+  rangos_validos: {min: 0, max: 1}
+  atipicos: {z: 1000, cambio_minimo: 100}
+  notas_interpretacion: >
+    Mide la cercanía a un ideal definido por V-Dem. Un cambio menor que la incertidumbre no es concluyente.
+  preguntas: [D3]
+  fecha_alta: 2026-12-30
+
+- id: pol.democracia.componentes.libertad_expresion
+  nombre: Libertad de expresión e información
+  concepto: pol.democracia.componentes
+  definicion: >
+    Grado en que el gobierno respeta la libertad de prensa, la discusión política y la expresión académica y cultural. Va de 0 a 1.
+  unidad: índice (0-1)
+  facetas: {tipo_medicion: indice_expertos, cadena: proceso, ritmo: estructural, direccion_normativa: neutral,
+            cobertura: [mexico, alc, mundo]}
+  series: ['vdem:v2x_freexp_altinf', 'vdem:v2x_freexp_altinf_codelow', 'vdem:v2x_freexp_altinf_codehigh']
+  rangos_validos: {min: 0, max: 1}
+  atipicos: {z: 1000, cambio_minimo: 100}
+  notas_interpretacion: >
+    Mide la cercanía a un ideal definido por V-Dem. Un cambio menor que la incertidumbre no es concluyente.
+  preguntas: [D3]
+  fecha_alta: 2026-12-30
+
+- id: pol.democracia.componentes.igualdad_ley
+  nombre: Igualdad ante la ley y libertades
+  concepto: pol.democracia.componentes
+  definicion: >
+    Grado en que las leyes son transparentes y se aplican con rigor e imparcialidad, y las personas tienen acceso a la justicia y libertades personales. Va de 0 a 1.
+  unidad: índice (0-1)
+  facetas: {tipo_medicion: indice_expertos, cadena: proceso, ritmo: estructural, direccion_normativa: neutral,
+            cobertura: [mexico, alc, mundo]}
+  series: ['vdem:v2xcl_rol', 'vdem:v2xcl_rol_codelow', 'vdem:v2xcl_rol_codehigh']
+  rangos_validos: {min: 0, max: 1}
+  atipicos: {z: 1000, cambio_minimo: 100}
+  notas_interpretacion: >
+    Mide la cercanía a un ideal definido por V-Dem. Un cambio menor que la incertidumbre no es concluyente.
+  preguntas: [D3]
+  fecha_alta: 2026-12-30
+
+- id: pol.democracia.componentes.control_judicial
+  nombre: Control judicial al Ejecutivo
+  concepto: pol.democracia.componentes
+  definicion: >
+    Grado en que el Ejecutivo respeta la Constitución y acata las sentencias, y el Poder Judicial puede actuar con independencia. Va de 0 a 1.
+  unidad: índice (0-1)
+  facetas: {tipo_medicion: indice_expertos, cadena: proceso, ritmo: estructural, direccion_normativa: neutral,
+            cobertura: [mexico, alc, mundo]}
+  series: ['vdem:v2x_jucon', 'vdem:v2x_jucon_codelow', 'vdem:v2x_jucon_codehigh']
+  rangos_validos: {min: 0, max: 1}
+  atipicos: {z: 1000, cambio_minimo: 100}
+  notas_interpretacion: >
+    Mide la cercanía a un ideal definido por V-Dem. Un cambio menor que la incertidumbre no es concluyente.
+  preguntas: [D3]
+  fecha_alta: 2026-12-30
+
+- id: pol.democracia.componentes.control_legislativo
+  nombre: Control legislativo al Ejecutivo
+  concepto: pol.democracia.componentes
+  definicion: >
+    Grado en que el Congreso y órganos como la auditoría o la fiscalía pueden cuestionar, investigar y vigilar al Ejecutivo. Va de 0 a 1.
+  unidad: índice (0-1)
+  facetas: {tipo_medicion: indice_expertos, cadena: proceso, ritmo: estructural, direccion_normativa: neutral,
+            cobertura: [mexico, alc, mundo]}
+  series: ['vdem:v2xlg_legcon', 'vdem:v2xlg_legcon_codelow', 'vdem:v2xlg_legcon_codehigh']
+  rangos_validos: {min: 0, max: 1}
+  atipicos: {z: 1000, cambio_minimo: 100}
+  notas_interpretacion: >
+    Mide la cercanía a un ideal definido por V-Dem. Un cambio menor que la incertidumbre no es concluyente.
+  preguntas: [D3]
+  fecha_alta: 2026-12-30
+
+- id: pol.democracia.componentes.sufragio
+  nombre: Sufragio
+  concepto: pol.democracia.componentes
+  definicion: >
+    Proporción de la población adulta con derecho legal a votar en elecciones nacionales.
+  unidad: índice (0-1)
+  facetas: {tipo_medicion: indice_expertos, cadena: proceso, ritmo: estructural, direccion_normativa: neutral,
+            cobertura: [mexico, alc, mundo]}
+  series: ['vdem:v2x_suffr']
+  rangos_validos: {min: 0, max: 1}
+  atipicos: {z: 1000, cambio_minimo: 100}
+  preguntas: [D3]
+  fecha_alta: 2026-12-30
+
+- id: pol.democracia.componentes.cargos_electos
+  nombre: Cargos electos
+  concepto: pol.democracia.componentes
+  definicion: >
+    Grado en que el jefe del Ejecutivo y el Congreso llegan al cargo por elección popular.
+  unidad: índice (0-1)
+  facetas: {tipo_medicion: indice_expertos, cadena: proceso, ritmo: estructural, direccion_normativa: neutral,
+            cobertura: [mexico, alc, mundo]}
+  series: ['vdem:v2x_elecoff']
+  rangos_validos: {min: 0, max: 1}
+  atipicos: {z: 1000, cambio_minimo: 100}
+  preguntas: [D3]
+  fecha_alta: 2026-12-30
+
+- id: pol.democracia.regimen.clase
+  nombre: Clasificación de régimen (V-Dem)
+  concepto: pol.democracia.regimen
+  definicion: >
+    0 = autocracia cerrada, 1 = autocracia electoral, 2 = democracia electoral, 3 = democracia liberal.
+  unidad: categoría (0-3)
+  facetas: {tipo_medicion: indice_expertos, cadena: proceso, ritmo: estructural, direccion_normativa: neutral,
+            cobertura: [mexico, alc, mundo]}
+  series: ['vdem:v2x_regime']
+  rangos_validos: {min: 0, max: 3}
+  atipicos: {z: 1000, cambio_minimo: 100}
+  preguntas: [D3]
+  fecha_alta: 2026-12-30
+
+- id: pol.democracia.regimen.clase_con_incertidumbre
+  nombre: Clasificación de régimen con casos ambiguos (V-Dem)
+  concepto: pol.democracia.regimen
+  definicion: >
+    La misma clasificación con categorías intermedias para los países cuyos intervalos alcanzan la clase vecina (0 a 9).
+  unidad: categoría (0-9)
+  facetas: {tipo_medicion: indice_expertos, cadena: proceso, ritmo: estructural, direccion_normativa: neutral,
+            cobertura: [mexico, alc, mundo]}
+  series: ['vdem:v2x_regime_amb']
+  rangos_validos: {min: 0, max: 9}
+  atipicos: {z: 1000, cambio_minimo: 100}
+  preguntas: [D3]
+  fecha_alta: 2026-12-30

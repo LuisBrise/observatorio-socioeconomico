@@ -1,0 +1,16 @@
+id: vdem
+nombre: Varieties of Democracy (V-Dem)
+tipo: centro_de_investigacion
+url: https://www.v-dem.net/
+evaluacion:
+  mandato: Instituto de investigación con sede en la Universidad de Gotemburgo (Suecia) y una red internacional de
+    académicos; mide distintas concepciones de la democracia.
+  metodologia: Combina datos observables con juicios de miles de expertos de todo el mundo, agregados con un modelo de
+    medición bayesiano que corrige diferencias entre codificadores y publica su incertidumbre.
+  revisiones: Una versión nueva cada marzo; cada versión recalcula toda la historia, así que los valores de años
+    pasados cambian entre versiones y solo se comparan dentro de una misma versión.
+  continuidad: Serie anual desde 1789 para muchos países.
+  independencia: Académica; financiada por universidades, fundaciones y organismos públicos. Los índices dependen
+    del concepto de democracia elegido y del juicio de expertos, que es objeto de debate académico.
+  primaria_o_compiladora: Primaria (juicios de expertos propios). International IDEA usa parte de sus indicadores.
+fecha_alta: '2026-12-30'
