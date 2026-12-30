@@ -234,3 +234,24 @@ def porcentaje_pib(values: pl.DataFrame, pib: pl.DataFrame, rezago_maximo: int =
                     & (pl.col("_mes") > pl.col("period_start").dt.offset_by(f"-{3 * (rezago_maximo + 1)}mo")))
             .with_columns((pl.col("value") / pl.col("_pib") * 100).alias("value"))
             .select(VALUE_COLS).sort("geo_id", "period_start"))
+
+
+@transform("percentil_historico", 1)
+def percentil_historico(values: pl.DataFrame, desde: str, trimestral: bool = False) -> pl.DataFrame:
+    """Percentil de cada mes en la historia completa de su serie: % de los meses con un valor menor o igual.
+
+    La referencia va de `desde` al último dato (también incluye meses posteriores al que se evalúa). Con
+    `trimestral`, la referencia son los cierres de trimestre y el último dato, para que los años con dato
+    mensual no pesen más que los que solo lo tienen trimestral.
+    """
+    v = values.filter(pl.col("period") >= desde).sort("geo_id", "period_start")
+    partes = []
+    for (_,), g in v.group_by(["geo_id"], maintain_order=True):
+        ref = g
+        if trimestral:
+            ref = g.filter((pl.col("period_start").dt.month() % 3 == 0)
+                           | (pl.col("period") == g["period"].max()))
+        orden = ref["value"].sort()
+        partes.append(g.with_columns(
+            pl.Series("value", orden.search_sorted(g["value"], side="right")) / orden.len() * 100))
+    return (pl.concat(partes) if partes else v).select(VALUE_COLS)

@@ -5,8 +5,8 @@ subtitle: "¿Cómo está México ahora, en cada dimensión, respecto a su propia
 
 ::: {.callout-note appearance="minimal"}
 **Estado: en construcción.** Precios, política monetaria, tipo de cambio, remesas, actividad, empleo,
-comercio exterior, finanzas públicas y seguridad. Sigue: un mapa de calor de percentiles para ver qué
-está fuera de lo habitual.
+comercio exterior, finanzas públicas y seguridad. Primero, una vista de conjunto; después, las
+tarjetas de cada tema.
 :::
 
 [DATO]{.obs-tag} Este tablero **no resume a México en un índice ni usa semáforos**. Cada indicador
@@ -20,6 +20,8 @@ import { createCharts, themeTokens } from "../../components/charts.js"
 charts = createCharts({ Plot, document })
 tokens = themeTokens(Generators)
 // OJS exige rutas literales en FileAttachment: una celda por archivo.
+mapa = FileAttachment("../../data/d2/mapa/data.json").json().catch(() => null)
+mapaProv = FileAttachment("../../data/d2/mapa/provenance.json").json().catch(() => null)
 pre = FileAttachment("../../data/d2/precios/data.json").json().catch(() => null)
 preProv = FileAttachment("../../data/d2/precios/provenance.json").json().catch(() => null)
 act = FileAttachment("../../data/d2/actividad/data.json").json().catch(() => null)
@@ -34,6 +36,22 @@ fis = FileAttachment("../../data/d2/fiscal/data.json").json().catch(() => null)
 fisProv = FileAttachment("../../data/d2/fiscal/provenance.json").json().catch(() => null)
 seg = FileAttachment("../../data/d2/seguridad/data.json").json().catch(() => null)
 segProv = FileAttachment("../../data/d2/seguridad/provenance.json").json().catch(() => null)
+```
+
+## ¿Qué está fuera de lo habitual?
+
+[ANÁLISIS]{.obs-tag} Cada franja es un indicador y cada columna, un mes. El color compara ese mes con la
+historia del mismo indicador: gris es lo habitual, violeta es alto y ocre es bajo. **Alto y bajo no quieren
+decir bueno ni malo.** Para leerlo, busca filas con color fuerte al final (lo inusual en su último dato) y
+columnas donde varias filas cambian a la vez.
+
+```{ojs}
+//| echo: false
+mapa === null ? html`<p class="obs-sub">Datos pendientes de publicación.</p>` : html`<div class="obs-chart">
+  ${charts.mapaPercentiles(mapa, { tokens, width })}
+  ${charts.procedencia(mapaProv, { csv: [["percentiles por mes (CSV)", "../../data/d2/mapa/celdas.csv"]] })}
+  ${charts.advertencias(mapaProv)}
+</div>`
 ```
 
 ## Precios y política monetaria

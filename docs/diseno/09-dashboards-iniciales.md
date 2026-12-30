@@ -96,7 +96,7 @@ instituciones (contexto anual en la fase 1; aprobación agregada de encuestas en
 
 | # | Pregunta | Forma | Qué debe notar el ojo en los primeros 5 segundos | Contexto necesario |
 |---|---|---|---|---|
-| 2.1 | ¿Qué está fuera de lo habitual? | **Mapa de calor de percentiles**: filas = indicadores, columnas = meses (últimos 5–10 años), color = percentil en su propia historia | Columnas donde muchos indicadores se vuelven inusuales a la vez (p. ej., 2020) y filas inusuales hoy | Escala secuencial neutra; los percentiles no son juicios |
+| 2.1 | ¿Qué está fuera de lo habitual? | **Mapa de calor de percentiles**: filas = indicadores, columnas = meses (últimos 5–10 años), color = percentil en su propia historia | Columnas donde muchos indicadores se vuelven inusuales a la vez y filas inusuales hoy | Escala divergente ocre–gris–violeta sin juicio de valor (D-034); los percentiles no son juicios |
 | 2.2 | ¿Qué cambió de forma inusual recientemente? | **Lista ordenada** generada por el detector de cambios (con corrección por comparaciones múltiples) | Los pocos cambios que destacan estadísticamente | "Inusual" ≠ "malo"; método enlazado |
 | 2.3 | Violencia letal: dos fuentes | **Dos series** (INEGI anual, SESNSP mensual) en la misma escala de tasa, con la brecha sombreada y la discrepancia DIS-001 explicada | Que las dos fuentes difieren, y cómo | Por qué difieren; categorías vecinas |
 | 2.4 | Tarjetas por dimensión | Rejilla de tarjetas de contexto histórico | — | Fechas de cada dato |
@@ -167,7 +167,7 @@ su ingesta es más laboriosa (microdatos de defunciones, datos municipales). Lo 
 | Comparador secundario | **Ocre** (`#c98500`). Contraste 2.99:1 en modo claro: siempre con etiqueta directa o tabla. Par validado para daltonismo (ΔE ≥ 27). |
 | Categóricos | Máximo 6 colores, aptos para daltonismo; si hay más categorías, *small multiples*. |
 | Secuenciales | Un solo tono (mapas de calor, coropletas). |
-| Divergentes | Solo si el punto medio tiene significado (cero, promedio) y la dirección no está en disputa. |
+| Divergentes | Solo si el punto medio tiene significado (cero, promedio) y la dirección no está en disputa. Excepción: el mapa de percentiles, donde los colores solo dicen alto o bajo (D-034). |
 | Partidos | Solo en gráficas electorales, con los colores institucionales de cada partido. |
 | Valoración (bien/mal) | Solo para indicadores con dirección normativa no disputada, y nunca con rojo/verde puros. |
 

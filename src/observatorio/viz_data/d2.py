@@ -54,6 +54,7 @@ class Tarjeta:
     decimales: int = 1
     dolares: bool = False     # la serie base está en dólares (para el monto que acompaña al porcentaje)
     advertencias: tuple[str, ...] = ()
+    corto: str = ""           # etiqueta en el mapa de percentiles; vacía = no aparece en el mapa
 
 
 def _mes(period: str) -> str:
@@ -182,21 +183,59 @@ def _contexto(v: pl.DataFrame, cambio_en: str, rupturas: list[str], con_percenti
     }
 
 
+def _fila_mapa(t: Tarjeta, valores: pl.DataFrame, rupturas: list[str], unidad: str
+               ) -> tuple[dict, list[dict], list[dict]] | None:
+    """Fila del mapa de percentiles: descripción, celdas mensuales y transformaciones.
+
+    Las tarjetas sin percentil por tendencia entran con su cambio en 12 meses. Si hubo una ruptura
+    metodológica, solo se comparan entre sí los meses anteriores a ella y no hay percentil de hoy.
+    """
+    pasos, etiqueta = [], t.corto
+    if not t.percentil:
+        valores = get_transform("var_interanual@1")(valores, rezago=12)
+        pasos.append(LineageStep("var_interanual@1", {"rezago": 12}, [t.indicador]).to_dict())
+        etiqueta, unidad = f"{t.corto} (cambio anual)", "%"
+    ultimo = valores["period"].max()
+    ruptura = next((r for r in rupturas if r <= ultimo), None)
+    if ruptura:
+        valores = valores.filter(pl.col("period") < ruptura)
+    valores = valores.filter(pl.col("period") >= VENTANA).sort("period_start")
+    # Misma regla que las tarjetas: al menos 60 puntos de comparación (trimestres, si la historia lo es).
+    puntos = valores.filter((pl.col("period_start").dt.month() % 3 == 0)
+                            | (pl.col("period") == valores["period"].max())) if t.trimestral else valores
+    if puntos.height < 60:
+        return None
+    params = {"desde": VENTANA, "trimestral": t.trimestral}
+    pct = get_transform("percentil_historico@1")(valores, **params)
+    pasos.append(LineageStep("percentil_historico@1", params, [t.indicador]).to_dict())
+    celdas = [{"fila": t.id, "period": p, "value": v, "percentil": round(q)}
+              for p, v, q in zip(valores["period"], valores["value"], pct["value"], strict=True)]
+    fila = {"id": t.id, "etiqueta": etiqueta, "unidad": unidad, "desde": celdas[0]["period"],
+            "decimales": 1 if not t.percentil else t.decimales,
+            "periodo": celdas[-1]["period"], "periodo_texto": _mes(celdas[-1]["period"]),
+            "valor": celdas[-1]["value"], "hoy": None if ruptura else celdas[-1]["percentil"],
+            "ruptura": _mes(ruptura) if ruptura else None}
+    return fila, celdas, pasos
+
+
 SECCIONES: dict[str, tuple[str, list[Tarjeta]]] = {
     "precios": ("Precios y política monetaria", [
         Tarjeta("inflacion", "Inflación general anual (INPC)", "eco.precios.inflacion.anual",
                 "eco.precios.inflacion.inpc", "%", derivar="var12", decimales=2,
+                corto="Inflación anual (%)",
                 nota="Meta de Banxico: 3 % ± 1 punto. El percentil compara con la historia de la serie, "
                      "no con la meta."),
         Tarjeta("tasa_objetivo", "Tasa objetivo de Banxico (fin de mes)",
                 "eco.precios.politica_monetaria.tasa_objetivo",
                 "eco.precios.politica_monetaria.tasa_objetivo", "%", decimales=2,
+                corto="Tasa objetivo de Banxico (%)",
                 nota="Es un instrumento de política, no un resultado: responde a la inflación esperada. Es "
                      "nominal; no es la tasa que pagan hogares y empresas."),
     ]),
     "actividad": ("Actividad económica", [
         Tarjeta("igae", "IGAE: variación anual (serie original)", "eco.actividad.coyuntura.igae_var_anual",
                 "eco.actividad.coyuntura.igae", "%", derivar="var12",
+                corto="Actividad económica, IGAE (cambio anual)",
                 nota="Aproximación mensual al PIB. La serie original compara meses con distinto número de "
                      "días hábiles."),
         Tarjeta("igae_sa", "IGAE desestacionalizado", "eco.actividad.coyuntura.igae_sa",
@@ -208,6 +247,7 @@ SECCIONES: dict[str, tuple[str, list[Tarjeta]]] = {
         Tarjeta("desocupacion", "Tasa de desocupación (desestacionalizada)",
                 "eco.laboral.desocupacion.tasa_sa",
                 "eco.laboral.desocupacion.tasa_sa", "% de la PEA",
+                corto="Tasa de desocupación (%)",
                 nota="Baja en parte porque mucha gente se ocupa en la informalidad: no mide la calidad "
                      "del empleo. "
                      "Abril-junio de 2020: encuesta telefónica (ETOE)."),
@@ -216,12 +256,14 @@ SECCIONES: dict[str, tuple[str, list[Tarjeta]]] = {
         Tarjeta("fix", "Tipo de cambio FIX, promedio mensual", "eco.externo.tipo_cambio.fix_mensual",
                 "eco.externo.tipo_cambio.fix_mensual", "pesos por dólar", cambio_en="%", decimales=2,
                 percentil=False,
+                corto="Dólar, FIX",
                 nota="Un aumento es una depreciación del peso: favorece a exportadores y a quien recibe "
                      "remesas, y encarece importaciones y deudas en dólares. Es nominal y tiene tendencia: "
                      "no se muestra percentil histórico."),
         Tarjeta("remesas", "Remesas recibidas, suma de 12 meses", "eco.externo.remesas.acumulado_12m",
                 "eco.externo.remesas.ingresos", "millones de dólares", derivar="suma12", cambio_en="%",
                 percentil=False, decimales=0,
+                corto="Remesas en dólares",
                 nota="Se suman 12 meses porque la serie es muy estacional. Son dólares corrientes y la serie "
                      "tiene tendencia: no se muestra percentil histórico.",
                 advertencias=(
@@ -233,6 +275,7 @@ SECCIONES: dict[str, tuple[str, list[Tarjeta]]] = {
                 "eco.externo.remesas.acumulado_12m_real", "eco.externo.remesas.ingresos",
                 "miles de millones de pesos", derivar="suma12_real", cambio_en="%", percentil=False,
                 insumos=("eco.externo.tipo_cambio.fix_mensual", "eco.precios.inflacion.inpc"),
+                corto="Poder de compra de remesas",
                 nota="Cálculo propio: los dólares de cada mes, en pesos al FIX de ese mes y descontando la "
                      "inflación en México. Baja si el peso se aprecia o suben los precios, aunque lleguen "
                      "más dólares.",
@@ -246,6 +289,7 @@ SECCIONES: dict[str, tuple[str, list[Tarjeta]]] = {
         Tarjeta("balanza", "Balanza comercial, 12 meses", "eco.externo.comercio.balanza_pib",
                 "eco.externo.comercio.balanza", "% del PIB", derivar="suma12_usd_pib", insumos=(FIX, PIB),
                 dolares=True,
+                corto="Balanza comercial (% del PIB)",
                 nota="Exportaciones menos importaciones de mercancías; negativo = déficit. Un superávit no "
                      "es mejor por sí mismo: puede venir de vender más o de comprar menos, como en 2020.",
                 advertencias=(
@@ -262,28 +306,33 @@ SECCIONES: dict[str, tuple[str, list[Tarjeta]]] = {
         Tarjeta("exportaciones", "Exportaciones, suma de 12 meses",
                 "eco.externo.comercio.exportaciones_12m", "eco.externo.comercio.exportaciones",
                 "millones de dólares", derivar="suma12", cambio_en="%", percentil=False, decimales=0,
+                corto="Exportaciones",
                 nota="Dólares corrientes y valor bruto: incluye lo que costaron los insumos importados. La "
                      "serie tiene tendencia: no se muestra percentil histórico."),
         Tarjeta("importaciones", "Importaciones, suma de 12 meses",
                 "eco.externo.comercio.importaciones_12m", "eco.externo.comercio.importaciones",
                 "millones de dólares", derivar="suma12", cambio_en="%", percentil=False, decimales=0,
+                corto="Importaciones",
                 nota="Dólares corrientes. La mayor parte son insumos y piezas para producir, no bienes de "
                      "consumo. La serie tiene tendencia: no se muestra percentil histórico."),
         Tarjeta("petrolera", "Balanza petrolera, 12 meses", "eco.externo.comercio.balanza_petrolera_pib",
                 "eco.externo.comercio.balanza_petrolera", "% del PIB", derivar="suma12_usd_pib",
                 insumos=(FIX, PIB), dolares=True,
+                corto="Balanza petrolera (% del PIB)",
                 nota="Exportaciones menos importaciones de crudo, gasolinas, gas y otros petrolíferos. "
                      "Depende del precio, del volumen exportado y de cuánto se refina en el país."),
         Tarjeta("eeuu", "Manufacturas que van a Estados Unidos, 12 meses",
                 "eco.externo.comercio.manufacturas_eeuu_pct", "eco.externo.comercio.manufacturas_eeuu",
                 "% de las exportaciones manufactureras", derivar="suma12_razon", dolares=True,
                 insumos=("eco.externo.comercio.manufacturas",),
+                corto="Manufacturas a EE. UU. (% del total)",
                 nota="Mide concentración en un solo mercado. Más concentración puede reflejar integración y "
                      "también mayor exposición a lo que ocurra en ese país."),
     ]),
     "fiscal": ("Finanzas públicas", [
         Tarjeta("balance", "Balance presupuestario, 12 meses", "eco.fiscal.balance.presupuestario_pib",
                 "eco.fiscal.balance.presupuestario", "% del PIB", derivar="suma12_pib", insumos=(PIB,),
+                corto="Balance presupuestario (% del PIB)",
                 nota="Ingresos menos gasto del sector público federal; negativo = déficit. No es bueno ni "
                      "malo por sí mismo: depende de en qué se usa, cómo se financia y el momento económico.",
                 advertencias=(
@@ -301,21 +350,25 @@ SECCIONES: dict[str, tuple[str, list[Tarjeta]]] = {
                     "también se revisa.",)),
         Tarjeta("rfsp", "Balance amplio (RFSP), 12 meses", "eco.fiscal.balance.rfsp_pib",
                 "eco.fiscal.balance.rfsp", "% del PIB", derivar="suma12_pib", insumos=(PIB,),
+                corto="Balance amplio, RFSP (% del PIB)",
                 nota="Agrega al balance presupuestario obligaciones que quedan fuera del presupuesto (IPAB, "
                      "FONADIN, Pidiregas, banca de desarrollo). Es la medida de déficit más amplia que "
                      "publica Hacienda; negativo = déficit."),
         Tarjeta("tributarios", "Ingresos tributarios, 12 meses", "eco.fiscal.ingresos.tributarios_pib",
                 "eco.fiscal.ingresos.tributarios", "% del PIB", derivar="suma12_pib", insumos=(PIB,),
+                corto="Ingresos tributarios (% del PIB)",
                 nota="Solo impuestos federales: no incluye cuotas de seguridad social, ingresos "
                      "petroleros ni impuestos locales. Más recaudación puede venir de más actividad, de "
                      "mejor cobro o de tasas más altas."),
         Tarjeta("gasto", "Gasto neto, 12 meses", "eco.fiscal.gasto.neto_pib", "eco.fiscal.gasto.neto",
                 "% del PIB", derivar="suma12_pib", insumos=(PIB,),
+                corto="Gasto neto (% del PIB)",
                 nota="Todo el gasto presupuestario, incluidos intereses y participaciones a estados. No dice "
                      "en qué se gasta ni con qué resultado; también sube si cae el PIB, como en 2020."),
         Tarjeta("deuda", "Deuda amplia (SHRFSP)", "eco.fiscal.deuda.shrfsp_pib",
                 "eco.fiscal.deuda.shrfsp", "% del PIB", derivar="saldo_pib", insumos=(PIB,),
                 trimestral=True,
+                corto="Deuda amplia (% del PIB)",
                 nota="Deuda neta del sector público federal. Sube por nueva deuda, porque el peso se "
                      "deprecia o porque cae el PIB, como en 2020. No hay un umbral único a partir del cual "
                      "sea insostenible.",
@@ -329,6 +382,7 @@ SECCIONES: dict[str, tuple[str, list[Tarjeta]]] = {
                 "eco.fiscal.deuda.costo_financiero_ingresos", "eco.fiscal.deuda.costo_financiero",
                 "% de los ingresos", derivar="suma12_razon",
                 insumos=("eco.fiscal.ingresos.presupuestarios",),
+                corto="Costo de la deuda (% de ingresos)",
                 nota="De cada 100 pesos de ingresos públicos, cuántos van a intereses y otros costos de la "
                      "deuda. Depende de cuánto se debe y de las tasas de interés."),
     ]),
@@ -336,10 +390,48 @@ SECCIONES: dict[str, tuple[str, list[Tarjeta]]] = {
         Tarjeta("homicidio", "Víctimas de homicidio doloso por mes (SESNSP)",
                 "seg.violencia_letal.homicidio.victimas_doloso_mensual",
                 "seg.violencia_letal.homicidio.victimas_doloso_mensual", "víctimas", cambio_en="%",
+                corto="Víctimas de homicidio doloso",
                 nota="Carpetas de investigación. Nueva metodología desde enero de 2026: no se compara con la "
                      "historia anterior. Ver el tablero de violencia letal."),
     ]),
 }
+
+
+def _mapa(paths: Paths, catalog: Catalog, mapa: dict[str, list]) -> str:
+    """Mapa de percentiles: todas las tarjetas comparables, mes a mes, sin combinarlas en un índice."""
+    ultimo = max(c["period"] for c in mapa["celdas"])
+    corte = f"{int(ultimo[:4]) - ANIOS_LINEA}{ultimo[4:]}"
+    celdas = [c for c in mapa["celdas"] if c["period"] > corte]
+    spec = ChartSpec(
+        chart_id="d2/mapa",
+        question="¿Qué indicadores están fuera de lo habitual respecto a su propia historia, y cuándo lo han "
+                 "estado?",
+        indicators=list(dict.fromkeys(mapa["indicadores"])),
+        caveats=[
+            "Fuera de lo habitual no quiere decir malo ni bueno. Por construcción, cada indicador pasa cerca "
+            "de una quinta parte de su historia en alguno de los dos extremos.",
+            "Las series que suben o bajan poco a poco durante años, como la deuda o los impuestos, tienden "
+            "a estar en un extremo al inicio y al final de su historia. Que haya más colores fuertes "
+            "en los años recientes se debe en parte a eso, no solo a que pasen cosas inusuales.",
+            "El color dice si el valor es alto o bajo, no si conviene. En los balances, un percentil bajo es "
+            "un déficit mayor; en el tipo de cambio, uno alto es una depreciación del peso.",
+            "Que varios indicadores estén en un extremo a la vez no prueba que uno cause a otro, y varios "
+            "comparten datos (las cuentas públicas, el PIB, el tipo de cambio): no son señales "
+            "independientes. Por eso no se suman ni se promedian.",
+            f"Cada mes se compara con toda la historia disponible desde {VENTANA[:4]}, incluidos los meses "
+            "posteriores. Las series cortas empiezan después y las que tienen tendencia usan su cambio "
+            "frente al mismo mes del año anterior.",
+            "Los indicadores se publican con distinto rezago: el último mes con color no es el mismo en "
+            "todos. Las cifras recientes son preliminares.",
+            "Las advertencias de cada indicador están en su sección, más abajo.",
+        ],
+        transformations=mapa["pasos"],
+        series_usadas=list(dict.fromkeys(mapa["series"])),
+        periodos=sorted({c["period"] for c in celdas}),
+        advertir_fuentes=False,
+    )
+    write_chart(paths, catalog, spec, {"celdas": pl.DataFrame(celdas)}, extra={"filas": mapa["filas"]})
+    return spec.chart_id
 
 
 def build(paths: Paths, catalog: Catalog) -> list[str]:
@@ -350,6 +442,7 @@ def build(paths: Paths, catalog: Catalog) -> list[str]:
         return indicator_values(obs, catalog, ind_id).select("geo_id", "period", "period_start", "value")
 
     built = []
+    mapa: dict[str, list] = {"filas": [], "celdas": [], "pasos": [], "indicadores": [], "series": []}
     for seccion, (titulo, tarjetas) in SECCIONES.items():
         filas, lineas, indicadores, series, transformaciones, caveats, propias = [], [], [], [], [], [], []
         for t in tarjetas:
@@ -366,6 +459,12 @@ def build(paths: Paths, catalog: Catalog) -> list[str]:
                                       & (pl.col("period") == ctx["periodo"])).is_empty()
             if en_curso and t.base == "eco.precios.politica_monetaria.tasa_objetivo":
                 ctx["periodo_texto"] += " (mes en curso)"
+            if t.corto and (fila := _fila_mapa(t, valores, rupturas, unidad)):
+                mapa["filas"].append({"seccion": titulo, **fila[0]})
+                mapa["celdas"] += fila[1]
+                mapa["pasos"] += pasos + fila[2]
+                mapa["indicadores"] += [t.indicador, t.base, *t.insumos]
+                mapa["series"] += sids
             if mensual is not None:
                 ctx["periodo_texto"] = f"12 meses a {ctx['periodo_texto']}"
                 ctx["detalle"] = (_monto(mensual, t.dolares)
@@ -407,4 +506,6 @@ def build(paths: Paths, catalog: Catalog) -> list[str]:
         write_chart(paths, catalog, spec, {"lineas": pl.DataFrame(lineas)},
                     extra={"seccion": titulo, "tarjetas": filas})
         built.append(spec.chart_id)
+    if mapa["filas"]:
+        built.append(_mapa(paths, catalog, mapa))
     return built

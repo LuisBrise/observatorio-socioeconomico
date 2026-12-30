@@ -35,6 +35,9 @@ class ChartSpec:
     series_usadas: list[str] | None = None
     # Años que cubre la gráfica cuando sus tablas no tienen columna de periodo (p. ej., sumas).
     periodos: list[str] | None = None
+    # Falso en gráficas de conjunto: las advertencias de "una sola fuente" están en la sección de cada
+    # indicador.
+    advertir_fuentes: bool = True
 
 
 def series_base(catalog: Catalog, ind_id: str) -> list[str]:
@@ -110,7 +113,7 @@ def write_chart(paths: Paths, catalog: Catalog, spec: ChartSpec,
     from observatorio.validation.cross_source import series_origin
 
     una_fuente: dict[str, list[str]] = {}
-    for ind_id in spec.indicators:
+    for ind_id in spec.indicators if spec.advertir_fuentes else []:
         ind = catalog.indicators[ind_id]
         base = series_base(catalog, ind_id)
         if not ind.series and any(catalog.indicators[i].series == base for i in spec.indicators):

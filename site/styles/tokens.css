@@ -18,6 +18,9 @@
   --obs-compare: #c98500;       /* comparador */
   /* Rampa ordinal de un tono (validada): de menor a mayor énfasis */
   --obs-ord-1: #b3abeb; --obs-ord-2: #7c6fd6; --obs-ord-3: #4a3aa7;
+  /* Rampa divergente (mapa de percentiles): ocre = bajo, gris = habitual, violeta = alto. Sin juicio de valor.
+     Validada para daltonismo; los dos brazos tienen la misma luminosidad. */
+  --obs-div-1: #854f00; --obs-div-2: #dca23a; --obs-div-3: #e2e1dc; --obs-div-4: #a399ea; --obs-div-5: #4a3aa7;
   --obs-font: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 /* Los componentes siguen el tema de la página (botón de Quarto), no el del sistema: si siguieran al sistema,
@@ -27,6 +30,7 @@
   --obs-muted: #898781; --obs-grid: #2c2c2a; --obs-axis: #383835; --obs-context: #4a4a46;
   --obs-band: rgba(195, 194, 183, 0.14); --obs-focus: #9085e9; --obs-compare: #c98500;
   --obs-ord-1: #5a4cc0; --obs-ord-2: #9085e9; --obs-ord-3: #c4bdf5;
+  --obs-div-1: #edb95a; --obs-div-2: #86600f; --obs-div-3: #3a3a37; --obs-div-4: #6455cc; --obs-div-5: #bdb4fa;
 }
 
 .obs-chart { font-family: var(--obs-font); color: var(--obs-ink); margin: 1.5rem 0 2rem; }
@@ -66,3 +70,10 @@
 
 /* Panel "Fuente y método": las URL y los SHA-256 no tienen espacios; se parten en lugar de cortarse. */
 .obs-chart details li, .obs-chart details code { overflow-wrap: anywhere; white-space: normal; }
+
+/* D2 · mapa de percentiles */
+.obs-key-cell { width: 14px; height: 14px; border-radius: 2px; display: inline-block; }
+.obs-tabla { overflow-x: auto; }
+.obs-tabla table { border-collapse: collapse; font-size: .82rem; font-variant-numeric: tabular-nums; margin: .5rem 0; }
+.obs-tabla th, .obs-tabla td { padding: .25rem .8rem .25rem 0; text-align: left; border-bottom: 1px solid var(--obs-grid); }
+.obs-tabla .num { text-align: right; white-space: nowrap; }

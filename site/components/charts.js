@@ -13,6 +13,7 @@ const DEFAULT_TOKENS = {
   surface: "#fcfcfb", ink: "#0b0b0b", ink2: "#52514e", muted: "#898781", grid: "#e1e0d9",
   axis: "#c3c2b7", context: "#c9c8c0", band: "rgba(82, 81, 78, 0.12)", focus: "#4a3aa7",
   compare: "#c98500", ord1: "#b3abeb", ord2: "#7c6fd6", ord3: "#4a3aa7",
+  div1: "#854f00", div2: "#dca23a", div3: "#e2e1dc", div4: "#a399ea", div5: "#4a3aa7",
   font: "system-ui, -apple-system, 'Segoe UI', sans-serif",
 };
 
@@ -21,6 +22,7 @@ const TOKEN_VARS = {
   grid: "--obs-grid", axis: "--obs-axis", context: "--obs-context", band: "--obs-band",
   focus: "--obs-focus", compare: "--obs-compare", font: "--obs-font",
   ord1: "--obs-ord-1", ord2: "--obs-ord-2", ord3: "--obs-ord-3",
+  div1: "--obs-div-1", div2: "--obs-div-2", div3: "--obs-div-3", div4: "--obs-div-4", div5: "--obs-div-5",
 };
 
 export function readTokens(doc = globalThis.document) {
@@ -196,7 +198,9 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
   // Pie de fuente + panel de procedencia ("¿De dónde viene esto?").
   function procedencia(prov, { csv = [] } = {}) {
     const fuentes = [...new Set(prov.series.map((s) => `${s.source}, ${s.dataset}`))].join("; ");
-    const vint = prov.series.map((s) => s.vintage).sort().at(-1);
+    const vints = [...new Set(prov.series.map((s) => s.vintage))].sort();
+    const vint = vints.length > 1 ? `${vints.length} versiones de datos; la más reciente, ${vints.at(-1)}`
+      : `vintage ${vints[0]}`;
     const items = prov.series.map((s) => el("li", {}, [
       el("code", { text: s.series_id }), ` · vintage ${s.vintage} · consultado ${s.retrieved_at}`,
       s.source_declared_version ? ` · versión declarada por la fuente: ${s.source_declared_version}` : "",
@@ -215,7 +219,7 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
       el("li", {}, [el("code", { text: g }), ` (${m.length}): ${m.join(", ")}`]));
     return el("div", {}, [
       el("p", { class: "obs-source" }, [
-        `Fuente: ${fuentes} (vintage ${vint}). Licencia: ${prov.licenses.join(", ")}. `,
+        `Fuente: ${fuentes} (${vint}). Licencia: ${prov.licenses.join(", ")}. `,
         ...csv.flatMap(([name, href], i) => [i ? " · " : "Datos: ", el("a", { href, text: name })]),
       ]),
       el("details", {}, [
@@ -815,7 +819,100 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
     return el("div", { class: "obs-tarjetas" }, data.tarjetas.map(tarjeta));
   }
 
-  return { legend, serieDistribucion, multiplesReferencia, abanico, lineasTramos, pesas,
+  // Gráfica 2.1 · Mapa de percentiles: filas = indicadores, columnas = meses. El color separa lo inusualmente
+  // bajo (ocre) de lo inusualmente alto (violeta); lo habitual queda en gris. No es un juicio de valor.
+  function mapaPercentiles(data, { tokens: t = DEFAULT_TOKENS, width = 720 } = {}) {
+    const clases = [
+      { hasta: 10, color: t.div1, texto: "10 o menos: muy bajo" }, { hasta: 30, color: t.div2, texto: "11 a 30" },
+      { hasta: 70, color: t.div3, texto: "31 a 70: habitual" }, { hasta: 90, color: t.div4, texto: "71 a 90" },
+      { hasta: 100, color: t.div5, texto: "más de 90: muy alto" },
+    ];
+    const color = (p) => clases.find((c) => p <= c.hasta).color;
+    const angosto = width < 620;
+    // En teléfono la etiqueta va arriba de su franja; en escritorio, a la izquierda.
+    const alto = angosto ? 12 : 16, paso = angosto ? 34 : 20, sup = angosto ? 17 : 0;
+    const izq = angosto ? 2 : 272, der = 38;
+    const encabezados = [];
+    const pos = new Map();
+    let y = 0, seccion = null;
+    for (const f of data.filas) {
+      if (f.seccion !== seccion) {
+        y += seccion === null ? 14 : 24;
+        encabezados.push({ texto: f.seccion, y });
+        seccion = f.seccion;
+        y += 8;
+      }
+      pos.set(f.id, y + sup);
+      y += paso;
+    }
+    const total = y;
+    const inicio = (p) => new Date(`${p}-01T00:00:00Z`);
+    const fin = (p) => { const d = inicio(p); d.setUTCMonth(d.getUTCMonth() + 1); return d; };
+    const porId = new Map(data.filas.map((f) => [f.id, f]));
+    const num = (v, d) => (v < 0 ? "−" : "") + new Intl.NumberFormat("es-MX",
+      { minimumFractionDigits: Math.abs(v) >= 100 ? 0 : d, maximumFractionDigits: Math.abs(v) >= 100 ? 0 : d }).format(Math.abs(v));
+    const conUnidad = (f, v) => `${num(v, f.decimales)} ${f.unidad}`;
+    const mesTxt = (p) => new Intl.DateTimeFormat("es-MX", { month: "short", year: "numeric", timeZone: "UTC" }).format(inicio(p));
+    const celdas = data.celdas.map((d) => ({ ...d, x1: inicio(d.period), x2: fin(d.period), y1: pos.get(d.fila),
+      y2: pos.get(d.fila) + alto }));
+    const meses = data.celdas.map((d) => d.period).sort();
+    const dominio = [inicio(meses[0]), fin(meses.at(-1))];
+    const filas = data.filas.map((f) => ({ ...f, y: pos.get(f.id) + alto / 2, yEt: pos.get(f.id) - 8 }));
+    const plot = Plot.plot({
+      document: doc, width, height: total + 24, marginLeft: izq, marginRight: der, marginTop: 4, marginBottom: 20,
+      style: baseStyle(t),
+      x: { type: "utc", domain: dominio, ticks: angosto ? 5 : 10, tickSize: 0, label: null },
+      y: { axis: null, domain: [0, total], range: [4, total + 4] },
+      marks: [
+        Plot.rect(celdas, { x1: "x1", x2: "x2", y1: "y1", y2: "y2", fill: (d) => color(d.percentil),
+          insetRight: -0.25, shapeRendering: "crispEdges" }),
+        Plot.text(encabezados, { text: "texto", y: "y", frameAnchor: "left", dx: 2 - izq, textAnchor: "start",
+          fontWeight: 600, fill: t.ink, lineAnchor: "middle", dy: -3 }),
+        Plot.text(filas, angosto
+          ? { text: "etiqueta", y: "yEt", frameAnchor: "left", textAnchor: "start", fill: t.ink2 }
+          : { text: "etiqueta", y: "y", frameAnchor: "left", dx: -8, textAnchor: "end", fill: t.ink2 }),
+        Plot.text(filas, { text: (d) => (d.hoy == null ? "n. c." : String(d.hoy)), y: "y", frameAnchor: "right",
+          dx: der - 2, textAnchor: "end", fill: t.ink, fontVariant: "tabular-nums" }),
+        Plot.text(["Último"], { y: () => encabezados[0].y, frameAnchor: "right", dx: der - 2, dy: -3,
+          textAnchor: "end", fill: t.muted }),
+        Plot.tip(celdas, Plot.pointer({ x: (d) => new Date((+d.x1 + +d.x2) / 2), y: (d) => (d.y1 + d.y2) / 2,
+          fill: t.surface, stroke: t.axis, maxRadius: 24, lineWidth: angosto ? 10 : 24, title: (d) => {
+            const f = porId.get(d.fila);
+            return `${f.etiqueta}\n${mesTxt(d.period)}: ${conUnidad(f, d.value)}\nPercentil ${d.percentil} (desde ${f.desde.slice(0, 4)})`;
+          } })),
+      ],
+    });
+    const lista = (fs) => (fs.length ? fs.map((f) => `${f.etiqueta.replace(/ \((.*)\)$/, ", $1")}: ${f.hoy}`).join("; ") : "ninguno");
+    const altos = data.filas.filter((f) => f.hoy != null && f.hoy > 90).sort((a, b) => b.hoy - a.hoy);
+    const bajos = data.filas.filter((f) => f.hoy != null && f.hoy <= 10).sort((a, b) => a.hoy - b.hoy);
+    plot.setAttribute("role", "img");
+    plot.setAttribute("aria-label", `Mapa de percentiles de ${data.filas.length} indicadores, de ${mesTxt(meses[0])} a ` +
+      `${mesTxt(meses.at(-1))}. Muy altos en su último dato: ${lista(altos)}. Muy bajos: ${lista(bajos)}.`);
+    const rotas = data.filas.filter((f) => f.ruptura);
+    const celda = (tag, texto, clase) => el(tag, { text: texto, ...(clase ? { class: clase } : {}) });
+    return el("div", {}, [
+      el("p", { class: "obs-sub" }, [el("strong", { text: "Muy altos para su historia (percentil del último dato): " }), `${lista(altos)}.`]),
+      el("p", { class: "obs-sub" }, [el("strong", { text: "Muy bajos: " }), `${lista(bajos)}.`]),
+      el("div", { class: "obs-legend", role: "list" }, clases.map((c) => el("span", { role: "listitem" },
+        [el("i", { class: "obs-key-cell", style: `background:${c.color}` }), c.texto]))),
+      plot,
+      ...rotas.map((f) => el("p", { class: "obs-source",
+        text: `n. c.: no comparable. ${f.etiqueta}: la fuente cambió su metodología en ${f.ruptura}; solo se comparan ` +
+          "entre sí los meses anteriores." })),
+      el("details", {}, [
+        el("summary", { text: "Ver el último dato de cada indicador en una tabla" }),
+        el("div", { class: "obs-tabla" }, el("table", {}, [
+          el("thead", {}, el("tr", {}, [celda("th", "Indicador"), celda("th", "Mes"), celda("th", "Valor", "num"),
+            celda("th", "Percentil", "num"), celda("th", "Historia desde")])),
+          el("tbody", {}, data.filas.map((f) => el("tr", {}, [celda("td", f.etiqueta), celda("td", f.periodo_texto),
+            celda("td", conUnidad(f, f.valor), "num"), celda("td", f.hoy == null ? "no comparable" : String(f.hoy), "num"),
+            celda("td", f.desde.slice(0, 4))]))),
+        ])),
+      ]),
+    ]);
+  }
+
+  return { mapaPercentiles, legend, serieDistribucion, multiplesReferencia, abanico, lineasTramos, pesas,
     panelesDefiniciones, dosFuentes, seriePreliminar, barrasEstatus, lineasSeries, puntosOrdenados, dispersion,
     serieMensual, tarjetas, procedencia, advertencias };
 }
