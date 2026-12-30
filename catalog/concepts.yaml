@@ -53,6 +53,10 @@
         - {id: eco.externo.remesas, nombre: Remesas}
         - {id: eco.externo.comercio, nombre: Comercio exterior de mercancías}
     - {id: eco.inversion, nombre: Inversión y crédito}
+    - id: eco.expectativas
+      nombre: Confianza y expectativas
+      conceptos:
+        - {id: eco.expectativas.confianza, nombre: Confianza del consumidor}
 - id: bie
   nombre: Bienestar, pobreza y distribución
   subdimensiones:
@@ -104,8 +108,14 @@
       nombre: Desapariciones
       conceptos:
         - {id: seg.desapariciones.registro, nombre: Personas desaparecidas y no localizadas registradas}
-    - {id: seg.victimizacion, nombre: Delitos y victimización}
-    - {id: seg.percepcion, nombre: Percepción de inseguridad}
+    - id: seg.victimizacion
+      nombre: Delitos y victimización
+      conceptos:
+        - {id: seg.victimizacion.prevalencia, nombre: Personas víctimas de algún delito}
+    - id: seg.percepcion
+      nombre: Percepción de inseguridad
+      conceptos:
+        - {id: seg.percepcion.inseguridad, nombre: Personas que consideran inseguro el lugar donde viven}
     - {id: seg.justicia, nombre: Justicia}
     - {id: seg.capacidades, nombre: Capacidades y gasto}
     - {id: seg.violencia_organizada, nombre: Violencia organizada}

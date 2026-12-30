@@ -18,6 +18,6 @@ El observatorio no publica opiniones propias.
 - [Violencia letal y desapariciones](dashboards/d4-violencia/index.qmd): homicidios en México,
   América Latina y el mundo, asesinatos de mujeres y feminicidio, y registro de personas desaparecidas.
 - [Pulso de México](dashboards/d2-pulso/index.qmd): indicadores recientes de precios, actividad,
-  empleo, seguridad y demografía, cada uno frente a su propia historia (en construcción).
+  empleo, seguridad, percepción y demografía, cada uno frente a su propia historia (en construcción).
 - [Democracia e instituciones](dashboards/d3-democracia/index.qmd): índices de democracia en México y la región,
   con su margen de incertidumbre (en construcción).

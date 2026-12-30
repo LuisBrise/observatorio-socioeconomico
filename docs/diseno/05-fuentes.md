@@ -91,7 +91,9 @@ Agrupadas por el dashboard que alimentan (ver [09 · Dashboards](09-dashboards-i
 | **SHCP · Estadísticas oportunas de finanzas públicas** | Ingresos, gasto, balance, RFSP, deuda | Datos abiertos | Mensual / trimestral | Definiciones amplias vs estrechas del déficit; elegir y documentar. |
 | **SESNSP · Incidencia delictiva** | Víctimas y carpetas por delito, entidad y municipio | Datos abiertos (CSV) | Mensual | Registro administrativo de fiscalías; metodología nueva desde 2015; subregistro (cifra negra). |
 | **INEGI · Defunciones registradas** | Homicidios desde 1990 (certificados de defunción) | Datos abiertos / microdatos | Anual (rezago de varios meses) | Clasificación por causa; diferencias entre año de ocurrencia y de registro. |
-| **INEGI · ENSU** | Percepción de inseguridad en ciudades | Datos abiertos | Trimestral | Solo zonas urbanas; mide percepción, no incidencia. |
+| **INEGI · ENSU** | Percepción de inseguridad en ciudades | API (token gratuito) | Trimestral | Solo ciudades de la encuesta; mide percepción, no incidencia. |
+| **INEGI · ENVIPE** | Percepción de inseguridad (colonia, municipio, estado) y víctimas de delitos | API (token gratuito) | Anual (septiembre) | Las víctimas son del año anterior a la encuesta; no capta homicidios. |
+| **INEGI y Banxico · ENCO** | Confianza del consumidor y sus componentes | API (token gratuito) | Mensual | 32 ciudades; encuesta telefónica de abril a julio de 2020. |
 | **INEGI · Pobreza multidimensional** | Pobreza oficial (bienal) | Datos abiertos | Bienal | Transición institucional desde CONEVAL (2025): verificar continuidad metodológica. |
 
 ### Fase 1c · Instituciones y democracia (D3)

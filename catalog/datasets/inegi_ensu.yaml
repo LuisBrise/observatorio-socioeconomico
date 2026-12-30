@@ -1,0 +1,37 @@
+id: inegi_ensu
+nombre: Percepción de inseguridad en las ciudades (INEGI, ENSU)
+fuente: inegi
+conector: inegi_bie
+url: https://www.inegi.org.mx/programas/ensu/
+acceso:
+  metodo: api
+  endpoint: https://www.inegi.org.mx/app/api/indicadores/desarrolladores/jsonxml/INDICATOR
+  credenciales: env:INEGI_TOKEN
+  formato: json
+licencia:
+  nombre: Términos de libre uso de la información del INEGI
+  url: https://www.inegi.org.mx/inegi/terminos.html
+  redistribucion: permitida_con_atribucion
+cobertura:
+  geografica: Áreas urbanas de interés de las 32 entidades (91 en 2026); no representa a todo el país
+  temporal: Trimestral desde el tercer trimestre de 2013; falta el segundo de 2020
+  poblacion: Personas de 18 años y más que viven en esas ciudades
+frecuencia: trimestral
+rezago_tipico_dias: 25
+calendario: Enero, abril, julio y octubre, unas tres semanas después del trimestre.
+metodologia: https://www.inegi.org.mx/programas/ensu/
+revisiones: INEGI no suele revisar los trimestres ya publicados.
+limitaciones: >
+  Mide lo que la gente percibe, no cuántos delitos ocurren. Es una encuesta: tiene margen de error y la API no lo
+  incluye. El segundo trimestre de 2020 no se levantó por la pandemia.
+archivos: ["BISE/6200028416"]
+series:
+  - codigo: "6200028416"
+    indicador: seg.percepcion.inseguridad.ciudad
+    unidad: '% de la población de 18 años y más de las ciudades de la encuesta'
+    origen: inegi_ensu
+umbrales:
+  revision_advertencia_pct: 1.0
+  revision_advertencia_share: 0.1
+  caida_cobertura_pct: 0.0
+fecha_alta: 2026-12-30

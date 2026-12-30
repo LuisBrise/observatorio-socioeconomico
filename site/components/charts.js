@@ -53,6 +53,20 @@ export function themeTokens(Generators, doc = globalThis.document) {
 const fmtNum = new Intl.NumberFormat("es-MX", { maximumFractionDigits: 0 });
 const fmt1 = new Intl.NumberFormat("es-MX", { maximumFractionDigits: 1 });
 const year = (d) => +String(d.period).slice(0, 4);
+// Periodo → fecha de inicio: `AAAA`, `AAAA-MM` o `AAAA-Qn` (trimestre).
+const fechaPeriodo = (p) => {
+  const [y, m = "01"] = String(p).split("-");
+  const mes = m.startsWith("Q") ? String((+m[1] - 1) * 3 + 1).padStart(2, "0") : m;
+  return new Date(`${y}-${mes}-01T00:00:00`);
+};
+const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre",
+  "noviembre", "diciembre"];
+const textoPeriodo = (p) => {
+  const [y, m] = String(p).split("-");
+  if (!m) return y;
+  return m.startsWith("Q") ? `${["primer", "segundo", "tercer", "cuarto"][+m[1] - 1]} trimestre de ${y}`
+    : `${MESES[+m - 1]} de ${y}`;
+};
 
 export function createCharts({ Plot, document: doc = globalThis.document }) {
   const el = (tag, attrs = {}, children = []) => {
@@ -608,8 +622,9 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
   // cifras preliminares. Cada serie declara su color con un token (focus, compare, ink2...).
   function lineasSeries(data, { tokens: t = DEFAULT_TOKENS, width = 720, unidad = "", series = [],
     millones = false, preliminar = "Cifra preliminar", leyendaHueco = "Cifra preliminar",
-    cortoPendiente = null } = {}) {
-    const fmtV = (v) => (millones ? fmt2.format(v / 1e6) : fmtNum.format(v));
+    cortoPendiente = null, decimales = 0 } = {}) {
+    const fd = new Intl.NumberFormat("es-MX", { minimumFractionDigits: decimales, maximumFractionDigits: decimales });
+    const fmtV = (v) => (millones ? fmt2.format(v / 1e6) : fd.format(v));
     const color = Object.fromEntries(series.map((s) => [s.key, t[s.color] ?? s.color]));
     const label = Object.fromEntries(series.map((s) => [s.key, s.label]));
     const corto = Object.fromEntries(series.map((s) => [s.key, s.corto ?? s.label]));
@@ -649,7 +664,7 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
           text: (d) => `${corto[d.serie]}: ${fmtV(d.value)}` +
             (cortoPendiente?.[d.obs_status] ? `\n(${cortoPendiente[d.obs_status]})` : "") }),
         Plot.tip(rows, Plot.pointer({ x: "year", y: "value", fill: t.surface, stroke: t.axis,
-          title: (d) => `${label[d.serie]} · ${d.period}\n${fmtNum.format(d.value)} ${millones ? "" : unidad}`.trimEnd() +
+          title: (d) => `${label[d.serie]} · ${d.period}\n${fd.format(d.value)} ${millones ? "" : unidad}`.trimEnd() +
             (PENDIENTE[d.obs_status] ? `\n${PENDIENTE[d.obs_status]}` : "") })),
       ],
     });
@@ -718,7 +733,11 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
 
   // Series mensuales con rupturas metodológicas marcadas (línea vertical punteada). Las series
   // se cortan en la ruptura (no se une el último mes anterior con el primero posterior).
-  function serieMensual(data, { tokens: t = DEFAULT_TOKENS, width = 720, unidad = "", series = [] } = {}) {
+  // `referencia` ({valor, texto}) dibuja una línea guía y `banda` ({desde, hasta, texto}), un tramo sombreado; `dominio` fija el eje cuando el cero no significa nada;
+  // las series con `corto` llevan su último valor escrito al final de la línea.
+  function serieMensual(data, { tokens: t = DEFAULT_TOKENS, width = 720, unidad = "", series = [], decimales = 0,
+                                referencia = null, banda = null, dominio = null } = {}) {
+    const fv = new Intl.NumberFormat("es-MX", { minimumFractionDigits: decimales, maximumFractionDigits: decimales });
     const color = Object.fromEntries(series.map((s) => [s.key, t[s.color] ?? s.color]));
     const label = Object.fromEntries(series.map((s) => [s.key, s.label]));
     const dash = Object.fromEntries(series.map((s) => [s.key, s.dash ? "4,3" : null]));
@@ -727,22 +746,33 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
     const corte = (p) => (data.rupturas ?? []).filter((r) => p >= r).length;
     const rows = data.serie.filter((d) => label[d.serie])
       .map((d) => ({ ...d, x: fecha(d.period), tramo: `${d.serie}-${corte(d.period)}` }));
+    const finales = series.filter((s) => s.corto)
+      .map((s) => ({ ...rows.filter((d) => d.serie === s.key).at(-1), corto: s.corto }));
     const fig = Plot.plot({
       document: doc, width, height: Math.round(Math.min(400, Math.max(280, width * 0.5))),
-      marginLeft: 56, marginRight: 20, marginTop: 30, style: baseStyle(t),
+      marginLeft: 56, marginRight: finales.length ? 92 : 20, marginTop: 30, style: baseStyle(t),
       x: { label: null, type: "utc", ticks: Math.max(4, Math.floor(width / 110)) },
-      y: { label: unidad, labelAnchor: "top", nice: true, domain: [0, Math.max(...rows.map((d) => d.value)) * 1.08],
+      y: { label: unidad, labelAnchor: "top", nice: true,
+        domain: dominio ?? [0, Math.max(...rows.map((d) => d.value)) * 1.08],
         tickFormat: (v) => fmtNum.format(v) },
       marks: [
         Plot.gridY({ stroke: t.grid, strokeOpacity: 1 }),
-        Plot.ruleY([0], { stroke: t.axis }),
+        dominio ? null : Plot.ruleY([0], { stroke: t.axis }),
+        banda ? Plot.rectX([banda], { x1: (d) => fecha(d.desde), x2: (d) => fecha(d.hasta), fill: t.band }) : null,
+        ...(referencia ? [
+          Plot.ruleY([referencia.valor], { stroke: t.ink2, strokeDasharray: "4,3" }),
+        ] : []),
+        Plot.dot(finales, { x: "x", y: "value", r: 3.5, fill: (d) => color[d.serie], stroke: t.surface,
+          strokeWidth: 1.5 }),
+        Plot.text(finales, { x: "x", y: "value", dx: 8, textAnchor: "start", fill: t.ink,
+          text: (d) => `${d.corto}: ${fv.format(d.value)}` }),
         Plot.ruleX(rupt, { x: "x", stroke: t.axis, strokeDasharray: "3,3" }),
         Plot.text(rupt, { x: "x", frameAnchor: "top", dy: -16, textAnchor: "end", dx: -4, fill: t.muted,
           fontSize: 10, text: () => "Nueva metodología →" }),
         ...series.map((s) => Plot.lineY(rows.filter((d) => d.serie === s.key), { x: "x", y: "value", z: "tramo",
           stroke: color[s.key], strokeWidth: s.dash ? 1.5 : 2, strokeDasharray: dash[s.key] })),
         Plot.tip(rows, Plot.pointer({ x: "x", y: "value", fill: t.surface, stroke: t.axis,
-          title: (d) => `${label[d.serie]} · ${d.period}\n${fmtNum.format(d.value)} ${unidad}` })),
+          title: (d) => `${label[d.serie]} · ${textoPeriodo(d.period)}\n${fv.format(d.value)} ${unidad}` })),
       ],
     });
     fig.setAttribute("role", "img");
@@ -750,7 +780,12 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
     return el("div", {}, [
       el("div", { class: "obs-legend" }, series.map((s) => el("span", {}, [
         el("i", { class: "obs-key-line", style: `border-color:${color[s.key]}${s.dash ? ";border-top-style:dashed" : ""}` }),
-        s.label]))),
+        s.label])).concat([
+        referencia ? el("span", {}, [el("i", { class: "obs-key-line",
+          style: `border-color:${t.ink2};border-top-style:dashed` }), referencia.texto]) : null,
+        banda ? el("span", {}, [el("i", { style: `display:inline-block;width:10px;height:14px;background:${t.band}` }),
+          banda.texto]) : null,
+      ])),
       fig,
     ]);
   }
@@ -771,7 +806,7 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
       const plazo = c.anual ? "un año" : "12 meses";
       const signo = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + fc.format(Math.abs(v));
       const rows = data.lineas.filter((d) => d.tarjeta === c.id)
-        .map((d) => ({ ...d, x: new Date(`${d.period}${c.anual ? "-01" : ""}-01T00:00:00`) }));
+        .map((d) => ({ ...d, x: fechaPeriodo(d.period) }));
       const ultimo = rows.at(-1);
       const unidad = c.unidad === "%" ? " %" : "";
       const linea = Plot.plot({
@@ -795,7 +830,7 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
       linea.setAttribute("role", "img");
       linea.setAttribute("aria-label", c.anual
         ? `${c.titulo}: dato anual de ${rows[0].period} a ${ultimo.period}.`
-        : `${c.titulo}: últimos ${rows.length} meses; banda = rango desde ${c.rango.desde.slice(0, 4)}.`);
+        : `${c.titulo}: últimos ${rows.length} ${c.periodo.includes("Q") ? "trimestres" : "meses"}; banda = rango desde ${c.rango.desde.slice(0, 4)}.`);
       const pct = c.percentil == null ? null : Plot.plot({
         document: doc, width: w, height: 30, marginLeft: 4, marginRight: 4, marginTop: 4, marginBottom: 14,
         style: { ...baseStyle(t), fontSize: "10px" },
@@ -981,6 +1016,86 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
     ]);
   }
 
+  // Paneles con escala propia (unidades distintas): se compara la forma, no la altura. Marca el máximo de cada serie y
+  // deja el hueco donde falta un trimestre. Todos comparten el eje del tiempo.
+  function panelesPropios(data, { tokens: t = DEFAULT_TOKENS, width = 720 } = {}) {
+    const cols = Math.min(2, Math.max(1, Math.floor((width + 24) / 320)));
+    const panelW = Math.floor((width - (cols - 1) * 24) / cols);
+    const filas = data.serie.map((d) => ({ ...d, x: fechaPeriodo(d.period) }));
+    const tiempo = [new Date(Math.min(...filas.map((d) => d.x))), new Date(Math.max(...filas.map((d) => d.x)))];
+    const paneles = data.paneles.map((p) => {
+      const rows = filas.filter((d) => d.serie === p.id);
+      const salto = rows[0].period.includes("Q") ? 100 : 370; // días entre dos datos seguidos
+      let tramo = 0;
+      rows.forEach((d, i) => { if (i && (d.x - rows[i - 1].x) / 864e5 > salto) tramo += 1; d.tramo = tramo; });
+      const max = rows.find((d) => d.period === p.maximo_periodo);
+      const ultimo = rows.at(-1);
+      const baja = rows.length > 1 && rows.at(-2).value > ultimo.value; // la etiqueta va del lado libre de la línea
+      const f1 = new Intl.NumberFormat("es-MX", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      const fig = Plot.plot({
+        document: doc, width: panelW, height: 170, marginLeft: 30, marginRight: 14, marginTop: 20, marginBottom: 22,
+        style: { ...baseStyle(t), fontSize: "11px" },
+        x: { label: null, type: "utc", domain: tiempo, ticks: 4, tickSize: 0 },
+        y: { label: null, domain: [0, p.maximo * 1.12], ticks: 4, tickSize: 0 },
+        marks: [
+          Plot.gridY({ stroke: t.grid, strokeOpacity: 1, ticks: 4 }),
+          Plot.ruleY([0], { stroke: t.axis }),
+          Plot.lineY(rows, { x: "x", y: "value", z: "tramo", stroke: t.focus, strokeWidth: 2 }),
+          Plot.dot([max], { x: "x", y: "value", r: 4, fill: t.surface, stroke: t.focus, strokeWidth: 2 }),
+          Plot.text([max], { x: "x", y: "value", dy: -12, fill: t.ink, text: (d) => f1.format(d.value) }),
+          Plot.dot([ultimo], { x: "x", y: "value", r: 3.5, fill: t.focus, stroke: t.surface, strokeWidth: 1.5 }),
+          Plot.text([ultimo], { x: "x", y: "value", dy: baja ? 14 : -12, textAnchor: "end", dx: 8, fill: t.ink,
+            text: (d) => f1.format(d.value) }),
+          Plot.tip(rows, Plot.pointerX({ x: "x", y: "value", fill: t.surface, stroke: t.axis,
+            title: (d) => `${textoPeriodo(d.period)}\n${f1.format(d.value)}` })),
+        ],
+      });
+      fig.setAttribute("role", "img");
+      fig.setAttribute("aria-label", `${p.titulo}: máximo ${fmt1.format(p.maximo)} en ${textoPeriodo(p.maximo_periodo)}; ` +
+        `${fmt1.format(p.ultimo)} en ${textoPeriodo(p.ultimo_periodo)}.`);
+      fig.style.marginTop = "auto";
+      return el("div", { style: "display:flex;flex-direction:column" }, [
+        el("p", { class: "obs-sub", style: "margin:0;font-size:.78rem", text: p.tipo }),
+        el("p", { class: "obs-panel-title", text: p.titulo }),
+        el("p", { class: "obs-sub", style: "margin:0;font-size:.78rem", text: p.unidad }),
+        fig,
+      ]);
+    });
+    const hueco = el("i", { style: `display:inline-block;width:10px;height:10px;border-radius:50%;` +
+      `border:2px solid ${t.focus};background:transparent` });
+    return el("div", {}, [
+      el("div", { class: "obs-legend" }, [el("span", {}, [hueco, "Máximo de cada serie"])]),
+      el("div", { style: `display:grid;grid-template-columns:repeat(${cols},minmax(0,1fr));gap:1.2rem 24px` }, paneles),
+    ]);
+  }
+
+  const veces = (n, total, unidad) => (n === total ? `en los ${fmtNum.format(total)} ${unidad} con datos`
+    : `en ${fmtNum.format(n)} de los ${fmtNum.format(total)} ${unidad} con datos`);
+
+  function fraseEconomia(data) {
+    const r = data.resumen;
+    return el("p", { text: `En ${textoPeriodo(r.periodo)}, la situación del hogar recibió ${fmt1.format(r.cerca)} puntos y ` +
+      `la del país, ${fmt1.format(r.lejos)}. El hogar ha salido mejor calificado que el país ` +
+      `${veces(r.cerca_mayor, r.periodos, "meses")}, desde ${textoPeriodo(r.desde)}.` });
+  }
+
+  function fraseCercania(data) {
+    const r = data.resumen;
+    return el("p", { text: `En ${r.periodo}, ${fmtNum.format(r.cerca)} de cada 100 personas consideraron insegura su colonia y ` +
+      `${fmtNum.format(r.lejos)} de cada 100, su estado. El estado se percibe más inseguro que la colonia ` +
+      `${veces(r.lejos_mayor, r.periodos, "años")}, desde ${r.desde}.` });
+  }
+
+  function fraseDelitos(data) {
+    const p = Object.fromEntries(data.paneles.map((d) => [d.id, d]));
+    const anios = data.paneles.map((d) => +d.maximo_periodo.slice(0, 4));
+    const [a, b] = [Math.min(...anios), Math.max(...anios)];
+    const baja = (d) => `${fmtNum.format(Math.abs(d.cambio_pct))} %`;
+    return el("p", { text: `Las cuatro medidas llegaron a su máximo ${a === b ? `en ${a}` : `entre ${a} y ${b}`}. Desde entonces, ` +
+      `las víctimas de algún delito bajaron ${baja(p.victimas)}, los homicidios ${baja(p.homicidios)} y la percepción de ` +
+      `inseguridad en la ciudad ${baja(p.ciudad)}. La percepción sobre el estado bajó ${baja(p.estado)}.` });
+  }
+
   // D3 · Cambio entre dos años con los dos márgenes a la vista, separando lo que supera la incertidumbre.
   function cambioIntervalos(data, { tokens: t = DEFAULT_TOKENS, width = 720 } = {}) {
     const angosto = width < 560;
@@ -1130,7 +1245,7 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
       (resto ? `, aunque aclara que ${resto.replace(/\)$/, "")}: está cerca del umbral entre ambas categorías.` : ".")]);
   }
 
-  return { tablaInegiOnu, fraseInegiOnu, fraseNacimientos, panelesIntervalo, cambioIntervalos, tablaFuentes, fraseFuentes, fraseDemocracia, mapaPercentiles, legend, serieDistribucion, multiplesReferencia, abanico, lineasTramos, pesas,
+  return { panelesPropios, fraseEconomia, fraseCercania, fraseDelitos, tablaInegiOnu, fraseInegiOnu, fraseNacimientos, panelesIntervalo, cambioIntervalos, tablaFuentes, fraseFuentes, fraseDemocracia, mapaPercentiles, legend, serieDistribucion, multiplesReferencia, abanico, lineasTramos, pesas,
     panelesDefiniciones, dosFuentes, seriePreliminar, barrasEstatus, lineasSeries, puntosOrdenados, dispersion,
     serieMensual, tarjetas, procedencia, advertencias };
 }

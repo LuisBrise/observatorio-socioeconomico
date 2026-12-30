@@ -1,0 +1,58 @@
+# Revisión humana de atípicos (docs/diseno/06-pipeline-y-validacion.md §7).
+# resolucion: valor_real | dudoso | ruptura_metodologica | error_fuente | pendiente. Nunca se borran datos.
+- serie: inegi_enco:454186
+  geo: MEX
+  periodo: 2020-04
+  resolucion: ruptura_metodologica
+  nota: 'México: 42.33 → 32.09 (-24.2 %, z=-14). Cambio de método y pandemia a la vez: de abril a julio de 2020 los datos vienen de una encuesta telefónica (ETCO) que, según INEGI, no es estrictamente comparable. En agosto, cuando volvió la encuesta habitual (ENCO), la confianza seguía baja (35.4 puntos frente a 42.3 en marzo), así que la caída no es solo del método.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-30
+- serie: inegi_enco:454193
+  geo: MEX
+  periodo: 2020-04
+  resolucion: ruptura_metodologica
+  nota: 'México: 48.5 → 34.09 (-29.7 %, z=-20). Cambio de método y pandemia a la vez: de abril a julio de 2020 los datos vienen de una encuesta telefónica (ETCO) que, según INEGI, no es estrictamente comparable. En agosto, cuando volvió la encuesta habitual (ENCO), la confianza seguía baja (35.4 puntos frente a 42.3 en marzo), así que la caída no es solo del método.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-30
+- serie: inegi_enco:454207
+  geo: MEX
+  periodo: 2017-01
+  resolucion: valor_real
+  nota: 'México: 29.73 → 22.53 (-24.2 %, z=-9). Valor publicado. Coincide con el alza del precio de las gasolinas de enero de 2017 y la llegada de un nuevo gobierno en Estados Unidos, que la prensa señaló entonces (Expansión, 3 de febrero de 2017). Es una coincidencia en el tiempo, no una causa probada. En abril ya había vuelto al nivel de diciembre de 2016 o cerca.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-30
+- serie: inegi_enco:454207
+  geo: MEX
+  periodo: 2020-04
+  resolucion: ruptura_metodologica
+  nota: 'México: 38.87 → 28.42 (-26.9 %, z=-11). Cambio de método y pandemia a la vez: de abril a julio de 2020 los datos vienen de una encuesta telefónica (ETCO) que, según INEGI, no es estrictamente comparable. En agosto, cuando volvió la encuesta habitual (ENCO), la confianza seguía baja (35.4 puntos frente a 42.3 en marzo), así que la caída no es solo del método.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-30
+- serie: inegi_enco:454214
+  geo: MEX
+  periodo: 2017-01
+  resolucion: valor_real
+  nota: 'México: 33.54 → 25.16 (-25.0 %, z=-10). Valor publicado. Coincide con el alza del precio de las gasolinas de enero de 2017 y la llegada de un nuevo gobierno en Estados Unidos, que la prensa señaló entonces (Expansión, 3 de febrero de 2017). Es una coincidencia en el tiempo, no una causa probada. En abril ya había vuelto al nivel de diciembre de 2016 o cerca.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-30
+- serie: inegi_enco:454214
+  geo: MEX
+  periodo: 2018-07
+  resolucion: valor_real
+  nota: 'México: 39.67 → 53.78 (+35.6 %, z=11). Valor publicado. La encuesta se levanta los primeros 20 días del mes: fue la primera después de la elección presidencial del 1 de julio de 2018. Es una coincidencia en el tiempo, no una causa probada. El nivel se mantuvo en los meses siguientes.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-30
+- serie: inegi_enco:454221
+  geo: MEX
+  periodo: 2020-04
+  resolucion: ruptura_metodologica
+  nota: 'México: 24.94 → 14.41 (-42.2 %, z=-11). Cambio de método y pandemia a la vez: de abril a julio de 2020 los datos vienen de una encuesta telefónica (ETCO) que, según INEGI, no es estrictamente comparable. En agosto, cuando volvió la encuesta habitual (ENCO), la confianza seguía baja (35.4 puntos frente a 42.3 en marzo), así que la caída no es solo del método.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-30
+- serie: inegi_enco:454221
+  geo: MEX
+  periodo: 2020-05
+  resolucion: ruptura_metodologica
+  nota: 'México: 14.41 → 10.02 (-30.5 %, z=-7). Cambio de método y pandemia a la vez: de abril a julio de 2020 los datos vienen de una encuesta telefónica (ETCO) que, según INEGI, no es estrictamente comparable. En agosto, cuando volvió la encuesta habitual (ENCO), la confianza seguía baja (35.4 puntos frente a 42.3 en marzo), así que la caída no es solo del método.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-30

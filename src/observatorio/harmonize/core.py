@@ -45,6 +45,9 @@ STATUS_MAP: dict[str, dict[str, str]] = {
     "inegi_bie_coyuntura": {"": "A"},
     "inegi_pib": {"": "A"},
     "inegi_vitales": {"": "A"},
+    "inegi_enco": {"": "A"},
+    "inegi_ensu": {"": "A"},
+    "inegi_envipe": {"": "A"},
     "inegi_enr": {"": "A", "P": "P"},  # P = nacimientos recientes que aún se siguen registrando
     "onu_wpp_ind": {"E": "E", "F": "F"},  # E = estimación de la ONU; F = proyección (variante media)
     "vdem": {"": "A"},

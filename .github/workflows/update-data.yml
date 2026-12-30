@@ -64,6 +64,12 @@ jobs:
         run: scripts/actualizar.sh inegi_pib
       - name: Descargar y validar nacimientos y defunciones (INEGI; requiere el secreto INEGI_TOKEN)
         run: scripts/actualizar.sh inegi_vitales
+      - name: Descargar y validar confianza del consumidor (INEGI, ENCO; requiere el secreto INEGI_TOKEN)
+        run: scripts/actualizar.sh inegi_enco
+      - name: Descargar y validar percepción de inseguridad (INEGI, ENSU; requiere el secreto INEGI_TOKEN)
+        run: scripts/actualizar.sh inegi_ensu
+      - name: Descargar y validar víctimas y percepción nacional (INEGI, ENVIPE; requiere el secreto INEGI_TOKEN)
+        run: scripts/actualizar.sh inegi_envipe
       # inegi_enr no se consulta aquí: cada septiembre INEGI publica un reporte nuevo con otra dirección, que se
       # agrega a mano en catalog/datasets/inegi_enr.yaml.
       - name: Descargar y validar INEGI (población por entidad, años censales)

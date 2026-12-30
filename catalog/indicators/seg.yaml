@@ -112,3 +112,78 @@
     otros países con el mismo denominador. La diferencia entre ambas poblaciones es pequeña pero no nula.
   preguntas: [D4]
   fecha_alta: 2026-10-06
+
+- id: seg.percepcion.inseguridad.ciudad
+  nombre: Personas que consideran inseguro vivir en su ciudad
+  concepto: seg.percepcion.inseguridad
+  definicion: >
+    Porcentaje de personas de 18 años y más, en las ciudades de la encuesta, que consideran inseguro vivir en su ciudad.
+  unidad: '%'
+  facetas: {tipo_medicion: percepcion, cadena: percepcion, ritmo: coyuntural, direccion_normativa: menos_es_mejor, cobertura: [mexico]}
+  series: ['inegi_ensu:6200028416']
+  rangos_validos: {min: 0, max: 100}
+  atipicos: {z: 6.0, cambio_minimo: 0.25}
+  notas_interpretacion: >
+    Mide percepción, no delitos. Solo representa a las ciudades de la encuesta, no a todo el país.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: seg.percepcion.inseguridad.colonia
+  nombre: Personas que consideran insegura su colonia o localidad
+  concepto: seg.percepcion.inseguridad
+  definicion: >
+    Personas de 18 años y más que, a consecuencia de la delincuencia, consideran que vivir en su colonia (en zonas urbanas) o localidad (en zonas rurales) es inseguro, por cada 100 mil.
+  unidad: 'personas por cada 100 mil de 18 años y más'
+  facetas: {tipo_medicion: percepcion, cadena: percepcion, ritmo: coyuntural, direccion_normativa: menos_es_mejor, cobertura: [mexico]}
+  series: ['inegi_envipe:6200005815']
+  rangos_validos: {min: 0, max: 100000}
+  atipicos: {z: 6.0, cambio_minimo: 0.25}
+  notas_interpretacion: >
+    Mide percepción, no delitos. Se pregunta en marzo y abril de cada año.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: seg.percepcion.inseguridad.municipio
+  nombre: Personas que consideran inseguro su municipio
+  concepto: seg.percepcion.inseguridad
+  definicion: >
+    Personas de 18 años y más que, a consecuencia de la delincuencia, consideran que vivir en su municipio o demarcación territorial es inseguro, por cada 100 mil.
+  unidad: 'personas por cada 100 mil de 18 años y más'
+  facetas: {tipo_medicion: percepcion, cadena: percepcion, ritmo: coyuntural, direccion_normativa: menos_es_mejor, cobertura: [mexico]}
+  series: ['inegi_envipe:6200005816']
+  rangos_validos: {min: 0, max: 100000}
+  atipicos: {z: 6.0, cambio_minimo: 0.25}
+  notas_interpretacion: >
+    Mide percepción, no delitos. Se pregunta en marzo y abril de cada año.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: seg.percepcion.inseguridad.entidad
+  nombre: Personas que consideran insegura su entidad federativa
+  concepto: seg.percepcion.inseguridad
+  definicion: >
+    Personas de 18 años y más que, a consecuencia de la delincuencia, consideran que vivir en su entidad federativa es inseguro, por cada 100 mil.
+  unidad: 'personas por cada 100 mil de 18 años y más'
+  facetas: {tipo_medicion: percepcion, cadena: percepcion, ritmo: coyuntural, direccion_normativa: menos_es_mejor, cobertura: [mexico]}
+  series: ['inegi_envipe:6200002198']
+  rangos_validos: {min: 0, max: 100000}
+  atipicos: {z: 6.0, cambio_minimo: 0.25}
+  notas_interpretacion: >
+    Mide percepción, no delitos. Se pregunta en marzo y abril de cada año.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: seg.victimizacion.prevalencia.personas
+  nombre: Personas víctimas de algún delito en el año
+  concepto: seg.victimizacion.prevalencia
+  definicion: >
+    Personas de 18 años y más que fueron víctimas de al menos un delito durante el año, por cada 100 mil.
+  unidad: 'víctimas por cada 100 mil de 18 años y más'
+  facetas: {tipo_medicion: encuesta, cadena: resultado, ritmo: coyuntural, direccion_normativa: menos_es_mejor, cobertura: [mexico]}
+  series: ['inegi_envipe:6200002197']
+  rangos_validos: {min: 0, max: 100000}
+  atipicos: {z: 6.0, cambio_minimo: 0.25}
+  notas_interpretacion: >
+    Incluye los delitos que no se denunciaron. No incluye homicidios, porque la encuesta pregunta a las propias víctimas.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30

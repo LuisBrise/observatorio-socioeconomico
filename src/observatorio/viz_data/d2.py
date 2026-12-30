@@ -19,13 +19,14 @@ from observatorio.ingestion.base import RawStore
 from observatorio.paths import Paths
 from observatorio.pipeline import indicator_values, load_current, read_lock
 from observatorio.transform import LineageStep, get_transform
-from observatorio.viz_data import d2_demografia
+from observatorio.viz_data import d2_demografia, d2_percepcion
 from observatorio.viz_data.common import ChartSpec, write_chart
 
 VENTANA = "2005-01"  # inicio común de la historia de referencia (la ENOE empieza en 2005)
 ANIOS_LINEA = 10
 PIB = "eco.actividad.pib.nominal_trimestral"
 FIX = "eco.externo.tipo_cambio.fix_mensual"
+TRIMESTRES = ["primer", "segundo", "tercer", "cuarto"]
 MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
 
 
@@ -44,7 +45,7 @@ class Tarjeta:
     # "saldo_pib" = saldo de fin de mes como % del PIB (`insumos`: PIB trimestral).
     derivar: str = ""
     insumos: tuple[str, ...] = ()
-    cambio_en: str = "pp"     # "pp" (puntos) o "%" (variación relativa)
+    cambio_en: str = "pp"     # "pp" (puntos porcentuales), "abs" (en la unidad de la serie) o "%" (relativo)
     nota: str = ""
     # Las series con tendencia (índices de nivel) casi siempre están en su máximo: su percentil
     # histórico no informa y no se muestra.
@@ -60,6 +61,8 @@ class Tarjeta:
 
 def _mes(period: str) -> str:
     y, m = period.split("-")
+    if m.startswith("Q"):
+        return f"{TRIMESTRES[int(m[1]) - 1]} trimestre de {y}"
     return f"{MESES[int(m) - 1]} {y}"
 
 
@@ -165,12 +168,12 @@ def _contexto(v: pl.DataFrame, cambio_en: str, rupturas: list[str], con_percenti
     cambio = None
     if hace12.height and (ruptura is None or hace12["period"][0] >= ruptura):
         prev = hace12["value"][0]
-        cambio = ultimo["value"] - prev if cambio_en == "pp" else (ultimo["value"] / prev - 1) * 100
+        cambio = ultimo["value"] - prev if cambio_en != "%" else (ultimo["value"] / prev - 1) * 100
     # Rango típico del cambio en 12 meses: mediana del valor absoluto en la ventana histórica.
     s = hist.with_columns(pl.col("period_start").dt.offset_by("12mo").alias("_k"))
     pares = s.join(s.select(pl.col("_k").alias("period_start"), pl.col("value").alias("_prev")),
                    on="period_start")
-    dif = ((pares["value"] - pares["_prev"]) if cambio_en == "pp"
+    dif = ((pares["value"] - pares["_prev"]) if cambio_en != "%"
            else (pares["value"] / pares["_prev"] - 1) * 100)
     tipico = float(dif.abs().median()) if pares.height and ruptura is None else None
     corte = f"{int(ultimo['period'][:4]) - ANIOS_LINEA}{ultimo['period'][4:]}"
@@ -395,6 +398,27 @@ SECCIONES: dict[str, tuple[str, list[Tarjeta]]] = {
                 nota="Carpetas de investigación. Nueva metodología desde enero de 2026: no se compara con la "
                      "historia anterior. Ver el tablero de violencia letal."),
     ]),
+    "percepcion": ("Percepción", [
+        Tarjeta("confianza", "Confianza del consumidor (desestacionalizada)",
+                "eco.expectativas.confianza.total",
+                "eco.expectativas.confianza.total", "puntos", cambio_en="abs",
+                corto="Confianza del consumidor",
+                nota="Promedio de cinco preguntas sobre la economía del hogar y del país, de 0 a 100. Con 50 "
+                     "puntos, las respuestas de mejora y de empeoramiento se compensan. Encuesta en 32 "
+                     "ciudades.",
+                advertencias=(
+                    "Son encuestas: tienen margen de error, que la API de INEGI no incluye. Un cambio "
+                    "pequeño entre dos periodos puede deberse al azar de la muestra.",
+                    "Confianza del consumidor: de abril a julio de 2020 los datos vienen de una encuesta "
+                    "telefónica. INEGI advierte que no son estrictamente comparables con el resto.")),
+        Tarjeta("inseguridad", "Consideran inseguro vivir en su ciudad", "seg.percepcion.inseguridad.ciudad",
+                "seg.percepcion.inseguridad.ciudad", "%",
+                nota="Personas de 18 años y más en las ciudades de la encuesta. Mide percepción, no delitos. "
+                     "Es trimestral y empieza en 2013: aún no tiene historia suficiente para un percentil.",
+                advertencias=(
+                    "Inseguridad en la ciudad: representa a las ciudades de la encuesta (91 en 2026), no a "
+                    "todo el país. El segundo trimestre de 2020 no se levantó por la pandemia.",)),
+    ]),
 }
 
 
@@ -509,4 +533,4 @@ def build(paths: Paths, catalog: Catalog) -> list[str]:
         built.append(spec.chart_id)
     if mapa["filas"]:
         built.append(_mapa(paths, catalog, mapa))
-    return built + d2_demografia.build(paths, catalog, obs)
+    return built + d2_percepcion.build(paths, catalog, obs) + d2_demografia.build(paths, catalog, obs)

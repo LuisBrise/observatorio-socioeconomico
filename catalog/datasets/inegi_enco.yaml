@@ -1,0 +1,58 @@
+id: inegi_enco
+nombre: Confianza del consumidor y sus cinco componentes, series desestacionalizadas (INEGI y Banco de México, ENCO)
+fuente: inegi
+conector: inegi_bie
+url: https://www.inegi.org.mx/programas/enco/
+acceso:
+  metodo: api
+  endpoint: https://www.inegi.org.mx/app/api/indicadores/desarrolladores/jsonxml/INDICATOR
+  credenciales: env:INEGI_TOKEN
+  formato: json
+licencia:
+  nombre: Términos de libre uso de la información del INEGI
+  url: https://www.inegi.org.mx/inegi/terminos.html
+  redistribucion: permitida_con_atribucion
+cobertura:
+  geografica: Las 32 ciudades más importantes del país
+  temporal: Mensual desde abril de 2001
+  poblacion: Personas de 18 años y más en viviendas particulares (unas 2,336 viviendas al mes)
+frecuencia: mensual
+rezago_tipico_dias: 7
+calendario: Primeros días hábiles del mes siguiente. Calendario oficial en https://www.inegi.org.mx/app/calendario/
+metodologia: https://www.inegi.org.mx/contenidos/programas/enco/doc/enco_nota_tecnica_1024.pdf
+revisiones: Las series desestacionalizadas se recalculan completas cada mes.
+limitaciones: >
+  Es una encuesta: tiene margen de error y la API no lo incluye. De abril a julio de 2020 los datos vienen de una
+  encuesta telefónica (ETCO); INEGI advierte que no son estrictamente comparables. Noviembre y diciembre de 2023 no
+  incluyen Acapulco. La serie total se ajusta por separado: no es exactamente el promedio de sus componentes.
+archivos: ["454186", "454193", "454200", "454207", "454214", "454221"]
+series:
+  - codigo: "454186"
+    indicador: eco.expectativas.confianza.total
+    unidad: puntos (0 a 100), desestacionalizados
+    origen: inegi_enco
+  - codigo: "454193"
+    indicador: eco.expectativas.confianza.hogar_hoy
+    unidad: puntos (0 a 100), desestacionalizados
+    origen: inegi_enco
+  - codigo: "454200"
+    indicador: eco.expectativas.confianza.hogar_futuro
+    unidad: puntos (0 a 100), desestacionalizados
+    origen: inegi_enco
+  - codigo: "454207"
+    indicador: eco.expectativas.confianza.pais_hoy
+    unidad: puntos (0 a 100), desestacionalizados
+    origen: inegi_enco
+  - codigo: "454214"
+    indicador: eco.expectativas.confianza.pais_futuro
+    unidad: puntos (0 a 100), desestacionalizados
+    origen: inegi_enco
+  - codigo: "454221"
+    indicador: eco.expectativas.confianza.compras
+    unidad: puntos (0 a 100), desestacionalizados
+    origen: inegi_enco
+umbrales:
+  revision_advertencia_pct: 1.0
+  revision_advertencia_share: 0.5
+  caida_cobertura_pct: 0.0
+fecha_alta: 2026-12-30

@@ -255,3 +255,9 @@ def percentil_historico(values: pl.DataFrame, desde: str, trimestral: bool = Fal
         partes.append(g.with_columns(
             pl.Series("value", orden.search_sorted(g["value"], side="right")) / orden.len() * 100))
     return (pl.concat(partes) if partes else v).select(VALUE_COLS)
+
+
+@transform("tasa_a_porcentaje", 1)
+def tasa_a_porcentaje(values: pl.DataFrame, por: float = 100_000) -> pl.DataFrame:
+    """Tasa por cada `por` habitantes → de cada 100 habitantes."""
+    return values.with_columns(pl.col("value") * 100 / por)

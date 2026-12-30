@@ -1,0 +1,50 @@
+id: inegi_envipe
+nombre: Percepción de inseguridad y víctimas de delitos en todo el país (INEGI, ENVIPE)
+fuente: inegi
+conector: inegi_bie
+url: https://www.inegi.org.mx/programas/envipe/2026/
+acceso:
+  metodo: api
+  endpoint: https://www.inegi.org.mx/app/api/indicadores/desarrolladores/jsonxml/INDICATOR
+  credenciales: env:INEGI_TOKEN
+  formato: json
+licencia:
+  nombre: Términos de libre uso de la información del INEGI
+  url: https://www.inegi.org.mx/inegi/terminos.html
+  redistribucion: permitida_con_atribucion
+cobertura:
+  geografica: Nacional
+  temporal: Anual; percepción desde 2011 (año de la encuesta) y víctimas desde 2010 (año anterior a la encuesta)
+  poblacion: Personas de 18 años y más
+frecuencia: anual
+rezago_tipico_dias: 250
+calendario: Septiembre de cada año.
+metodologia: https://www.inegi.org.mx/programas/envipe/2026/
+revisiones: Las ediciones de 2011 y 2012 se ajustaron a las proyecciones de población de CONAPO.
+limitaciones: >
+  La percepción se pregunta en marzo y abril (de febrero a abril en 2026; solo en marzo en 2020) y las víctimas se
+  refieren al año anterior completo. Es una encuesta: tiene margen de error y la API no lo incluye. No capta
+  homicidios, porque pregunta a las propias víctimas y a sus hogares.
+archivos: ["BISE/6200005815", "BISE/6200005816", "BISE/6200002198", "BISE/6200002197"]
+series:
+  - codigo: "6200005815"
+    indicador: seg.percepcion.inseguridad.colonia
+    unidad: personas por cada 100 mil habitantes de 18 años y más
+    origen: inegi_envipe
+  - codigo: "6200005816"
+    indicador: seg.percepcion.inseguridad.municipio
+    unidad: personas por cada 100 mil habitantes de 18 años y más
+    origen: inegi_envipe
+  - codigo: "6200002198"
+    indicador: seg.percepcion.inseguridad.entidad
+    unidad: personas por cada 100 mil habitantes de 18 años y más
+    origen: inegi_envipe
+  - codigo: "6200002197"
+    indicador: seg.victimizacion.prevalencia.personas
+    unidad: víctimas por cada 100 mil habitantes de 18 años y más
+    origen: inegi_envipe
+umbrales:
+  revision_advertencia_pct: 1.0
+  revision_advertencia_share: 0.1
+  caida_cobertura_pct: 0.0
+fecha_alta: 2026-12-30

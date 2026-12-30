@@ -5,7 +5,7 @@ subtitle: "¿Cómo está México ahora, en cada dimensión, respecto a su propia
 
 ::: {.callout-note appearance="minimal"}
 **Estado: en construcción.** Precios, política monetaria, tipo de cambio, remesas, actividad, empleo,
-comercio exterior, finanzas públicas, seguridad y demografía. Primero, una vista de conjunto; después, las
+comercio exterior, finanzas públicas, seguridad, percepción y demografía. Primero, una vista de conjunto; después, las
 tarjetas de cada tema.
 :::
 
@@ -35,6 +35,14 @@ comProv = FileAttachment("../../data/d2/comercio/provenance.json").json().catch(
 fis = FileAttachment("../../data/d2/fiscal/data.json").json().catch(() => null)
 fisProv = FileAttachment("../../data/d2/fiscal/provenance.json").json().catch(() => null)
 seg = FileAttachment("../../data/d2/seguridad/data.json").json().catch(() => null)
+per = FileAttachment("../../data/d2/percepcion/data.json").json().catch(() => null)
+perProv = FileAttachment("../../data/d2/percepcion/provenance.json").json().catch(() => null)
+pec = FileAttachment("../../data/d2/percepcion-economia/data.json").json().catch(() => null)
+pecProv = FileAttachment("../../data/d2/percepcion-economia/provenance.json").json().catch(() => null)
+pce = FileAttachment("../../data/d2/percepcion-cercania/data.json").json().catch(() => null)
+pceProv = FileAttachment("../../data/d2/percepcion-cercania/provenance.json").json().catch(() => null)
+pde = FileAttachment("../../data/d2/percepcion-delitos/data.json").json().catch(() => null)
+pdeProv = FileAttachment("../../data/d2/percepcion-delitos/provenance.json").json().catch(() => null)
 dem = FileAttachment("../../data/d2/demografia/data.json").json().catch(() => null)
 demProv = FileAttachment("../../data/d2/demografia/provenance.json").json().catch(() => null)
 nac = FileAttachment("../../data/d2/nacimientos/data.json").json().catch(() => null)
@@ -146,6 +154,88 @@ seg === null ? html`<p class="obs-sub">Datos pendientes de publicación.</p>` : 
 </div>`
 ```
 
+## Percepción
+
+[DATO]{.obs-tag} Lo que la gente **dice** sobre la economía y la seguridad. No mide cuánto gana ni cuántos delitos
+ocurren: eso está en las otras secciones.
+
+```{ojs}
+//| echo: false
+per === null ? html`<p class="obs-sub">Datos pendientes de publicación.</p>` : html`<div class="obs-chart">
+  ${charts.tarjetas(per, { tokens, width })}
+  ${charts.procedencia(perProv, { csv: [["series (CSV)", "../../data/d2/percepcion/lineas.csv"]] })}
+  ${charts.advertencias(perProv)}
+</div>`
+```
+
+### ¿La gente ve mejor lo que tiene cerca?
+
+[DATO]{.obs-tag} En dos encuestas distintas de INEGI, sí. La primera es sobre economía y compara el **hogar** con el
+**país**.
+
+```{ojs}
+//| echo: false
+pec === null ? html`` : charts.fraseEconomia(pec)
+```
+
+```{ojs}
+//| echo: false
+pec === null ? html`<p class="obs-sub">Datos pendientes de publicación.</p>` : html`<div class="obs-chart">
+  ${charts.serieMensual(pec, { tokens, width, unidad: "puntos", decimales: 1, dominio: [15, 60],
+    referencia: { valor: 50, texto: "50 = igual que hace un año" },
+    banda: { desde: "2020-04", hasta: "2020-08", texto: "Encuesta telefónica (abril a julio de 2020)" }, series: [
+    { key: "hogar", label: "Situación del hogar frente a hace un año", corto: "Hogar", color: "focus" },
+    { key: "pais", label: "Situación del país frente a hace un año", corto: "País", color: "compare" } ] })}
+  ${charts.procedencia(pecProv, { csv: [["series (CSV)", "../../data/d2/percepcion-economia/serie.csv"]] })}
+  ${charts.advertencias(pecProv)}
+</div>`
+```
+
+La segunda es sobre seguridad y pregunta por la **colonia**, el **municipio** y el **estado**.
+
+```{ojs}
+//| echo: false
+pce === null ? html`` : charts.fraseCercania(pce)
+```
+
+```{ojs}
+//| echo: false
+pce === null ? html`<p class="obs-sub">Datos pendientes de publicación.</p>` : html`<div class="obs-chart">
+  ${charts.lineasSeries(pce, { tokens, width, unidad: "% que lo considera inseguro", series: [
+    { key: "colonia", label: "Su colonia o localidad", corto: "Colonia", color: "focus" },
+    { key: "municipio", label: "Su municipio", corto: "Municipio", color: "ink2" },
+    { key: "entidad", label: "Su estado", corto: "Estado", color: "compare" } ] })}
+  ${charts.procedencia(pceProv, { csv: [["serie (CSV)", "../../data/d2/percepcion-cercania/serie.csv"]] })}
+  ${charts.advertencias(pceProv)}
+</div>`
+```
+
+[INTERPRETACIÓN]{.obs-tag} Hay al menos tres explicaciones posibles. Sobre lo cercano la gente tiene experiencia propia
+y sobre lo lejano depende más de noticias y conversaciones. Un estado es más grande que una colonia, así que es más
+fácil que tenga alguna zona insegura. Y hay quien prefiere no decir que a su hogar le va mal. Estos datos no permiten
+saber cuánto pesa cada una.
+
+### ¿La percepción se mueve junto con los delitos?
+
+[ANÁLISIS]{.obs-tag} En parte. Aquí se comparan dos medidas de **percepción**, una de **experiencia** (personas que
+dicen haber sido víctimas de algún delito, lo hayan denunciado o no) y una de **registro** (homicidios).
+
+```{ojs}
+//| echo: false
+pde === null ? html`` : charts.fraseDelitos(pde)
+```
+
+```{ojs}
+//| echo: false
+pde === null ? html`<p class="obs-sub">Datos pendientes de publicación.</p>` : html`<div class="obs-chart">
+  ${charts.panelesPropios(pde, { tokens, width })}
+  ${charts.procedencia(pdeProv, { csv: [["series (CSV)", "../../data/d2/percepcion-delitos/serie.csv"]] })}
+  ${charts.advertencias(pdeProv)}
+</div>`
+```
+
+Para ver los homicidios con más detalle, consulta [Violencia letal y desapariciones](../d4-violencia/index.qmd).
+
 ## Demografía
 
 [DATO]{.obs-tag} La población cambia despacio y sus datos son **anuales**: estas tarjetas dan contexto y no entran en
@@ -213,7 +303,7 @@ primera, pero no descarta la segunda.
 
 - **Último dato y fechas:** el mes al que se refiere el dato, cuándo lo actualizó la fuente y cuándo lo
   consultó el observatorio. Distintos indicadores tienen distinto rezago: el «presente» de esta página
-  mezcla meses. En demografía, el dato es anual.
+  mezcla meses. En demografía, el dato es anual; en inseguridad percibida, trimestral.
 - **Línea:** los últimos 10 años; la banda gris es el rango completo desde 2005.
 - **Percentil:** posición del último dato entre todos los meses desde 2005 (0 = el más bajo).
 - **Cambio en 12 meses:** comparado con la mediana del cambio en 12 meses en el mismo periodo.

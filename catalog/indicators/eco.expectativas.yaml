@@ -1,0 +1,89 @@
+- id: eco.expectativas.confianza.total
+  nombre: Indicador de Confianza del Consumidor
+  concepto: eco.expectativas.confianza
+  definicion: >
+    Promedio de cinco preguntas sobre la situación económica del hogar y del país, hoy y dentro de 12 meses, y sobre la posibilidad de comprar bienes duraderos. Va de 0 (todos responden mucho peor) a 100 (todos responden mucho mejor).
+  unidad: 'puntos (0 a 100)'
+  facetas: {tipo_medicion: percepcion, cadena: percepcion, ritmo: coyuntural, direccion_normativa: mas_es_mejor, cobertura: [mexico]}
+  series: ['inegi_enco:454186']
+  rangos_validos: {min: 0, max: 100}
+  atipicos: {z: 6.0, cambio_minimo: 0.25}
+  notas_interpretacion: >
+    Mide opiniones, no ingresos ni gasto. 50 puntos equivale a «igual»: por debajo, pesan más las respuestas de que está peor.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: eco.expectativas.confianza.hogar_hoy
+  nombre: Situación económica del hogar frente a hace un año
+  concepto: eco.expectativas.confianza
+  definicion: >
+    Situación económica de los miembros del hogar comparada con la de hace 12 meses.
+  unidad: 'puntos (0 a 100)'
+  facetas: {tipo_medicion: percepcion, cadena: percepcion, ritmo: coyuntural, direccion_normativa: mas_es_mejor, cobertura: [mexico]}
+  series: ['inegi_enco:454193']
+  rangos_validos: {min: 0, max: 100}
+  atipicos: {z: 6.0, cambio_minimo: 0.25}
+  notas_interpretacion: >
+    50 puntos equivale a «igual»: por debajo, pesan más las respuestas de que está peor.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: eco.expectativas.confianza.hogar_futuro
+  nombre: Situación económica esperada del hogar
+  concepto: eco.expectativas.confianza
+  definicion: >
+    Situación económica esperada del hogar dentro de 12 meses, comparada con la actual.
+  unidad: 'puntos (0 a 100)'
+  facetas: {tipo_medicion: percepcion, cadena: percepcion, ritmo: coyuntural, direccion_normativa: mas_es_mejor, cobertura: [mexico]}
+  series: ['inegi_enco:454200']
+  rangos_validos: {min: 0, max: 100}
+  atipicos: {z: 6.0, cambio_minimo: 0.25}
+  notas_interpretacion: >
+    50 puntos equivale a «igual»: por debajo, pesan más las respuestas de que está peor.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: eco.expectativas.confianza.pais_hoy
+  nombre: Situación económica del país frente a hace un año
+  concepto: eco.expectativas.confianza
+  definicion: >
+    Situación económica del país comparada con la de hace 12 meses.
+  unidad: 'puntos (0 a 100)'
+  facetas: {tipo_medicion: percepcion, cadena: percepcion, ritmo: coyuntural, direccion_normativa: mas_es_mejor, cobertura: [mexico]}
+  series: ['inegi_enco:454207']
+  rangos_validos: {min: 0, max: 100}
+  atipicos: {z: 6.0, cambio_minimo: 0.25}
+  notas_interpretacion: >
+    50 puntos equivale a «igual»: por debajo, pesan más las respuestas de que está peor.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: eco.expectativas.confianza.pais_futuro
+  nombre: Situación económica esperada del país
+  concepto: eco.expectativas.confianza
+  definicion: >
+    Situación económica esperada del país dentro de 12 meses, comparada con la actual.
+  unidad: 'puntos (0 a 100)'
+  facetas: {tipo_medicion: percepcion, cadena: percepcion, ritmo: coyuntural, direccion_normativa: mas_es_mejor, cobertura: [mexico]}
+  series: ['inegi_enco:454214']
+  rangos_validos: {min: 0, max: 100}
+  atipicos: {z: 6.0, cambio_minimo: 0.25}
+  notas_interpretacion: >
+    50 puntos equivale a «igual»: por debajo, pesan más las respuestas de que está peor.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: eco.expectativas.confianza.compras
+  nombre: Posibilidad de comprar bienes duraderos
+  concepto: eco.expectativas.confianza
+  definicion: >
+    Posibilidades del hogar para comprar muebles, televisor, lavadora y otros aparatos, comparadas con las de hace un año.
+  unidad: 'puntos (0 a 100)'
+  facetas: {tipo_medicion: percepcion, cadena: percepcion, ritmo: coyuntural, direccion_normativa: mas_es_mejor, cobertura: [mexico]}
+  series: ['inegi_enco:454221']
+  rangos_validos: {min: 0, max: 100}
+  atipicos: {z: 6.0, cambio_minimo: 0.25}
+  notas_interpretacion: >
+    50 puntos equivale a «igual»: por debajo, pesan más las respuestas de que está peor.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30

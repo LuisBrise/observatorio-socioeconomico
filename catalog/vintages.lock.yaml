@@ -43,11 +43,29 @@ datasets:
     retrieved_at: '2026-12-30T00:59:53Z'
     source_declared_version: '2026-12-24'
     validation_status: ok
+  inegi_enco:
+    vintage: 2026-12-30T194511Z
+    content_sha256: c10769eff59d7692166f810b90b9cd1948067c02d84c410dc62421384f58013e
+    retrieved_at: '2026-12-30T19:45:11Z'
+    source_declared_version: '2026-12-07'
+    validation_status: advertencia
   inegi_enr:
     vintage: 2026-12-30T175707Z
     content_sha256: 5e7a4e1fc917dc4de884de5f1f4212dafc88dc5290c40a4508de09d361ce63d4
     retrieved_at: '2026-12-30T17:57:07Z'
     source_declared_version: null
+    validation_status: ok
+  inegi_ensu:
+    vintage: 2026-12-30T194515Z
+    content_sha256: 1428f92ea83051000b0bf72ca2e71d1b3fabc83447f41052541b9449ed239a8b
+    retrieved_at: '2026-12-30T19:45:15Z'
+    source_declared_version: '2026-10-23'
+    validation_status: ok
+  inegi_envipe:
+    vintage: 2026-12-30T194517Z
+    content_sha256: 973577e27f62e7fc86aa178bd69e34eaaf3e97b9509ae7427414d5850700ffef
+    retrieved_at: '2026-12-30T19:45:17Z'
+    source_declared_version: '2026-09-10'
     validation_status: ok
   inegi_homicidios:
     vintage: 2026-11-16T194029Z
