@@ -237,8 +237,8 @@ SECCIONES: dict[str, tuple[str, list[Tarjeta]]] = {
         Tarjeta("tributarios", "Ingresos tributarios, 12 meses", "eco.fiscal.ingresos.tributarios_pib",
                 "eco.fiscal.ingresos.tributarios", "% del PIB", derivar="suma12_pib", insumos=(PIB,),
                 nota="Solo impuestos federales: no incluye cuotas de seguridad social, ingresos "
-                     "petroleros ni impuestos locales. Más recaudación puede venir de más actividad, de mejor cobro o de "
-                     "tasas más altas."),
+                     "petroleros ni impuestos locales. Más recaudación puede venir de más actividad, de "
+                     "mejor cobro o de tasas más altas."),
         Tarjeta("gasto", "Gasto neto, 12 meses", "eco.fiscal.gasto.neto_pib", "eco.fiscal.gasto.neto",
                 "% del PIB", derivar="suma12_pib", insumos=(PIB,),
                 nota="Todo el gasto presupuestario, incluidos intereses y participaciones a estados. No dice "
