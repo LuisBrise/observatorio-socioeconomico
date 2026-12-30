@@ -101,3 +101,36 @@
   atipicos: {z: 8.0, cambio_minimo: 0.3, piso: 1.0}
   preguntas: [D2]
   fecha_alta: 2026-10-19
+
+- id: eco.precios.politica_monetaria.tasa_objetivo
+  nombre: Tasa objetivo de Banxico (fin de mes)
+  concepto: eco.precios.politica_monetaria
+  definicion: Objetivo de Banxico para la tasa de interés interbancaria a un día, vigente al último día del mes.
+  unidad: '% anual'
+  facetas: {tipo_medicion: administrativo, cadena: insumo, ritmo: coyuntural, direccion_normativa: neutral,
+            cobertura: [mexico]}
+  series: [banxico_sie:SF61745.fin_de_mes]
+  rangos_validos: {min: 0, max: 100}
+  atipicos: {z: 8.0, cambio_minimo: 0.3, piso: 1.0}
+  notas_interpretacion: >
+    Es un instrumento de política, no un resultado: subirla o bajarla es una respuesta a la inflación esperada y a
+    otras condiciones. Una tasa nominal alta con inflación alta puede ser baja en términos reales.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: eco.externo.tipo_cambio.fix_mensual
+  nombre: Tipo de cambio FIX, promedio mensual
+  concepto: eco.externo.tipo_cambio
+  definicion: Promedio mensual del tipo de cambio FIX (fecha de determinación), pesos por dólar de EE.UU., calculado por Banxico.
+  unidad: pesos por dólar
+  facetas: {tipo_medicion: administrativo, cadena: resultado, ritmo: coyuntural, direccion_normativa: en_disputa,
+            cobertura: [mexico]}
+  series: [banxico_sie:SF17908]
+  rangos_validos: {min: 0, max: 100}
+  atipicos: {z: 8.0, cambio_minimo: 0.1}
+  notas_interpretacion: >
+    Un peso más caro o más barato no es bueno ni malo por sí mismo: beneficia a unos (importadores, quien viaja o
+    debe en dólares) y perjudica a otros (exportadores, hogares que reciben remesas). Es nominal: no descuenta la
+    diferencia de inflación con EE.UU.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30

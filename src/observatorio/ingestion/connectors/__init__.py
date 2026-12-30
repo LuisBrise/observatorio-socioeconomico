@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from observatorio.ingestion.base import Connector
 from observatorio.ingestion.connectors.archivos import FileDownload
+from observatorio.ingestion.connectors.banxico_sie import BanxicoSIE
 from observatorio.ingestion.connectors.cepal import CEPALSTAT
 from observatorio.ingestion.connectors.fmi_weo import IMFWEO
 from observatorio.ingestion.connectors.inegi_bie import INEGIBIE
@@ -23,6 +24,7 @@ CONNECTORS: dict[str, type] = {
     CEPALSTAT.name: CEPALSTAT,
     INEGITabulados.name: INEGITabulados,
     INEGIBIE.name: INEGIBIE,
+    BanxicoSIE.name: BanxicoSIE,
     RNPDNO.name: RNPDNO,
     SESNSP.name: SESNSP,
 }

@@ -744,12 +744,16 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
   // D2 · Tarjetas de contexto histórico: último dato, fechas, línea de 10 años sobre el rango
   // histórico, percentil en su historia (color neutral: "alto" no es "malo") y cambio en 12 meses.
   function tarjetas(data, { tokens: t = DEFAULT_TOKENS, width = 720 } = {}) {
-    const fmtV = (v) => (Math.abs(v) >= 100 ? fmtNum : fmt1).format(v);
-    const signo = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + fmt1.format(Math.abs(v));
+    const fmtD = (d) => new Intl.NumberFormat("es-MX", { minimumFractionDigits: d, maximumFractionDigits: d });
     const fecha = (iso) => (iso ? iso.split("-").reverse().join("/") : null);
     const cols = Math.max(1, Math.floor((width + 16) / 296));
     const w = Math.max(240, Math.floor((width - (cols - 1) * 16) / cols) - 30);
     const tarjeta = (c) => {
+      const f = fmtD(c.decimales ?? 1);
+      const fmtV = (v) => (Math.abs(v) >= 100 ? fmtNum : f).format(v);
+      // Los cambios en puntos llevan los decimales del dato; los relativos, uno.
+      const fc = c.cambio_en === "pp" ? f : fmt1;
+      const signo = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + fc.format(Math.abs(v));
       const rows = data.lineas.filter((d) => d.tarjeta === c.id)
         .map((d) => ({ ...d, x: new Date(`${d.period}-01T00:00:00`) }));
       const ultimo = rows.at(-1);
@@ -787,7 +791,7 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
       pct?.setAttribute("aria-label", `Percentil ${c.percentil} en su historia desde ${c.rango.desde.slice(0, 4)}.`);
       const cambio = c.cambio_12m == null ? "Cambio en 12 meses: no comparable (cambio de metodología)"
         : `Cambio en 12 meses: ${signo(c.cambio_12m)} ${c.cambio_en === "pp" ? "pp" : "%"}` +
-          (c.cambio_tipico == null ? "" : ` (típico: ±${fmt1.format(c.cambio_tipico)} ${c.cambio_en === "pp" ? "pp" : "%"})`);
+          (c.cambio_tipico == null ? "" : ` (típico: ±${fc.format(c.cambio_tipico)} ${c.cambio_en === "pp" ? "pp" : "%"})`);
       return el("div", { class: "obs-tarjeta" }, [
         el("p", { class: "obs-tarjeta-titulo", text: c.titulo }),
         el("p", { class: "obs-tarjeta-valor" }, [`${fmtV(c.valor)}${unidad}`,

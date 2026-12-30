@@ -38,6 +38,7 @@ class Tarjeta:
     # Las series con tendencia (índices de nivel) casi siempre están en su máximo: su percentil
     # histórico no informa y no se muestra.
     percentil: bool = True
+    decimales: int = 1
 
 
 def _mes(period: str) -> str:
@@ -46,7 +47,7 @@ def _mes(period: str) -> str:
 
 
 def _fecha_fuente(paths: Paths, catalog: Catalog, series_id: str) -> str | None:
-    """Fecha de última actualización declarada por la fuente para una serie del BIE de INEGI."""
+    """Fecha de última actualización declarada por la fuente (solo la declara el BIE de INEGI)."""
     dataset_id, codigo = series_id.split(":", 1)
     entry = read_lock(paths).get(dataset_id)
     if not entry:
@@ -97,11 +98,16 @@ def _contexto(v: pl.DataFrame, cambio_en: str, rupturas: list[str], con_percenti
 
 
 SECCIONES: dict[str, tuple[str, list[Tarjeta]]] = {
-    "precios": ("Precios", [
+    "precios": ("Precios y política monetaria", [
         Tarjeta("inflacion", "Inflación general anual (INPC)", "eco.precios.inflacion.anual",
-                "eco.precios.inflacion.inpc", "%", derivar_anual=True,
+                "eco.precios.inflacion.inpc", "%", derivar_anual=True, decimales=2,
                 nota="Meta de Banxico: 3 % ± 1 punto. El percentil compara con la historia de la serie, "
                      "no con la meta."),
+        Tarjeta("tasa_objetivo", "Tasa objetivo de Banxico (fin de mes)",
+                "eco.precios.politica_monetaria.tasa_objetivo",
+                "eco.precios.politica_monetaria.tasa_objetivo", "%", decimales=2,
+                nota="Es un instrumento de política, no un resultado: responde a la inflación esperada. Es "
+                     "nominal; no es la tasa que pagan hogares y empresas."),
     ]),
     "actividad": ("Actividad económica", [
         Tarjeta("igae", "IGAE: variación anual (serie original)", "eco.actividad.coyuntura.igae_var_anual",
@@ -120,6 +126,14 @@ SECCIONES: dict[str, tuple[str, list[Tarjeta]]] = {
                 nota="Baja en parte porque mucha gente se ocupa en la informalidad: no mide la calidad "
                      "del empleo. "
                      "Abril-junio de 2020: encuesta telefónica (ETOE)."),
+    ]),
+    "externo": ("Tipo de cambio", [
+        Tarjeta("fix", "Tipo de cambio FIX, promedio mensual", "eco.externo.tipo_cambio.fix_mensual",
+                "eco.externo.tipo_cambio.fix_mensual", "pesos por dólar", cambio_en="%", decimales=2,
+                percentil=False,
+                nota="Un aumento es una depreciación del peso: favorece a exportadores y a quien recibe "
+                     "remesas, y encarece importaciones y deudas en dólares. Es nominal y tiene tendencia: "
+                     "no se muestra percentil histórico."),
     ]),
     "seguridad": ("Seguridad", [
         Tarjeta("homicidio", "Víctimas de homicidio doloso por mes (SESNSP)",
@@ -150,19 +164,26 @@ def build(paths: Paths, catalog: Catalog) -> list[str]:
             rupturas = sorted(obs.filter((pl.col("series_id") == sid) & (pl.col("obs_status") == "B"))
                               ["period"].unique().to_list())
             ctx = _contexto(valores, t.cambio_en, rupturas, t.percentil)
-            vintage = read_lock(paths)[sid.split(":", 1)[0]]["vintage"]
+            en_curso = not obs.filter((pl.col("series_id") == sid) & (pl.col("obs_status") == "P")
+                                      & (pl.col("period") == ctx["periodo"])).is_empty()
+            if en_curso and t.base == "eco.precios.politica_monetaria.tasa_objetivo":
+                ctx["periodo_texto"] += " (mes en curso)"
+            vintage = lock[sid.split(":", 1)[0]]["vintage"]
             lineas += [{"tarjeta": t.id, **x} for x in ctx.pop("linea")]
             filas.append({"id": t.id, "titulo": t.titulo, "unidad": t.unidad, "cambio_en": t.cambio_en,
+                          "decimales": t.decimales,
                           "nota": t.nota, "actualizado_fuente": _fecha_fuente(paths, catalog, sid),
                           "consultado": f"{vintage[:4]}-{vintage[5:7]}-{vintage[8:10]}", **ctx})
             indicadores += [t.indicador] if t.indicador == t.base else [t.indicador, t.base]
             series.append(sid)
         if not filas:
             continue
+        if any(f["percentil"] is not None for f in filas):
+            caveats.append(
+                f"Percentil: posición del último dato entre todos los meses desde {VENTANA[:4]} o desde el "
+                "inicio de la serie si es posterior (0 = el más bajo, 100 = el más alto). No es un juicio: "
+                "un percentil alto puede ser bueno o malo según el indicador.")
         caveats += [
-            f"Percentil: posición del último dato entre todos los meses desde {VENTANA[:4]} o desde el "
-            "inicio de la serie si es posterior (0 = el más bajo, 100 = el más alto). No es un juicio: un "
-            "percentil alto puede ser bueno o malo según el indicador.",
             "Cambio típico: mediana del cambio absoluto en 12 meses en el mismo periodo.",
             "Las cifras de los meses más recientes pueden revisarse en publicaciones posteriores.",
         ]

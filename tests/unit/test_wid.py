@@ -28,6 +28,17 @@ def test_parse_wid(tmp_path):
     assert ("gini", "2010") in r and len(r) == 3
 
 
+def test_parse_wid_nombres_de_diciembre_2026(tmp_path):
+    """Desde dic. 2026 la unidad va después de la edad (sptinc992j): misma variable, mismo resultado."""
+    (tmp_path / "a").mkdir()
+    (tmp_path / "b").mkdir()
+    nuevo = CSV.replace("j992;", "992j;")
+    assert "sptinc992j" in nuevo
+    (tmp_path / "a" / "WID_data_MX.csv.gz").write_bytes(gzip.compress(CSV.encode(), mtime=0))
+    (tmp_path / "b" / "WID_data_MX.csv.gz").write_bytes(gzip.compress(nuevo.encode(), mtime=0))
+    assert parse_wid(tmp_path / "a", "wid", "v1")[0].equals(parse_wid(tmp_path / "b", "wid", "v1")[0])
+
+
 def test_remote_zip_reads_member_with_ranges():
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:

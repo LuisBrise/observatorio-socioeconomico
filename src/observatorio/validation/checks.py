@@ -191,7 +191,8 @@ def compare_vintages(
 ) -> tuple[list[CheckResult], pl.DataFrame]:
     """Revisiones, cambios de unidad y cobertura entre dos vintages."""
     results: list[CheckResult] = []
-    joined = new.join(old.select(KEY + [pl.col("value").alias("value_old")]), on=KEY, how="inner")
+    joined = new.join(old.select(KEY + [pl.col("value").alias("value_old"),
+                                        pl.col("obs_status").alias("status_old")]), on=KEY, how="inner")
     revisions = joined.with_columns(
         (pl.col("value") - pl.col("value_old")).alias("delta"),
         ((pl.col("value") / pl.col("value_old") - 1) * 100).alias("delta_pct"),
@@ -214,18 +215,21 @@ def compare_vintages(
     piso = thresholds.get("revision_piso", 0.0)
     # La proporción de revisados solo se evalúa en series con suficientes observaciones comunes.
     min_obs = thresholds.get("revision_minimo_observaciones", 1)
+    # Series con el periodo en curso (P): que cambie al cerrarse es lo esperado, no una revisión.
+    ignorar_p = bool(thresholds.get("revision_ignorar_preliminares", 0))
     for sid in new["series_id"].unique().sort().to_list():
         n_common = joined.filter(pl.col("series_id") == sid).height
         rev = revisions.filter(pl.col("series_id") == sid)
         if not n_common or not rev.height:
             continue
-        big = rev.filter((pl.col("delta_pct").abs() > warn_pct)
-                         & ((pl.col("value").abs() >= piso) | (pl.col("value_old").abs() >= piso)))
-        share = rev.height / n_common
+        cuenta = rev.filter(pl.col("status_old") != "P") if ignorar_p else rev
+        big = cuenta.filter((pl.col("delta_pct").abs() > warn_pct)
+                            & ((pl.col("value").abs() >= piso) | (pl.col("value_old").abs() >= piso)))
+        share = cuenta.height / n_common
         sev = WARN if ((share > warn_share and n_common >= min_obs) or big.height) else INFO
         results.append(CheckResult(
             "revisiones", sev,
-            f"{sid}: {rev.height} de {n_common} observaciones revisadas ({share:.0%}); "
+            f"{sid}: {rev.height} de {n_common} observaciones revisadas ({rev.height / n_common:.0%}); "
             f"{big.height} con cambio mayor a {warn_pct}%",
             rev.height,
             big.sort(pl.col("delta_pct").abs(), descending=True)

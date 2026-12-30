@@ -7,7 +7,7 @@ import zipfile
 import httpx
 import polars as pl
 
-from observatorio.ingestion.connectors.sesnsp import SESNSP, find_links
+from observatorio.ingestion.connectors.sesnsp import SESNSP, download_url, find_links
 from observatorio.staging.sesnsp import parse_sesnsp
 from observatorio.transform import get_transform
 
@@ -38,6 +38,14 @@ def test_find_links_por_texto():
     links = find_links(PAGINA, PATRON)
     assert links == [("https://x.sharepoint.com/:u:/g/b?e=2",
                       "2015 - 2025 (Fuero Común - Víctimas). Incidencia delictiva estatal")]
+
+
+def test_download_url_enlace_compartido_y_visor():
+    assert download_url("https://x.sharepoint.com/:u:/g/b?e=2") == "https://x.sharepoint.com/:u:/g/b?e=2&download=1"
+    visor = ("https://x.sharepoint.com/:u:/r/personal/p/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fa%2Ezip"
+             "&share=cQr%5Fr%2DgQ")
+    assert download_url(visor) == ("https://x.sharepoint.com/personal/p/_layouts/15/guestaccess.aspx"
+                                   "?share=cQr_r-gQ&download=1")
 
 
 def test_parse_sesnsp(tmp_path):

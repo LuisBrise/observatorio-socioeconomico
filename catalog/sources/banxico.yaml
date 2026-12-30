@@ -1,0 +1,14 @@
+id: banxico
+nombre: Banco de México (Banxico)
+tipo: banco_central
+url: https://www.banxico.org.mx/
+evaluacion:
+  mandato: >
+    Banco central; su mandato prioritario es procurar la estabilidad del poder adquisitivo de la moneda (art. 28
+    constitucional).
+  metodologia: Cada serie del SIE enlaza su nota metodológica; las tasas y el FIX son registros propios.
+  revisiones: Las tasas y el tipo de cambio no se revisan; la balanza de pagos y otras estadísticas sí.
+  continuidad: Objetivo operacional definido como tasa de interés interbancaria a un día desde el 21/01/2008.
+  independencia: Autonomía constitucional desde 1994.
+  primaria_o_compiladora: Primaria en tasas, tipo de cambio y sector externo; republica series de INEGI (INPC).
+fecha_alta: 2026-12-30

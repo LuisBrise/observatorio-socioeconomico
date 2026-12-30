@@ -7,6 +7,7 @@ from pathlib import Path
 
 import polars as pl
 
+from observatorio.staging.banxico_sie import parse_banxico_sie
 from observatorio.staging.cepal import parse_cepal
 from observatorio.staging.fmi_weo import parse_fmi_weo
 from observatorio.staging.inegi_bie import parse_inegi_bie
@@ -29,6 +30,7 @@ PARSERS: dict[str, Parser] = {"wb_wdi": parse_wb_wdi, "fmi_weo": parse_fmi_weo,
                               "inegi_homicidios": parse_inegi_tabulados,
                               "inegi_poblacion": parse_inegi_tabulados,
                               "inegi_bie_coyuntura": parse_inegi_bie,
+                              "banxico_sie": parse_banxico_sie,
                               "rnpdno": parse_rnpdno,
                               "sesnsp_victimas": parse_sesnsp}
 

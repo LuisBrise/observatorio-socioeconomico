@@ -1,8 +1,11 @@
 """Parser de WID: participaciones en el ingreso nacional antes de impuestos y Gini.
 
-Variables (adultos de 20 años o más, ingreso repartido por igual entre cónyuges: `j992`):
-- sptincj992 p90p100 → top10   ·  p99p100 → top1  ·  p0p50 → bottom50
-- gptincj992 p0p100 → gini
+Variables (adultos de 20 años o más, ingreso repartido por igual entre cónyuges):
+- sptinc992j p90p100 → top10   ·  p99p100 → top1  ·  p0p50 → bottom50
+- gptinc992j p0p100 → gini
+Hasta la edición de septiembre de 2026 el archivo masivo escribía la unidad antes que la edad
+(`sptincj992`); desde la de diciembre de 2026 la escribe después (`sptinc992j`). Es la misma variable
+(las columnas `age` y `pop` no cambian), así que se aceptan ambas formas.
 Estatus: data_quality <= 1 → I (imputado/extrapolado: WID rellena años sin fuentes con el
 valor más cercano o con modelos regionales). Códigos de país ISO-2 → ISO-3.
 """
@@ -16,8 +19,8 @@ from pathlib import Path
 import polars as pl
 import pycountry
 
-SERIES = {("sptincj992", "p90p100"): "top10", ("sptincj992", "p99p100"): "top1",
-          ("sptincj992", "p0p50"): "bottom50", ("gptincj992", "p0p100"): "gini"}
+SERIES = {("sptinc992j", "p90p100"): "top10", ("sptinc992j", "p99p100"): "top1",
+          ("sptinc992j", "p0p50"): "bottom50", ("gptinc992j", "p0p100"): "gini"}
 
 
 def _iso3(alpha2: str) -> str:
@@ -34,6 +37,7 @@ def parse_wid(raw_dir: Path, dataset_id: str, vintage: str) -> tuple[pl.DataFram
         # Todo como texto (los archivos de WID mezclan tipos en algunas columnas); se convierte después.
         df = pl.read_csv(io.BytesIO(gzip.decompress(path.read_bytes())), separator=";",
                          infer_schema=False)
+        df = df.with_columns(pl.col("variable").str.replace(r"^([a-z]{6})([a-z])(\d{3})$", "${1}${3}${2}"))
         df = df.join(keys, on=["variable", "percentile"], how="inner")
         frames.append(df.select(
             pl.lit(dataset_id).alias("dataset_id"),

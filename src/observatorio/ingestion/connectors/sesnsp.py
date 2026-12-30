@@ -8,6 +8,10 @@ entrada de `dataset.archivos` es una expresión regular sobre el TEXTO del enlac
 Descarga de SharePoint sin cuenta: abrir el enlace compartido (asigna una cookie de invitado)
 y repetirlo con `download=1`. Se guardan la página de gob.mx (para trazar qué enlace se usó) y el
 ZIP original sin modificar.
+
+A veces la página enlaza el visor de OneDrive (`onedrive.aspx?id=…&share=…`, visto en el corte de
+noviembre de 2026) en lugar del enlace compartido; ahí `download=1` se pierde en la redirección y se
+usa `guestaccess.aspx` con el mismo código `share`.
 """
 
 from __future__ import annotations
@@ -15,6 +19,7 @@ from __future__ import annotations
 import html
 import re
 import unicodedata
+from urllib.parse import parse_qs, quote, urlsplit
 
 import httpx
 
@@ -36,6 +41,16 @@ def find_links(page: str, patron: str) -> list[tuple[str, str]]:
     return [(html.unescape(url), _norm(txt)) for url, txt in _LINK.findall(page) if rx.search(_norm(txt))]
 
 
+def download_url(url: str) -> str:
+    """URL de descarga directa para un enlace compartido o para un enlace al visor de OneDrive."""
+    partes = urlsplit(url)
+    share = parse_qs(partes.query).get("share")
+    if partes.path.endswith("/onedrive.aspx") and share:
+        path = re.sub(r"^/:\w:/r", "", partes.path).replace("onedrive.aspx", "guestaccess.aspx")
+        return f"https://{partes.netloc}{path}?share={quote(share[0])}&download=1"
+    return f"{url}{'&' if '?' in url else '?'}download=1"
+
+
 class SESNSP:
     name = "sesnsp"
 
@@ -45,8 +60,7 @@ class SESNSP:
     def _download(self, url: str) -> httpx.Response:
         self.client.cookies.clear()
         http.get(self.client, url)  # cookie de invitado
-        sep = "&" if "?" in url else "?"
-        resp = http.get(self.client, f"{url}{sep}download=1")
+        resp = http.get(self.client, download_url(url))
         if "zip" not in resp.headers.get("content-type", "") and not resp.content.startswith(b"PK"):
             raise ValueError(f"SESNSP: la descarga no es un ZIP ({resp.headers.get('content-type')})")
         return resp

@@ -1,0 +1,45 @@
+id: banxico_sie
+nombre: Tasa objetivo y tipo de cambio FIX (Sistema de Información Económica de Banxico)
+fuente: banxico
+conector: banxico_sie
+url: https://www.banxico.org.mx/SieInternet/
+acceso:
+  metodo: api
+  endpoint: https://www.banxico.org.mx/SieAPIRest/service/v1/series
+  credenciales: env:BANXICO_TOKEN
+  formato: json
+licencia:
+  nombre: Uso libre citando la fuente (términos exactos de la API por verificar)
+  url: https://www.banxico.org.mx/SieAPIRest/service/v1/
+  redistribucion: permitida_con_atribucion
+cobertura:
+  geografica: Nacional
+  temporal: Tasa objetivo desde el 21/01/2008 (diaria); FIX promedio mensual desde noviembre de 1991
+  poblacion: No aplica
+frecuencia: mensual (la tasa objetivo se publica a diario y se toma el valor de fin de mes)
+rezago_tipico_dias: 1
+calendario: >
+  La tasa objetivo cambia solo en las fechas de decisión de la Junta de Gobierno (calendario anual publicado por
+  Banxico). El promedio mensual del FIX se publica al cerrar el mes.
+metodologia: https://www.banxico.org.mx/SieInternet/
+revisiones: No se revisan.
+limitaciones: >
+  La tasa objetivo es la tasa de política, no la que pagan hogares y empresas. El FIX es un tipo de cambio nominal
+  frente a una sola moneda: su nivel no mide competitividad ni poder adquisitivo (para eso se usa el tipo de cambio
+  real).
+archivos: ["SF61745", "SF17908"]
+series:
+  - codigo: SF61745.fin_de_mes
+    indicador: eco.precios.politica_monetaria.tasa_objetivo
+    unidad: '% anual'
+    origen: banxico_politica_monetaria
+  - codigo: SF17908
+    indicador: eco.externo.tipo_cambio.fix_mensual
+    unidad: pesos por dólar de EE.UU.
+    origen: banxico_fix
+umbrales:
+  revision_advertencia_pct: 0.1
+  revision_advertencia_share: 0.0
+  revision_ignorar_preliminares: 1     # el mes en curso cambia si hay decisión antes de que cierre
+  caida_cobertura_pct: 0.0
+fecha_alta: 2026-12-30

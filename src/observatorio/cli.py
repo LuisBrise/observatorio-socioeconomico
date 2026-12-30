@@ -10,7 +10,9 @@ from observatorio.catalog import CatalogError, load_catalog
 from observatorio.paths import default_paths
 from observatorio.pipeline import PipelineError, ingest, lock, process, read_lock
 
-app = typer.Typer(help="Observatorio socioeconómico: pipeline de datos.", no_args_is_help=True)
+# Sin variables locales en los errores: podrían incluir tokens y los registros de GitHub son públicos.
+app = typer.Typer(help="Observatorio socioeconómico: pipeline de datos.", no_args_is_help=True,
+                  pretty_exceptions_show_locals=False)
 
 
 def _load_dotenv(path) -> None:
@@ -109,9 +111,11 @@ def run(dataset: str, auto_lock: bool = typer.Option(
     current = read_lock(paths).get(dataset, {}).get("vintage")
     if current == pr.vintage:
         typer.echo("lock: sin cambios")
-    elif (pr.status == "ok" and auto_lock) or current is None:
+    elif auto_lock and (pr.status == "ok" or current is None):
         lock(paths, cat, dataset, pr.vintage)
         typer.echo(f"lock: {dataset} → {pr.vintage}")
+    elif pr.status == "ok":
+        typer.echo(f"lock: no se fijó. Ejecuta `obs lock {dataset} --vintage {pr.vintage}`")
     else:
         typer.echo("lock: pendiente de revisión humana (hay advertencias). Revisa el reporte y "
                    f"ejecuta `obs lock {dataset} --vintage {pr.vintage}`")

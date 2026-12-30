@@ -1,0 +1,31 @@
+# Las entradas 'claude (propuesta…)' deben ser confirmadas por una persona: cambia revisado_por.
+# Revisión humana de atípicos (docs/diseno/06-pipeline-y-validacion.md §7).
+# resolucion: valor_real | error_fuente | pendiente. Nunca se borran datos.
+- serie: banxico_sie:SF17908
+  geo: MEX
+  periodo: 1995-01
+  resolucion: valor_real
+  nota: 'México: 3.931 → 5.513 (+40.3 %, z=20). Crisis cambiaria: abandono de la banda de flotación en diciembre de 1994.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-30
+- serie: banxico_sie:SF17908
+  geo: MEX
+  periodo: 1995-03
+  resolucion: valor_real
+  nota: 'México: 5.685 → 6.702 (+17.9 %, z=10). Crisis cambiaria de 1994-1995 (mínimo del peso en marzo de 1995).'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-30
+- serie: banxico_sie:SF17908
+  geo: MEX
+  periodo: 2008-10
+  resolucion: valor_real
+  nota: 'México: 10.64 → 12.63 (+18.7 %, z=10). Crisis financiera internacional (octubre de 2008).'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-30
+- serie: banxico_sie:SF17908
+  geo: MEX
+  periodo: 2020-03
+  resolucion: valor_real
+  nota: 'México: 18.84 → 22.38 (+18.8 %, z=10). Inicio de la pandemia de COVID-19 y caída del precio del petróleo (marzo de 2020).'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-30
