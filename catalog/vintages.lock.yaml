@@ -1,6 +1,12 @@
 # Versión (vintage) de cada dataset que alimenta la publicación vigente.
 # Lo actualiza `obs lock`; su historial en git es el historial de datos del observatorio.
 datasets:
+  banxico_comercio:
+    vintage: 2026-12-30T031000Z
+    content_sha256: 7b0506af106eca21f0d7f27441baa373af48348abd2d4c0c0d7e24e6dccd7b21
+    retrieved_at: '2026-12-30T03:10:00Z'
+    source_declared_version: '2026-11-01'
+    validation_status: ok
   banxico_fiscal:
     vintage: 2026-12-30T020804Z
     content_sha256: a6f563b7db5fc173a2fba200bedec88149acd5044b012083971d57632a812aa9

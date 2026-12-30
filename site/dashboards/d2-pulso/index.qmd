@@ -5,7 +5,7 @@ subtitle: "¿Cómo está México ahora, en cada dimensión, respecto a su propia
 
 ::: {.callout-note appearance="minimal"}
 **Estado: en construcción.** Precios, política monetaria, tipo de cambio, remesas, actividad, empleo,
-finanzas públicas y seguridad. Sigue: comercio exterior, y un mapa de calor de percentiles para ver qué
+comercio exterior, finanzas públicas y seguridad. Sigue: un mapa de calor de percentiles para ver qué
 está fuera de lo habitual.
 :::
 
@@ -28,6 +28,8 @@ emp = FileAttachment("../../data/d2/empleo/data.json").json().catch(() => null)
 empProv = FileAttachment("../../data/d2/empleo/provenance.json").json().catch(() => null)
 ext = FileAttachment("../../data/d2/externo/data.json").json().catch(() => null)
 extProv = FileAttachment("../../data/d2/externo/provenance.json").json().catch(() => null)
+com = FileAttachment("../../data/d2/comercio/data.json").json().catch(() => null)
+comProv = FileAttachment("../../data/d2/comercio/provenance.json").json().catch(() => null)
 fis = FileAttachment("../../data/d2/fiscal/data.json").json().catch(() => null)
 fisProv = FileAttachment("../../data/d2/fiscal/provenance.json").json().catch(() => null)
 seg = FileAttachment("../../data/d2/seguridad/data.json").json().catch(() => null)
@@ -79,6 +81,19 @@ emp === null ? html`<p class="obs-sub">Datos pendientes de publicación.</p>` : 
   ${charts.tarjetas(emp, { tokens, width })}
   ${charts.procedencia(empProv, { csv: [["series (CSV)", "../../data/d2/empleo/lineas.csv"]] })}
   ${charts.advertencias(empProv)}
+</div>`
+```
+
+## Comercio exterior
+
+[DATO]{.obs-tag} Mercancías que México vende y compra al resto del mundo, sumando los últimos 12 meses.
+
+```{ojs}
+//| echo: false
+com === null ? html`<p class="obs-sub">Datos pendientes de publicación.</p>` : html`<div class="obs-chart">
+  ${charts.tarjetas(com, { tokens, width })}
+  ${charts.procedencia(comProv, { csv: [["series (CSV)", "../../data/d2/comercio/lineas.csv"]] })}
+  ${charts.advertencias(comProv)}
 </div>`
 ```
 

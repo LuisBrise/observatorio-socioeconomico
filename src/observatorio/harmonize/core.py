@@ -46,6 +46,7 @@ STATUS_MAP: dict[str, dict[str, str]] = {
     "inegi_pib": {"": "A"},
     "banxico_remesas": {"": "A"},
     "banxico_fiscal": {"": "A"},
+    "banxico_comercio": {"": "A"},
     "shcp_deuda": {"": "A"},
     "banxico_sie": {"": "A", "P": "P"},  # P = mes en curso (último valor disponible)
     "rnpdno": {"": "A", "P": "P"},  # P = año de la consulta y el anterior (registro incompleto)

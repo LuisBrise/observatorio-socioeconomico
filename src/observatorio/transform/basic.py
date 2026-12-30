@@ -195,6 +195,15 @@ def pesos_constantes(dolares: pl.DataFrame, tipo_cambio: pl.DataFrame, precios: 
             .select(VALUE_COLS).sort("geo_id", "period_start"))
 
 
+@transform("dolares_a_pesos", 1)
+def dolares_a_pesos(dolares: pl.DataFrame, tipo_cambio: pl.DataFrame) -> pl.DataFrame:
+    """Dólares → pesos corrientes con el tipo de cambio promedio del mismo periodo."""
+    k = ["geo_id", "period"]
+    return (dolares.join(tipo_cambio.select(*k, pl.col("value").alias("_tc")), on=k, how="inner")
+            .with_columns((pl.col("value") * pl.col("_tc")).alias("value"))
+            .select(VALUE_COLS).sort("geo_id", "period_start"))
+
+
 @transform("razon", 1)
 def razon(numerador: pl.DataFrame, denominador: pl.DataFrame, escala: float = 100.0) -> pl.DataFrame:
     """Numerador / denominador × `escala`, donde ambos existen y el denominador no es cero."""

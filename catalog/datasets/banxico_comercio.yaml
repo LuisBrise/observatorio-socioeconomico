@@ -1,0 +1,70 @@
+id: banxico_comercio
+nombre: Balanza comercial de mercancías de México (Sistema de Información Económica de Banxico)
+fuente: banxico
+conector: banxico_sie
+url: https://www.banxico.org.mx/SieInternet/consultarDirectorioInternetAction.do?sector=1&accion=consultarCuadro&idCuadro=CE125&locale=es
+acceso:
+  metodo: api
+  endpoint: https://www.banxico.org.mx/SieAPIRest/service/v1/series
+  credenciales: env:BANXICO_TOKEN
+  formato: json
+licencia:
+  nombre: Reproducción y uso autorizados citando la fuente y la dirección de Internet del Banco de México
+  url: https://www.banxico.org.mx/footer-es/salvedad-politicas-uso-banco-.html
+  redistribucion: permitida_con_atribucion
+cobertura:
+  geografica: Nacional (50 aduanas)
+  temporal: Mensual desde enero de 1993 (el saldo total, desde 1980)
+  poblacion: Mercancías que entran o salen del país con pedimento aduanal; no incluye servicios
+frecuencia: mensual
+rezago_tipico_dias: 25
+calendario: >
+  INEGI publica las cifras oportunas unos 25 días después de cerrar el mes. Calendario oficial en
+  https://www.inegi.org.mx/app/calendario/
+metodologia: https://www.inegi.org.mx/programas/comext/
+revisiones: El último mes son cifras oportunas; se sustituyen con las revisadas al mes siguiente.
+limitaciones: >
+  Estadística conjunta del SAT, la Secretaría de Economía, Banxico e INEGI: que dos de ellos publiquen la misma cifra no
+  la verifica. Las exportaciones se registran por su valor completo, incluidos los insumos importados: no miden el valor
+  agregado en México. El valor del crudo exportado proviene de cifras operativas de PMI Comercio Internacional, sujetas a
+  revisión. Una verificación independiente sería el registro espejo de los socios (por ejemplo, las importaciones de
+  EE.UU. desde México); aún no se incorpora.
+archivos: ["SE28294", "SE36593", "SE36595", "SE36600", "SE32150", "SE32189", "SE35397", "SE35399", "SE35398",
+           "SE44330", "SE44331"]
+series:
+  - codigo: SE28294
+    indicador: eco.externo.comercio.balanza
+    unidad: miles de dólares de EE.UU.
+    multiplicador: 0.001
+    origen: bcmm_aduanas
+  - codigo: SE36593
+    indicador: eco.externo.comercio.exportaciones
+    unidad: miles de dólares de EE.UU.
+    multiplicador: 0.001
+    origen: bcmm_aduanas
+  - codigo: SE36595
+    indicador: eco.externo.comercio.importaciones
+    unidad: miles de dólares de EE.UU.
+    multiplicador: 0.001
+    origen: bcmm_aduanas
+  - codigo: SE36600
+    indicador: eco.externo.comercio.balanza_petrolera
+    unidad: miles de dólares de EE.UU.
+    multiplicador: 0.001
+    origen: bcmm_aduanas
+  - codigo: SE35398
+    indicador: eco.externo.comercio.manufacturas
+    unidad: miles de dólares de EE.UU.
+    multiplicador: 0.001
+    origen: bcmm_aduanas
+  - codigo: SE44330
+    indicador: eco.externo.comercio.manufacturas_eeuu
+    unidad: miles de dólares de EE.UU.
+    multiplicador: 0.001
+    origen: bcmm_aduanas
+umbrales:
+  revision_advertencia_pct: 2.0
+  revision_advertencia_share: 0.05
+  revision_piso: 1000                # los saldos cruzan cero: se ignoran cambios relativos en montos chicos
+  caida_cobertura_pct: 0.0
+fecha_alta: 2026-12-30

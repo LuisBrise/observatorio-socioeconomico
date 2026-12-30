@@ -56,6 +56,8 @@ jobs:
         run: scripts/actualizar.sh banxico_remesas
       - name: Descargar y validar ingresos y gastos públicos (Banxico SIE; requiere el secreto BANXICO_TOKEN)
         run: scripts/actualizar.sh banxico_fiscal
+      - name: Descargar y validar comercio exterior (Banxico SIE; requiere el secreto BANXICO_TOKEN)
+        run: scripts/actualizar.sh banxico_comercio
       - name: Descargar y validar déficit amplio y deuda pública (Hacienda)
         run: scripts/actualizar.sh shcp_deuda
       - name: Descargar y validar PIB trimestral (INEGI BIE; requiere el secreto INEGI_TOKEN)

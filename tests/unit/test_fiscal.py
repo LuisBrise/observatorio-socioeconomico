@@ -39,7 +39,7 @@ def test_identidad_fiscal(tmp_path):
     obs, _ = parse_banxico_sie(tmp_path, "banxico_fiscal", "v1")
     assert valores(obs, "SG41.flujo_mensual") == {"2026M01": -943122.0}
     escribir(tmp_path, "SG41", [("01/01/2026", "943,122")])  # signo invertido
-    with pytest.raises(ValueError, match="ingresos − gasto ≠ balance"):
+    with pytest.raises(ValueError, match="SG41: el total no es la suma"):
         parse_banxico_sie(tmp_path, "banxico_fiscal", "v1")
 
 

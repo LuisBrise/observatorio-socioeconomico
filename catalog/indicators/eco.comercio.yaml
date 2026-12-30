@@ -1,0 +1,184 @@
+# Comercio exterior de mercancías (D2). Balanza Comercial de Mercancías de México: SAT, SE, Banxico e INEGI.
+
+- id: eco.externo.comercio.balanza
+  nombre: Balanza comercial de mercancías (mensual)
+  concepto: eco.externo.comercio
+  definicion: >
+    Exportaciones totales menos importaciones totales de mercancías en el mes. Negativo = déficit.
+  unidad: 'millones de dólares'
+  facetas: {tipo_medicion: administrativo, cadena: resultado, ritmo: coyuntural, direccion_normativa: en_disputa,
+            cobertura: [mexico]}
+  series: [banxico_comercio:SE28294]
+  # El saldo cruza cero: su variación relativa solo dice algo cuando el monto es grande.
+  atipicos: {z: 8.0, cambio_minimo: 1.0, piso: 3000}
+  notas_interpretacion: >
+    Un superávit o un déficit no es bueno ni malo por sí mismo: puede venir de vender más o de comprar menos.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: eco.externo.comercio.exportaciones
+  nombre: Exportaciones de mercancías (mensual)
+  concepto: eco.externo.comercio
+  definicion: >
+    Valor de las mercancías que salen del país en el mes, petroleras y no petroleras, en dólares corrientes.
+  unidad: 'millones de dólares'
+  facetas: {tipo_medicion: administrativo, cadena: resultado, ritmo: coyuntural, direccion_normativa: en_disputa,
+            cobertura: [mexico]}
+  series: [banxico_comercio:SE36593]
+  rangos_validos: {min: 0}
+  atipicos: {z: 8.0, cambio_minimo: 0.3}
+  notas_interpretacion: >
+    Es valor bruto: incluye los insumos importados con que se fabrican.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: eco.externo.comercio.importaciones
+  nombre: Importaciones de mercancías (mensual)
+  concepto: eco.externo.comercio
+  definicion: >
+    Valor de las mercancías que entran al país en el mes, en dólares corrientes.
+  unidad: 'millones de dólares'
+  facetas: {tipo_medicion: administrativo, cadena: resultado, ritmo: coyuntural, direccion_normativa: en_disputa,
+            cobertura: [mexico]}
+  series: [banxico_comercio:SE36595]
+  rangos_validos: {min: 0}
+  atipicos: {z: 8.0, cambio_minimo: 0.3}
+  notas_interpretacion: >
+    Alrededor del 80 % son bienes intermedios, que se usan para producir, también para exportar.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: eco.externo.comercio.balanza_petrolera
+  nombre: Balanza petrolera (mensual)
+  concepto: eco.externo.comercio
+  definicion: >
+    Exportaciones menos importaciones de petróleo crudo, petrolíferos, gas y petroquímicos en el mes. Negativo = déficit.
+  unidad: 'millones de dólares'
+  facetas: {tipo_medicion: administrativo, cadena: resultado, ritmo: coyuntural, direccion_normativa: en_disputa,
+            cobertura: [mexico]}
+  series: [banxico_comercio:SE36600]
+  # El saldo cruza cero: su variación relativa solo dice algo cuando el monto es grande.
+  atipicos: {z: 8.0, cambio_minimo: 1.0, piso: 3000}
+  notas_interpretacion: >
+    Depende del precio internacional, del volumen de crudo que se exporta y de cuánto se refina en el país.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: eco.externo.comercio.manufacturas
+  nombre: Exportaciones manufactureras (mensual)
+  concepto: eco.externo.comercio
+  definicion: >
+    Valor de las exportaciones de productos manufacturados en el mes, en dólares corrientes.
+  unidad: 'millones de dólares'
+  facetas: {tipo_medicion: administrativo, cadena: resultado, ritmo: coyuntural, direccion_normativa: en_disputa,
+            cobertura: [mexico]}
+  series: [banxico_comercio:SE35398]
+  rangos_validos: {min: 0}
+  atipicos: {z: 8.0, cambio_minimo: 0.3}
+  notas_interpretacion: >
+    Son más de 90 % de las exportaciones totales.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: eco.externo.comercio.manufacturas_eeuu
+  nombre: Exportaciones manufactureras a Estados Unidos (mensual)
+  concepto: eco.externo.comercio
+  definicion: >
+    Valor de las exportaciones de productos manufacturados con destino a Estados Unidos en el mes.
+  unidad: 'millones de dólares'
+  facetas: {tipo_medicion: administrativo, cadena: resultado, ritmo: coyuntural, direccion_normativa: en_disputa,
+            cobertura: [mexico]}
+  series: [banxico_comercio:SE44330]
+  rangos_validos: {min: 0}
+  atipicos: {z: 8.0, cambio_minimo: 0.3}
+  notas_interpretacion: >
+    El destino es el declarado en la aduana; parte puede reexportarse a otros países.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: eco.externo.comercio.balanza_pib
+  nombre: Balanza comercial, 12 meses, % del PIB
+  concepto: eco.externo.comercio
+  definicion: >
+    Suma de 12 meses de la balanza comercial, convertida a pesos con el FIX promedio de cada mes, entre el PIB nominal de los últimos cuatro trimestres terminados.
+  unidad: '% del PIB'
+  facetas: {tipo_medicion: administrativo, cadena: resultado, ritmo: coyuntural, direccion_normativa: en_disputa,
+            cobertura: [mexico]}
+  derivacion:
+    receta: porcentaje_pib@1
+    parametros: {indicador: eco.externo.comercio.balanza, tipo_cambio: eco.externo.tipo_cambio.fix_mensual, meses: 12,
+                 pib: eco.actividad.pib.nominal_trimestral}
+  rangos_validos: {min: -30, max: 30}
+  notas_interpretacion: >
+    El tipo de cambio también mueve el porcentaje.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: eco.externo.comercio.exportaciones_12m
+  nombre: Exportaciones de mercancías, suma de 12 meses
+  concepto: eco.externo.comercio
+  definicion: >
+    Suma de las exportaciones de mercancías de los últimos doce meses, en dólares corrientes.
+  unidad: 'millones de dólares'
+  facetas: {tipo_medicion: administrativo, cadena: resultado, ritmo: coyuntural, direccion_normativa: en_disputa,
+            cobertura: [mexico]}
+  derivacion:
+    receta: suma_movil@1
+    parametros: {indicador: eco.externo.comercio.exportaciones, meses: 12}
+  rangos_validos: {min: 0}
+  notas_interpretacion: >
+    No descuenta la inflación ni los insumos importados.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: eco.externo.comercio.importaciones_12m
+  nombre: Importaciones de mercancías, suma de 12 meses
+  concepto: eco.externo.comercio
+  definicion: >
+    Suma de las importaciones de mercancías de los últimos doce meses, en dólares corrientes.
+  unidad: 'millones de dólares'
+  facetas: {tipo_medicion: administrativo, cadena: resultado, ritmo: coyuntural, direccion_normativa: en_disputa,
+            cobertura: [mexico]}
+  derivacion:
+    receta: suma_movil@1
+    parametros: {indicador: eco.externo.comercio.importaciones, meses: 12}
+  rangos_validos: {min: 0}
+  notas_interpretacion: >
+    No descuenta la inflación.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: eco.externo.comercio.balanza_petrolera_pib
+  nombre: Balanza petrolera, 12 meses, % del PIB
+  concepto: eco.externo.comercio
+  definicion: >
+    Suma de 12 meses de la balanza petrolera, convertida a pesos con el FIX promedio de cada mes, entre el PIB nominal de los últimos cuatro trimestres terminados.
+  unidad: '% del PIB'
+  facetas: {tipo_medicion: administrativo, cadena: resultado, ritmo: coyuntural, direccion_normativa: en_disputa,
+            cobertura: [mexico]}
+  derivacion:
+    receta: porcentaje_pib@1
+    parametros: {indicador: eco.externo.comercio.balanza_petrolera, tipo_cambio: eco.externo.tipo_cambio.fix_mensual, meses: 12,
+                 pib: eco.actividad.pib.nominal_trimestral}
+  rangos_validos: {min: -30, max: 30}
+  notas_interpretacion: >
+    Un déficit petrolero significa que el país compra más combustibles de los que vende en valor.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: eco.externo.comercio.manufacturas_eeuu_pct
+  nombre: Manufacturas que van a Estados Unidos, 12 meses
+  concepto: eco.externo.comercio
+  definicion: >
+    De las exportaciones manufactureras de 12 meses, porcentaje con destino a Estados Unidos.
+  unidad: '% de las exportaciones manufactureras'
+  facetas: {tipo_medicion: administrativo, cadena: resultado, ritmo: coyuntural, direccion_normativa: en_disputa,
+            cobertura: [mexico]}
+  derivacion:
+    receta: razon@1
+    parametros: {indicador: eco.externo.comercio.manufacturas_eeuu, denominador: eco.externo.comercio.manufacturas, meses: 12}
+  rangos_validos: {min: 0, max: 100}
+  notas_interpretacion: >
+    Mide concentración en un mercado, no dependencia de toda la economía.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30

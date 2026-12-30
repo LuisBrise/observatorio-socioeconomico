@@ -24,6 +24,7 @@ from observatorio.viz_data.common import ChartSpec, write_chart
 VENTANA = "2005-01"  # inicio común de la historia de referencia (la ENOE empieza en 2005)
 ANIOS_LINEA = 10
 PIB = "eco.actividad.pib.nominal_trimestral"
+FIX = "eco.externo.tipo_cambio.fix_mensual"
 MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
 
 
@@ -37,6 +38,7 @@ class Tarjeta:
     # "" = la serie tal cual; "var12" = variación anual; "suma12" = suma de 12 meses;
     # "suma12_real" = suma de 12 meses en pesos constantes (usa `insumos`: tipo de cambio y precios);
     # "suma12_pib" = suma de 12 meses como % del PIB (`insumos`: PIB trimestral);
+    # "suma12_usd_pib" = igual, para series en dólares (`insumos`: tipo de cambio y PIB trimestral);
     # "suma12_razon" = suma de 12 meses como % de la de otra serie (`insumos`: denominador);
     # "saldo_pib" = saldo de fin de mes como % del PIB (`insumos`: PIB trimestral).
     derivar: str = ""
@@ -50,6 +52,7 @@ class Tarjeta:
     # dato) para que los años con dato mensual no pesen el triple.
     trimestral: bool = False
     decimales: int = 1
+    dolares: bool = False     # la serie base está en dólares (para el monto que acompaña al porcentaje)
     advertencias: tuple[str, ...] = ()
 
 
@@ -81,12 +84,17 @@ def _derivar(t: Tarjeta, leer: Callable[[str], pl.DataFrame]
         base = get_transform("pesos_constantes@1")(base, tc, precios, **params)
         pasos.append(LineageStep("pesos_constantes@1", params, [t.base, *t.insumos]).to_dict())
         unidad, entrada = f"{t.unidad} de {_mes(mes)}", "pesos_constantes@1 (paso anterior)"
+    en_pesos = base
+    if t.derivar == "suma12_usd_pib":
+        en_pesos = get_transform("dolares_a_pesos@1")(base, leer(t.insumos[0]))
+        pasos.append(LineageStep("dolares_a_pesos@1", {}, [t.base, t.insumos[0]]).to_dict())
+        entrada = "dolares_a_pesos@1 (paso anterior)"
     suma = get_transform("suma_movil@1")
     pasos.append(LineageStep("suma_movil@1", {"meses": 12}, [entrada]).to_dict())
-    valores, previo = suma(base, meses=12), "suma_movil@1 (paso anterior)"
-    if t.derivar == "suma12_pib":
-        valores = get_transform("porcentaje_pib@1")(valores, leer(t.insumos[0]))
-        pasos.append(LineageStep("porcentaje_pib@1", {}, [previo, t.insumos[0]]).to_dict())
+    valores, previo = suma(en_pesos, meses=12), "suma_movil@1 (paso anterior)"
+    if t.derivar in ("suma12_pib", "suma12_usd_pib"):
+        valores = get_transform("porcentaje_pib@1")(valores, leer(t.insumos[-1]))
+        pasos.append(LineageStep("porcentaje_pib@1", {}, [previo, t.insumos[-1]]).to_dict())
     elif t.derivar == "suma12_razon":
         valores = get_transform("razon@1")(valores, suma(leer(t.insumos[0]), meses=12))
         pasos.append(LineageStep("suma_movil@1", {"meses": 12}, [t.insumos[0]]).to_dict())
@@ -94,9 +102,12 @@ def _derivar(t: Tarjeta, leer: Callable[[str], pl.DataFrame]
     return valores, base, unidad, pasos
 
 
-def _en_pesos(mensual: pl.DataFrame) -> str:
-    """Suma de 12 meses de una serie en millones de pesos."""
-    return _billones(get_transform("suma_movil@1")(mensual, meses=12).sort("period_start")["value"][-1])
+def _monto(mensual: pl.DataFrame, dolares: bool) -> str:
+    """Suma de 12 meses de una serie en millones de pesos o de dólares."""
+    total = get_transform("suma_movil@1")(mensual, meses=12).sort("period_start")["value"][-1]
+    if dolares:
+        return f"En dólares: {'−' if total < 0 else ''}{abs(total) / 1e3:,.1f} mil millones."
+    return _billones(total)
 
 
 def _billones(millones: float) -> str:
@@ -231,6 +242,45 @@ SECCIONES: dict[str, tuple[str, list[Tarjeta]]] = {
                     "El nivel se expresa en precios del último mes, así que cambia con cada actualización; "
                     "las variaciones no cambian por ese motivo.",)),
     ]),
+    "comercio": ("Comercio exterior", [
+        Tarjeta("balanza", "Balanza comercial, 12 meses", "eco.externo.comercio.balanza_pib",
+                "eco.externo.comercio.balanza", "% del PIB", derivar="suma12_usd_pib", insumos=(FIX, PIB),
+                dolares=True,
+                nota="Exportaciones menos importaciones de mercancías; negativo = déficit. Un superávit no "
+                     "es mejor por sí mismo: puede venir de vender más o de comprar menos, como en 2020.",
+                advertencias=(
+                    "Solo mercancías: no incluye servicios como turismo o transporte, ni remesas. El último "
+                    "mes son cifras oportunas y se revisa.",
+                    "Las exportaciones se miden por su valor completo, no por lo que se agrega en México: "
+                    "incluyen insumos importados. Los bienes intermedios son cerca del 80 % de las "
+                    "importaciones, así que ambas suelen moverse juntas.",
+                    "Los porcentajes del PIB convierten los dólares de cada mes al FIX promedio: también "
+                    "cambian cuando el peso se aprecia o se deprecia.",
+                    "La elaboran en conjunto el SAT, la Secretaría de Economía, Banxico e INEGI con los "
+                    "pedimentos de aduana; que Banxico e INEGI coincidan no es una verificación "
+                    "independiente.",)),
+        Tarjeta("exportaciones", "Exportaciones, suma de 12 meses",
+                "eco.externo.comercio.exportaciones_12m", "eco.externo.comercio.exportaciones",
+                "millones de dólares", derivar="suma12", cambio_en="%", percentil=False, decimales=0,
+                nota="Dólares corrientes y valor bruto: incluye lo que costaron los insumos importados. La "
+                     "serie tiene tendencia: no se muestra percentil histórico."),
+        Tarjeta("importaciones", "Importaciones, suma de 12 meses",
+                "eco.externo.comercio.importaciones_12m", "eco.externo.comercio.importaciones",
+                "millones de dólares", derivar="suma12", cambio_en="%", percentil=False, decimales=0,
+                nota="Dólares corrientes. La mayor parte son insumos y piezas para producir, no bienes de "
+                     "consumo. La serie tiene tendencia: no se muestra percentil histórico."),
+        Tarjeta("petrolera", "Balanza petrolera, 12 meses", "eco.externo.comercio.balanza_petrolera_pib",
+                "eco.externo.comercio.balanza_petrolera", "% del PIB", derivar="suma12_usd_pib",
+                insumos=(FIX, PIB), dolares=True,
+                nota="Exportaciones menos importaciones de crudo, gasolinas, gas y otros petrolíferos. "
+                     "Depende del precio, del volumen exportado y de cuánto se refina en el país."),
+        Tarjeta("eeuu", "Manufacturas que van a Estados Unidos, 12 meses",
+                "eco.externo.comercio.manufacturas_eeuu_pct", "eco.externo.comercio.manufacturas_eeuu",
+                "% de las exportaciones manufactureras", derivar="suma12_razon", dolares=True,
+                insumos=("eco.externo.comercio.manufacturas",),
+                nota="Mide concentración en un solo mercado. Más concentración puede reflejar integración y "
+                     "también mayor exposición a lo que ocurra en ese país."),
+    ]),
     "fiscal": ("Finanzas públicas", [
         Tarjeta("balance", "Balance presupuestario, 12 meses", "eco.fiscal.balance.presupuestario_pib",
                 "eco.fiscal.balance.presupuestario", "% del PIB", derivar="suma12_pib", insumos=(PIB,),
@@ -318,7 +368,8 @@ def build(paths: Paths, catalog: Catalog) -> list[str]:
                 ctx["periodo_texto"] += " (mes en curso)"
             if mensual is not None:
                 ctx["periodo_texto"] = f"12 meses a {ctx['periodo_texto']}"
-                ctx["detalle"] = (_en_pesos(mensual) if t.derivar in ("suma12_pib", "suma12_razon")
+                ctx["detalle"] = (_monto(mensual, t.dolares)
+                                  if t.derivar in ("suma12_pib", "suma12_usd_pib", "suma12_razon")
                                   else _solo_ultimo_mes(mensual, 0 if t.derivar == "suma12" else 1))
             elif t.derivar == "saldo_pib":
                 ctx["detalle"] = _billones(leer(t.base).sort("period_start")["value"][-1])
