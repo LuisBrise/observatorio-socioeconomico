@@ -1359,3 +1359,17 @@
   nota: 'Uzbekistán: 3.022 → 1.646 (-45.6 %, z=-8). Caída de ~46 % en un país con baja transparencia estadística: sin explicación documentada.'
   revisado_por: Jorge Luis Briseño Gómez
   fecha: 2026-10-06
+- serie: wb_wdi:NY.GDP.PCAP.PP.KD
+  geo: LBN
+  periodo: '2020'
+  resolucion: valor_real
+  nota: 'Líbano: 1.43e+04 → 1.036e+04 (-27.5 %, z=-8). Crisis financiera y cambiaria de Líbano, pandemia y explosión del puerto de Beirut (2020).'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-30
+- serie: wb_wdi:NY.GDP.PCAP.PP.KD
+  geo: TCA
+  periodo: '2020'
+  resolucion: valor_real
+  nota: 'Islas Turcas y Caicos: 3.061e+04 → 1.97e+04 (-35.6 %, z=-7). Desplome del turismo por la pandemia de COVID-19 en una economía muy dependiente de él.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-30

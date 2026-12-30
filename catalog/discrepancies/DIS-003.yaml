@@ -5,9 +5,10 @@ series: [inegi_homicidios:Mortalidad_08.total, sesnsp_victimas:homicidio_doloso.
 diferencia_observada: >
   En 2015–2025 las defunciones por homicidio de INEGI superan a las víctimas de homicidio doloso más
   feminicidio del SESNSP todos los años: 13.4 % en 2015, mínimo de 2.7 % en 2019, y de nuevo 8.5 % en
-  2024 y 15 % en 2025 (INEGI preliminar). Ambas fuentes coinciden en la dirección del cambio anual en todos los
+  2024 y 18.6 % en 2025, la mayor de la serie (cifras definitivas de INEGI de noviembre de 2026; con las
+  preliminares era de 15 %). Ambas fuentes coinciden en la dirección del cambio anual en todos los
   años salvo 2019 y 2020, cuando ambas cambian menos de 3 %. Para mujeres (INEGI vs homicidio doloso de mujeres +
-  feminicidio) la diferencia va de −0.7 % a 12 %.
+  feminicidio) la diferencia va de −0.7 % a 18.2 % (2025).
 causas_documentadas:
   - tipo: definicion
     descripcion: >
@@ -31,4 +32,4 @@ causas_documentadas:
       comparar por entidad federativa.
 presentacion: ambas_series_con_nota
 estado: abierta
-fecha: 2026-10-06
+fecha: 2026-12-30

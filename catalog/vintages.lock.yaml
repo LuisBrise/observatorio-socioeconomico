@@ -2,11 +2,11 @@
 # Lo actualiza `obs lock`; su historial en git es el historial de datos del observatorio.
 datasets:
   cepal_pobreza:
-    vintage: 2026-10-19T160102Z
-    content_sha256: 132511725e3dbebb37939d36a0e9b31525432e1a4af4dea829840dcec64b4151
-    retrieved_at: '2026-10-19T16:01:02Z'
+    vintage: 2026-12-30T010839Z
+    content_sha256: 3e162159956ffff964d9b503314e7e8539e38fe23fbb732a44eb582600f6bde5
+    retrieved_at: '2026-12-30T01:08:39Z'
     source_declared_version: null
-    validation_status: ok
+    validation_status: advertencia
   fmi_weo:
     vintage: 2026-10-19T160230Z
     content_sha256: 1e3355aa096bd644fcee38a5143feccb7378de769ba48cb9e9cfef77869714fd
@@ -14,11 +14,11 @@ datasets:
     source_declared_version: '2026-10-13T02:00:00Z'
     validation_status: advertencia
   inegi_homicidios:
-    vintage: 2026-10-06T233610Z
-    content_sha256: 7d0d206760fe2b7ca3a28758b9cf40c8264308318e0a875d8e0ed97b55787976
-    retrieved_at: '2026-10-06T23:36:10Z'
+    vintage: 2026-11-16T194029Z
+    content_sha256: 6542d91c03a801aaf29f5f2c3b75992d969bb6f521ea2f74937e1f2dd018aa90
+    retrieved_at: '2026-11-16T19:40:29Z'
     source_declared_version: null
-    validation_status: ok
+    validation_status: advertencia
   inegi_pm:
     vintage: 2026-10-06T233506Z
     content_sha256: 5091169f92019c33860cf1df5cfcf1a5dffb969569b5575e37ca4c0f7dd5f763
@@ -38,17 +38,17 @@ datasets:
     source_declared_version: null
     validation_status: ok
   rnpdno:
-    vintage: 2026-10-19T160219Z
-    content_sha256: e13089a81a8445e1e408981448a2e0fef66612a225842b85410e74acf9deb26f
-    retrieved_at: '2026-10-19T16:02:19Z'
+    vintage: 2026-12-30T010951Z
+    content_sha256: c4fa842b79017931d691a87588a0a94d13200fede9dee7b64c021015f76ae84d
+    retrieved_at: '2026-12-30T01:09:51Z'
     source_declared_version: null
     validation_status: advertencia
   sesnsp_victimas:
-    vintage: 2026-10-19T160224Z
-    content_sha256: 89b74cc3209963860c2d630828fa5fd26a886706c81b02f643c174d3ea9005e4
-    retrieved_at: '2026-10-19T16:02:24Z'
+    vintage: 2026-12-30T010954Z
+    content_sha256: c0dd54924896f1d6be607b7edc785c841b4c2b00fd0a18ac20cbad30202949b7
+    retrieved_at: '2026-12-30T01:09:54Z'
     source_declared_version: null
-    validation_status: ok
+    validation_status: advertencia
   wb_pip:
     vintage: 2026-10-06T233505Z
     content_sha256: 25370ffe53d396fc33bd25ed0515f860c6643a810fd91461f3a7a975855371d7
@@ -56,14 +56,14 @@ datasets:
     source_declared_version: null
     validation_status: ok
   wb_wdi:
-    vintage: 2026-10-12T190704Z
-    content_sha256: b76e3064eccccc14ecbb387840681ccc4cc97755ef8886162b810cd8692b5006
-    retrieved_at: '2026-10-12T19:07:04Z'
-    source_declared_version: '2026-10-08'
-    validation_status: ok
+    vintage: 2026-12-21T190729Z
+    content_sha256: 3baa8d9d2d958a6ae944cca8d1c85d3c7d82c96ab859313a92696d42bd038863
+    retrieved_at: '2026-12-21T19:07:29Z'
+    source_declared_version: '2026-12-16'
+    validation_status: advertencia
   wid:
-    vintage: 2026-10-06T233603Z
-    content_sha256: 8699d648b2a3c4d0fab07279ec54835b6b55c3562b1835c3166c0d295f402509
-    retrieved_at: '2026-10-06T23:36:03Z'
-    source_declared_version: Wed, 09 Sep 2026 14:06:24 GMT
-    validation_status: ok
+    vintage: 2026-12-07T225940Z
+    content_sha256: f6ce3cdccc018d9edc31a182fe40b68c3b468caf0c72ea36b501e079a9acce79
+    retrieved_at: '2026-12-07T22:59:40Z'
+    source_declared_version: Wed, 02 Dec 2026 16:46:02 GMT
+    validation_status: advertencia

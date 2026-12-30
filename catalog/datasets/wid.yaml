@@ -20,11 +20,16 @@ frecuencia: anual (actualización anual de la base)
 rezago_tipico_dias: 365
 calendario: Actualización anual (la versión vigente se identifica por la fecha de modificación del ZIP).
 metodologia: https://wid.world/methodology/
-revisiones: Cada actualización puede revisar series completas.
+revisiones: >
+  Cada actualización puede revisar series completas. La de octubre-diciembre de 2026 (nota técnica WIL 2026/11,
+  https://wid.world/document/2026-dina-update-for-latin-america/) sustituye la serie de Ecuador y corrige las
+  de Argentina, Colombia, Costa Rica y Uruguay; 15 países de la región sin datos propios se estiman con
+  información regional.
 limitaciones: 'Ingreso nacional antes de impuestos (incluye ingresos no reportados en encuestas y utilidades no
   distribuidas imputadas a sus dueños): concepto distinto del ingreso per cápita del hogar de las encuestas. Los
-  años sin fuentes se rellenan (data_quality <= 1): en México, 1980–2002 y 2023–2024 repiten el valor más cercano;
-  se marcan como imputados (I) y no deben leerse como mediciones.'
+  años sin fuentes se rellenan (data_quality <= 1): en México, 1980–2001 y 2025 repiten el valor más cercano;
+  se marcan como imputados (I) y no deben leerse como mediciones. La encuesta mexicana es bienal: 2023 se
+  interpola entre 2022 y 2024 (nota técnica WIL 2026/11).'
 rupturas_conocidas: []
 archivos:
 - WID_countries.csv

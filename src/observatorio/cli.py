@@ -125,7 +125,7 @@ def run(dataset: str, auto_lock: bool = typer.Option(
 def atipicos(dataset: str, vintage: str = typer.Option(None, help="Por defecto, el último")) -> None:
     """Agrega los atípicos sin revisar a catalog/revisiones/atipicos_{dataset}.yaml como 'pendiente'.
 
-    Después, una persona cambia `resolucion` a `valor_real` o `error_fuente`, escribe la nota y
+    Después, una persona cambia `resolucion` (p. ej., a `valor_real` o `dudoso`), escribe la nota y
     su nombre. Los revisados dejan de generar advertencias.
     """
     from datetime import date
@@ -158,10 +158,13 @@ def atipicos(dataset: str, vintage: str = typer.Option(None, help="Por defecto, 
             "fecha": date.today(),
         })
     if new:
-        header = ("# Revisión humana de atípicos (docs/diseno/06-pipeline-y-validacion.md §7).\n"
-                  "# resolucion: valor_real | error_fuente | pendiente. Nunca se borran datos.\n")
-        target.write_text(header + yaml.safe_dump(existing + new, allow_unicode=True,
-                                                  sort_keys=False, width=110), encoding="utf-8")
+        # Se agrega al final: reescribir el archivo borraría los comentarios y reflujaría notas ya revisadas.
+        previo = target.read_text(encoding="utf-8").rstrip("\n") + "\n" if existing else (
+            "# Revisión humana de atípicos (docs/diseno/06-pipeline-y-validacion.md §7).\n"
+            "# resolucion: valor_real | dudoso | ruptura_metodologica | error_fuente | pendiente. "
+            "Nunca se borran datos.\n")
+        target.write_text(previo + yaml.safe_dump(new, allow_unicode=True, sort_keys=False, width=110),
+                          encoding="utf-8")
     typer.echo(f"{len(new)} atípicos nuevos agregados como 'pendiente' a {target} "
                f"({len(todo) - len(new)} ya estaban listados).")
 

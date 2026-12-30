@@ -379,3 +379,73 @@
     de fuentes o de método en la estimación. Verificar con la fuente.'
   revisado_por: Jorge Luis Briseño Gómez
   fecha: 2026-10-06
+- serie: wid:bottom50
+  geo: ECU
+  periodo: '1994'
+  resolucion: dudoso
+  nota: 'Ecuador: 11.82 → 8.62 (-27.1 %, z=-6). Serie nueva de Ecuador (Nabernegg 2026) que empieza en 1990 y antes de 2008 no tiene microdatos fiscales; cambio abrupto entre encuestas.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-30
+- serie: wid:bottom50
+  geo: ECU
+  periodo: '1995'
+  resolucion: dudoso
+  nota: 'Ecuador: 8.62 → 13.14 (+52.4 %, z=8). Serie nueva de Ecuador (Nabernegg 2026) que empieza en 1990 y antes de 2008 no tiene microdatos fiscales; cambio abrupto entre encuestas.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-30
+- serie: wid:bottom50
+  geo: PER
+  periodo: '2021'
+  resolucion: valor_real
+  nota: 'Perú: 5.35 → 8.84 (+65.2 %, z=7). Recuperación tras la pandemia de COVID-19 (2020 ya revisado como valor real).'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-30
+- serie: wid:top1
+  geo: ARG
+  periodo: '2024'
+  resolucion: dudoso
+  nota: 'Argentina: 22.18 → 15.14 (-31.7 %, z=-7). Cambio abrupto sin evento documentado; posible efecto de fuentes o método. Verificar con la fuente.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-30
+- serie: wid:top1
+  geo: COL
+  periodo: '2024'
+  resolucion: dudoso
+  nota: 'Colombia: 22.05 → 15.99 (-27.5 %, z=-7). WID revisó 2024 a la baja con cuentas nacionales nuevas (nota técnica 2026/11): el salto puede reflejar el cambio de insumo y no la distribución.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-30
+- serie: wid:top1
+  geo: FIN
+  periodo: '2022'
+  resolucion: dudoso
+  nota: 'Finlandia: 11.81 → 8.97 (-24.0 %, z=-7). Cambio abrupto sin evento documentado; posible efecto de fuentes o método. Verificar con la fuente.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-30
+- serie: wid:top1
+  geo: GRC
+  periodo: '2008'
+  resolucion: dudoso
+  nota: 'Grecia: 10.83 → 8.09 (-25.3 %, z=-6). Cambio abrupto sin evento documentado; posible efecto de fuentes o método. Verificar con la fuente.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-30
+- serie: wid:top1
+  geo: GRC
+  periodo: '2020'
+  resolucion: dudoso
+  nota: 'Grecia: 10.68 → 14.19 (+32.9 %, z=7). Cambio abrupto sin evento documentado; posible efecto de fuentes o método. Verificar con la fuente.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-30
+- serie: wid:top1
+  geo: PRT
+  periodo: '1966'
+  resolucion: dudoso
+  nota: 'Portugal: 10.46 → 14.91 (+42.5 %, z=6). Cambio abrupto sin evento documentado; posible efecto de fuentes o método. Verificar con la fuente.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-30
+- serie: wid:top10
+  geo: PER
+  periodo: '2020'
+  resolucion: valor_real
+  nota: 'Perú: 56.44 → 66.26 (+17.4 %, z=7). Coincide con la pandemia de COVID-19.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-30

@@ -26,7 +26,8 @@ En GitHub, dentro del repositorio:
 
 3. **Settings → Secrets and variables → Actions → New repository secret:** crea `INEGI_TOKEN` y
    `BANXICO_TOKEN` con los valores de tus tokens (los mismos de tu `.env`). Sin ellos, las series que
-   requieren token (INEGI BIE, Banxico) no se actualizan en GitHub. GitHub oculta su valor en los registros
+   requieren token (INEGI BIE, Banxico) no se actualizan en GitHub y «Actualizar datos» termina en rojo
+   nombrándolas. GitHub oculta su valor en los registros
    y el observatorio nunca los guarda en el archivo de datos.
 
 ## Primera publicación (arranque)
@@ -53,6 +54,10 @@ integró directamente en la rama principal.
 
 - «Actualizar datos» corre solo cada lunes y abre un pull request cuando hay datos nuevos. Cada vez
   que integras uno, el sitio se vuelve a publicar.
+- Si alguna fuente falla, la corrida termina en rojo (GitHub te avisa por correo) y el resumen dice cuál. Las
+  demás sí se actualizan, y el sitio conserva la última versión fijada de la que falló.
+- Si una versión quedó «pendiente de revisión humana», aparece como aviso en el resumen de la corrida: el sitio
+  no la usa hasta que se revise y se fije.
 - Cualquier cambio integrado en la rama principal también vuelve a publicar el sitio.
 - Si una publicación falla, el registro del job dice qué paso falló (por ejemplo, un vintage fijado
   que no está en el release).
