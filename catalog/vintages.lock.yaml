@@ -1,6 +1,12 @@
 # Versión (vintage) de cada dataset que alimenta la publicación vigente.
 # Lo actualiza `obs lock`; su historial en git es el historial de datos del observatorio.
 datasets:
+  banxico_sie:
+    vintage: 2026-12-30T010323Z
+    content_sha256: 83973a1b81197bbc45f5520f6c44ae12a890bf6740bae7237850d2d0e65ab643
+    retrieved_at: '2026-12-30T01:03:23Z'
+    source_declared_version: '2026-12-30'
+    validation_status: ok
   cepal_pobreza:
     vintage: 2026-12-30T010839Z
     content_sha256: 3e162159956ffff964d9b503314e7e8539e38fe23fbb732a44eb582600f6bde5
@@ -13,6 +19,12 @@ datasets:
     retrieved_at: '2026-10-19T16:02:30Z'
     source_declared_version: '2026-10-13T02:00:00Z'
     validation_status: advertencia
+  inegi_bie_coyuntura:
+    vintage: 2026-12-30T005953Z
+    content_sha256: 2be31174269cc0b1943a36602edcf7e2d07aa0d9f2c982eee22bf93966343b56
+    retrieved_at: '2026-12-30T00:59:53Z'
+    source_declared_version: '2026-12-24'
+    validation_status: ok
   inegi_homicidios:
     vintage: 2026-11-16T194029Z
     content_sha256: 6542d91c03a801aaf29f5f2c3b75992d969bb6f521ea2f74937e1f2dd018aa90

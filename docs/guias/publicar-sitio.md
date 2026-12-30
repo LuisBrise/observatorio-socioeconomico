@@ -58,6 +58,8 @@ integró directamente en la rama principal.
   demás sí se actualizan, y el sitio conserva la última versión fijada de la que falló.
 - Si una versión quedó «pendiente de revisión humana», aparece como aviso en el resumen de la corrida: el sitio
   no la usa hasta que se revise y se fije.
+- Las versiones de INEGI BIE y Banxico del 2026-12-30 se subieron desde una sesión de trabajo por
+  `archivo/pendientes/` (ver su README). Mientras no existan los secretos, esas series se quedan en esa fecha.
 - Cualquier cambio integrado en la rama principal también vuelve a publicar el sitio.
 - Si una publicación falla, el registro del job dice qué paso falló (por ejemplo, un vintage fijado
   que no está en el release).

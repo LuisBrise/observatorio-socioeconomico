@@ -9,8 +9,8 @@ acceso:
   credenciales: env:BANXICO_TOKEN
   formato: json
 licencia:
-  nombre: Uso libre citando la fuente (términos exactos de la API por verificar)
-  url: https://www.banxico.org.mx/SieAPIRest/service/v1/
+  nombre: Reproducción y uso autorizados citando la fuente y la dirección de Internet del Banco de México
+  url: https://www.banxico.org.mx/footer-es/salvedad-politicas-uso-banco-.html
   redistribucion: permitida_con_atribucion
 cobertura:
   geografica: Nacional

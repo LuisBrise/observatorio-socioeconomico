@@ -3,23 +3,32 @@
 # assets son vintages comprimidos e inmutables: {fuente}__{dataset}__{vintage}.tar.gz
 #   scripts/raw_archive.sh restore   # descarga y extrae todos los vintages en data/raw
 #   scripts/raw_archive.sh upload    # sube los vintages locales que aún no están archivados
+#   scripts/raw_archive.sh pendientes  # extrae solo los de archivo/pendientes (en tránsito al release)
 # Requiere `gh` autenticado (GH_TOKEN en CI).
 set -euo pipefail
 TAG=raw-archive
 RAW=${OBS_DATA_DIR:-data}/raw
-mode=${1:?uso: raw_archive.sh restore|upload}
+mode=${1:?uso: raw_archive.sh restore|upload|pendientes}
+
+extraer() {  # extraer <carpeta>: descomprime en $RAW todos los .tar.gz de la carpeta
+  mkdir -p "$RAW"
+  for f in "$1"/*.tar.gz; do
+    if [ -e "$f" ]; then tar -xzf "$f" -C "$RAW"; fi
+  done
+}
 
 case "$mode" in
+  pendientes)
+    extraer archivo/pendientes
+    ;;
   restore)
+    extraer archivo/pendientes
     if ! gh release view "$TAG" >/dev/null 2>&1; then
-      echo "Aún no existe el release $TAG: nada que restaurar."; exit 0
+      echo "Aún no existe el release $TAG: nada más que restaurar."; exit 0
     fi
     tmp=$(mktemp -d)
     gh release download "$TAG" --dir "$tmp" --pattern '*.tar.gz' || true
-    mkdir -p "$RAW"
-    for f in "$tmp"/*.tar.gz; do
-      if [ -e "$f" ]; then tar -xzf "$f" -C "$RAW"; fi
-    done
+    extraer "$tmp"
     ;;
   upload)
     gh release view "$TAG" >/dev/null 2>&1 || \

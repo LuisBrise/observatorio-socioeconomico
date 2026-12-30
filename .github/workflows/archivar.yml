@@ -1,0 +1,18 @@
+# Pasa al release raw-archive las versiones crudas dejadas en archivo/pendientes (ver su README).
+name: Archivar versiones en tránsito
+on:
+  push:
+    branches: [main, claude/brave-goldberg-gapsii]
+    paths: ["archivo/pendientes/*.tar.gz"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  archivar:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: scripts/raw_archive.sh pendientes
+      - run: scripts/raw_archive.sh upload
