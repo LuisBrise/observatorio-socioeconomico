@@ -16,6 +16,7 @@ from observatorio.staging.inegi_tabulados import parse_inegi_tabulados
 from observatorio.staging.onu_wpp import parse_onu_wpp
 from observatorio.staging.rnpdno import parse_rnpdno
 from observatorio.staging.sesnsp import parse_sesnsp
+from observatorio.staging.shcp_deuda import parse_shcp_deuda
 from observatorio.staging.wb_pip import parse_wb_pip
 from observatorio.staging.wb_wdi import parse_wb_wdi
 from observatorio.staging.wid import parse_wid
@@ -34,6 +35,7 @@ PARSERS: dict[str, Parser] = {"wb_wdi": parse_wb_wdi, "fmi_weo": parse_fmi_weo,
                               "banxico_remesas": parse_banxico_sie,
                               "banxico_fiscal": parse_banxico_sie,
                               "inegi_pib": parse_inegi_bie,
+                              "shcp_deuda": parse_shcp_deuda,
                               "rnpdno": parse_rnpdno,
                               "sesnsp_victimas": parse_sesnsp}
 

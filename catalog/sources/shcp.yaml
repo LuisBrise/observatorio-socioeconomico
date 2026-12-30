@@ -1,0 +1,16 @@
+id: shcp
+nombre: Secretaría de Hacienda y Crédito Público (SHCP)
+tipo: registro_administrativo
+url: https://www.gob.mx/shcp
+evaluacion:
+  mandato: >
+    Dependencia del Ejecutivo que recauda, ejerce y reporta las finanzas públicas; informa cada mes al Congreso.
+  metodologia: >
+    Balance fiscal en México: definición y metodología (SHCP). Los RFSP y su saldo histórico se publican con la
+    metodología vigente desde 2014.
+  revisiones: Las cifras del año en curso son preliminares; las del año anterior se corrigen con la Cuenta Pública (abril).
+  continuidad: RFSP mensual desde 2008; saldo histórico trimestral desde 2000 y mensual desde 2014.
+  independencia: >
+    Reporta sobre su propia gestión. La Auditoría Superior de la Federación revisa la Cuenta Pública después del cierre.
+  primaria_o_compiladora: Primaria
+fecha_alta: 2026-12-30

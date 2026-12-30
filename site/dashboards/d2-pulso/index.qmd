@@ -5,7 +5,7 @@ subtitle: "¿Cómo está México ahora, en cada dimensión, respecto a su propia
 
 ::: {.callout-note appearance="minimal"}
 **Estado: en construcción.** Precios, política monetaria, tipo de cambio, remesas, actividad, empleo,
-finanzas públicas y seguridad. Siguen: deuda pública y comercio exterior, y un mapa de calor de percentiles para ver qué
+finanzas públicas y seguridad. Sigue: comercio exterior, y un mapa de calor de percentiles para ver qué
 está fuera de lo habitual.
 :::
 
@@ -84,7 +84,7 @@ emp === null ? html`<p class="obs-sub">Datos pendientes de publicación.</p>` : 
 
 ## Finanzas públicas
 
-[DATO]{.obs-tag} Cuánto ingresa y gasta el sector público federal, sumando los últimos 12 meses para quitar
+[DATO]{.obs-tag} Cuánto ingresa, gasta y debe el sector público federal, sumando los últimos 12 meses para quitar
 la estacionalidad, y como proporción del tamaño de la economía (PIB) para poder comparar en el tiempo.
 
 ```{ojs}

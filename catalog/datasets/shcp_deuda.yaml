@@ -1,0 +1,50 @@
+id: shcp_deuda
+nombre: Requerimientos financieros del sector público (RFSP) y su saldo histórico (SHRFSP)
+fuente: shcp
+conector: shcp_eopf
+url: https://www.secciones.hacienda.gob.mx/es/estadisticas_oportunas/base_de_datos
+acceso:
+  metodo: descarga_masiva
+  endpoint: https://www.secciones.hacienda.gob.mx/work/models/estadisticas_oportunas/datos_abiertos_eopf/
+  formato: csv
+licencia:
+  nombre: Términos de libre uso MX
+  url: https://datos.gob.mx/libreusomx
+  redistribucion: permitida_con_atribucion
+cobertura:
+  geografica: Nacional (sector público federal)
+  temporal: RFSP mensual desde 2008; SHRFSP trimestral desde diciembre de 2000 y mensual desde enero de 2014
+  poblacion: >
+    Sector público presupuestario más IPAB, FONADIN, Pidiregas, programas de apoyo a deudores, banca de desarrollo y
+    fondos de fomento. No incluye deuda de estados y municipios.
+frecuencia: mensual
+rezago_tipico_dias: 30
+calendario: Cada mes hacia el día 30, con un mes de rezago.
+metodologia: https://www.secciones.hacienda.gob.mx/es/estadisticas_oportunas/base_de_datos
+revisiones: Las cifras del año en curso son preliminares; las del año anterior se corrigen con la Cuenta Pública (abril).
+limitaciones: >
+  El SHRFSP es deuda neta (pasivos menos activos financieros disponibles) a valor nominal. La parte externa se convierte
+  a pesos: una depreciación del peso sube el saldo sin nueva deuda (marzo de 2020: +8 % en un mes). Los activos
+  financieros que recibe el gobierno, como los remanentes de Banxico, lo reducen. Antes de 2014 solo hay cierres de
+  trimestre. Hacienda expresa el saldo como % del PIB estimado para todo el año; aquí se usa el PIB observado de los
+  últimos cuatro trimestres, por lo que dentro del año el porcentaje puede diferir alrededor de un punto.
+archivos:
+  - https://www.secciones.hacienda.gob.mx/work/models/estadisticas_oportunas/datos_abiertos_eopf/rfsp.csv
+  - https://www.secciones.hacienda.gob.mx/work/models/estadisticas_oportunas/datos_abiertos_eopf/shrfsp_deuda_amplia_actual.csv
+series:
+  - codigo: RF000000SPFC
+    indicador: eco.fiscal.balance.rfsp
+    unidad: miles de pesos corrientes
+    multiplicador: 0.001
+    origen: shcp_rfsp
+  - codigo: SHRF5000
+    indicador: eco.fiscal.deuda.shrfsp
+    unidad: miles de pesos corrientes
+    multiplicador: 0.001
+    origen: shcp_rfsp
+umbrales:
+  revision_advertencia_pct: 5.0
+  revision_advertencia_share: 0.1
+  revision_piso: 20000               # el flujo mensual cruza cero: se ignoran cambios relativos en montos chicos
+  caida_cobertura_pct: 0.0
+fecha_alta: 2026-12-30

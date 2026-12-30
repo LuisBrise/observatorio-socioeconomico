@@ -1,6 +1,8 @@
-"""Cliente HTTP robusto: reintentos con espera exponencial y User-Agent identificable."""
+"""Cliente HTTP robusto: reintentos con espera exponencial y User-Agent genérico."""
 
 from __future__ import annotations
+
+import ssl
 
 import httpx
 from tenacity import (
@@ -12,19 +14,17 @@ from tenacity import (
 
 from observatorio import __version__
 
-USER_AGENT = (
-    f"observatorio-socioeconomico/{__version__} "
-    "(+https://github.com/LuisBrise/observatorio-socioeconomico)"
-)
+# Sin nombre del proyecto ni de su autor: no hace falta identificarlos ante terceros.
+USER_AGENT = f"cliente-datos-abiertos/{__version__}"
 
 
 class TransientHTTPError(Exception):
     """Error que vale la pena reintentar (5xx, 429, red)."""
 
 
-def make_client(timeout: float = 60.0) -> httpx.Client:
+def make_client(timeout: float = 60.0, verify: ssl.SSLContext | bool = True) -> httpx.Client:
     return httpx.Client(
-        timeout=timeout, headers={"User-Agent": USER_AGENT}, follow_redirects=True
+        timeout=timeout, headers={"User-Agent": USER_AGENT}, follow_redirects=True, verify=verify
     )
 
 

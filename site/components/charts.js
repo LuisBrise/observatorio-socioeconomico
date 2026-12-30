@@ -202,7 +202,11 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
       s.source_declared_version ? ` · versión declarada por la fuente: ${s.source_declared_version}` : "",
       ` · validación: ${s.validation_status}`,
       el("br"), "SHA-256 del crudo: ", el("code", { text: s.raw_content_sha256 }),
-      el("ul", {}, s.raw_files.map((f) => el("li", {}, [el("code", { text: `${f.name}` }), ` ← ${f.url}`]))),
+      s.raw_files_compartidos ? el("div", { text: "La fuente no separa los archivos por serie; esta versión consta de:" }) : "",
+      el("ul", {}, [
+        ...s.raw_files.slice(0, 6).map((f) => el("li", {}, [el("code", { text: `${f.name}` }), ` ← ${f.url}`])),
+        s.raw_files.length > 6 ? el("li", { text: `y ${s.raw_files.length - 6} archivos más (lista completa en provenance.json)` }) : "",
+      ]),
       ...(s.known_breaks ?? []).map((b) => el("div", { text: `Ruptura conocida (${b.fecha}): ${b.descripcion}` })),
     ]));
     const transf = prov.transformations.map((tr) =>

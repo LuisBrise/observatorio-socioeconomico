@@ -86,3 +86,14 @@ def test_razon():
 def test_procedencia_no_confunde_codigos():
     assert _es_archivo_de("SG1", "sie_SG1.json") and not _es_archivo_de("SG1", "sie_SG10.json")
     assert _es_archivo_de("NY.GDP.PCAP.PP.KD", "NY.GDP.PCAP.PP.KD.p1.json")
+
+
+def test_ninguna_serie_publicada_queda_sin_archivo_crudo():
+    from observatorio.paths import PROJECT_ROOT
+
+    archivos = sorted((PROJECT_ROOT / "site" / "data").glob("*/*/provenance.json"))
+    if not archivos:
+        pytest.skip("sin datos de visualización generados")
+    vacias = [(str(a), s["series_id"]) for a in archivos
+              for s in json.loads(a.read_text(encoding="utf-8"))["series"] if not s["raw_files"]]
+    assert not vacias

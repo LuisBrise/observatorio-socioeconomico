@@ -63,3 +63,6 @@
 .obs-tarjeta-linea { font-size: .85rem; color: var(--obs-ink-2); margin: .3rem 0 0;
   font-variant-numeric: tabular-nums; }
 .obs-tarjeta-nota { font-size: .78rem; color: var(--obs-ink-2); margin: .45rem 0 0; }
+
+/* Panel "Fuente y método": las URL y los SHA-256 no tienen espacios; se parten en lugar de cortarse. */
+.obs-chart details li, .obs-chart details code { overflow-wrap: anywhere; white-space: normal; }

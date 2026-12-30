@@ -76,7 +76,7 @@ class Connector(Protocol):
 
 ### Buenas prácticas incorporadas
 
-- Reintentos con espera exponencial; límites de tasa por fuente; un *User-Agent* identificable.
+- Reintentos con espera exponencial; límites de tasa por fuente; un *User-Agent* genérico (sin datos del proyecto ni de su autor).
 - Credenciales solo desde variables de entorno o secretos de CI, nunca en el repositorio.
 - **Ingesta manual documentada** para fuentes sin API o con registro:
   `obs ingest-manual --dataset latinobarometro_2024 --file … --obtenido-de URL --nota "…"`.

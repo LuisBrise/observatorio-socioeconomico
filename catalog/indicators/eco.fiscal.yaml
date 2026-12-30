@@ -177,3 +177,71 @@
     Depende de cuánto se debe y de las tasas de interés; sube con tasas altas aunque la deuda no crezca.
   preguntas: [D2]
   fecha_alta: 2026-12-30
+
+- id: eco.fiscal.balance.rfsp
+  nombre: Requerimientos financieros del sector público, RFSP (mensual)
+  concepto: eco.fiscal.balance
+  definicion: >
+    Lo que el sector público federal necesitó financiar en el mes, incluidas obligaciones fuera del presupuesto (IPAB,
+    FONADIN, Pidiregas, banca de desarrollo, apoyo a deudores). Negativo = déficit.
+  unidad: 'millones de pesos'
+  facetas: {tipo_medicion: administrativo, cadena: resultado, ritmo: coyuntural, direccion_normativa: en_disputa,
+            cobertura: [mexico]}
+  series: [shcp_deuda:RF000000SPFC]
+  notas_interpretacion: >
+    Es la medida más amplia de déficit que publica Hacienda. Incluye ajustes que no son gasto nuevo.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: eco.fiscal.deuda.shrfsp
+  nombre: Saldo histórico de los RFSP, SHRFSP (deuda amplia)
+  concepto: eco.fiscal.deuda
+  definicion: >
+    Deuda neta del sector público federal en su medida más amplia, al cierre del periodo: pasivos menos activos
+    financieros disponibles, a valor nominal.
+  unidad: 'millones de pesos'
+  facetas: {tipo_medicion: administrativo, cadena: resultado, ritmo: coyuntural, direccion_normativa: en_disputa,
+            cobertura: [mexico]}
+  series: [shcp_deuda:SHRF5000]
+  rangos_validos: {min: 0}
+  atipicos: {z: 8.0, cambio_minimo: 0.1}
+  notas_interpretacion: >
+    En pesos corrientes crece también por la inflación y el tipo de cambio: para comparar en el tiempo conviene el
+    porcentaje del PIB.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: eco.fiscal.balance.rfsp_pib
+  nombre: RFSP, 12 meses, % del PIB
+  concepto: eco.fiscal.balance
+  definicion: >
+    Suma de 12 meses de los RFSP entre el PIB nominal de los últimos cuatro trimestres terminados. Negativo = déficit.
+  unidad: '% del PIB'
+  facetas: {tipo_medicion: administrativo, cadena: resultado, ritmo: coyuntural, direccion_normativa: en_disputa,
+            cobertura: [mexico]}
+  derivacion:
+    receta: porcentaje_pib@1
+    parametros: {indicador: eco.fiscal.balance.rfsp, meses: 12, pib: eco.actividad.pib.nominal_trimestral}
+  rangos_validos: {min: -30, max: 30}
+  notas_interpretacion: >
+    Un déficit no es bueno ni malo por sí mismo: depende de en qué se usa, de cómo se financia y del ciclo económico.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: eco.fiscal.deuda.shrfsp_pib
+  nombre: SHRFSP (deuda amplia), % del PIB
+  concepto: eco.fiscal.deuda
+  definicion: >
+    Saldo histórico de los RFSP al cierre del periodo entre el PIB nominal de los últimos cuatro trimestres terminados.
+  unidad: '% del PIB'
+  facetas: {tipo_medicion: administrativo, cadena: resultado, ritmo: coyuntural, direccion_normativa: en_disputa,
+            cobertura: [mexico]}
+  derivacion:
+    receta: porcentaje_pib@1
+    parametros: {indicador: eco.fiscal.deuda.shrfsp, pib: eco.actividad.pib.nominal_trimestral}
+  rangos_validos: {min: 0, max: 300}
+  notas_interpretacion: >
+    Puede subir por nueva deuda, porque el peso se deprecia o porque cae el PIB (2020). No existe un umbral único a partir
+    del cual la deuda sea insostenible: depende del costo, los plazos, la moneda y el crecimiento.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30

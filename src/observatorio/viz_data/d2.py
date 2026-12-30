@@ -37,7 +37,8 @@ class Tarjeta:
     # "" = la serie tal cual; "var12" = variación anual; "suma12" = suma de 12 meses;
     # "suma12_real" = suma de 12 meses en pesos constantes (usa `insumos`: tipo de cambio y precios);
     # "suma12_pib" = suma de 12 meses como % del PIB (`insumos`: PIB trimestral);
-    # "suma12_razon" = suma de 12 meses como % de la de otra serie (`insumos`: denominador).
+    # "suma12_razon" = suma de 12 meses como % de la de otra serie (`insumos`: denominador);
+    # "saldo_pib" = saldo de fin de mes como % del PIB (`insumos`: PIB trimestral).
     derivar: str = ""
     insumos: tuple[str, ...] = ()
     cambio_en: str = "pp"     # "pp" (puntos) o "%" (variación relativa)
@@ -45,6 +46,9 @@ class Tarjeta:
     # Las series con tendencia (índices de nivel) casi siempre están en su máximo: su percentil
     # histórico no informa y no se muestra.
     percentil: bool = True
+    # Series con parte de la historia solo trimestral: el percentil usa cierres de trimestre (y el último
+    # dato) para que los años con dato mensual no pesen el triple.
+    trimestral: bool = False
     decimales: int = 1
     advertencias: tuple[str, ...] = ()
 
@@ -66,6 +70,9 @@ def _derivar(t: Tarjeta, leer: Callable[[str], pl.DataFrame]
     if t.derivar == "var12":
         return (get_transform("var_interanual@1")(base, rezago=12), None, t.unidad,
                 [LineageStep("var_interanual@1", {"rezago": 12}, [t.base]).to_dict()])
+    if t.derivar == "saldo_pib":
+        return (get_transform("porcentaje_pib@1")(base, leer(t.insumos[0])), None, t.unidad,
+                [LineageStep("porcentaje_pib@1", {}, [t.base, t.insumos[0]]).to_dict()])
     pasos, unidad, entrada = [], t.unidad, t.base
     if t.derivar == "suma12_real":
         tc, precios = (leer(i) for i in t.insumos)
@@ -88,9 +95,13 @@ def _derivar(t: Tarjeta, leer: Callable[[str], pl.DataFrame]
 
 
 def _en_pesos(mensual: pl.DataFrame) -> str:
-    """Suma de 12 meses en billones de pesos (la serie viene en millones)."""
-    total = get_transform("suma_movil@1")(mensual, meses=12).sort("period_start")["value"][-1]
-    return f"En pesos corrientes: {'−' if total < 0 else ''}{abs(total) / 1e6:,.2f} billones."
+    """Suma de 12 meses de una serie en millones de pesos."""
+    return _billones(get_transform("suma_movil@1")(mensual, meses=12).sort("period_start")["value"][-1])
+
+
+def _billones(millones: float) -> str:
+    signo = "−" if millones < 0 else ""
+    return f"En pesos corrientes: {signo}{abs(millones) / 1e6:,.2f} billones."
 
 
 def _solo_ultimo_mes(mensual: pl.DataFrame, decimales: int) -> str:
@@ -121,11 +132,15 @@ def _fecha_fuente(paths: Paths, catalog: Catalog, series_id: str) -> str | None:
     return f"{y}-{m}-{d}" if y else None
 
 
-def _contexto(v: pl.DataFrame, cambio_en: str, rupturas: list[str], con_percentil: bool = True) -> dict:
+def _contexto(v: pl.DataFrame, cambio_en: str, rupturas: list[str], con_percentil: bool = True,
+              trimestral: bool = False) -> dict:
     """Estadísticos de contexto histórico de una serie mensual (columnas period, period_start, value)."""
     v = v.sort("period_start")
     ultimo = v.row(-1, named=True)
     hist = v.filter(pl.col("period") >= VENTANA)
+    if trimestral:
+        hist = hist.filter((pl.col("period_start").dt.month() % 3 == 0)
+                           | (pl.col("period") == ultimo["period"]))
     ruptura = next((r for r in rupturas if r <= ultimo["period"]), None)
     # Con una ruptura metodológica, la historia anterior no es comparable: sin percentil ni rango.
     comparable = hist if ruptura is None else hist.filter(pl.col("period") >= ruptura)
@@ -226,14 +241,19 @@ SECCIONES: dict[str, tuple[str, list[Tarjeta]]] = {
                     "ISSSTE. No incluyen gobiernos estatales ni municipales, salvo lo que la Federación les "
                     "transfiere.",
                     "El balance presupuestario es más estrecho que los requerimientos financieros del sector "
-                    "público (RFSP), la medida que determina la deuda amplia: el déficit según los RFSP "
-                    "suele ser mayor.",
+                    "público (RFSP), la medida que determina la deuda amplia: por eso se "
+                    "muestran las dos.",
                     "Desde 2009 el gasto incluye inversión de Pemex que antes se registraba fuera del "
                     "presupuesto, y hay ingresos y gastos extraordinarios que no se repiten: el percentil y "
                     "el cambio en 12 meses los incluyen.",
                     "Son cifras de Hacienda republicadas por Banxico; las del año en curso son "
                     "preliminares. El PIB es el promedio de los últimos cuatro trimestres terminados, y "
                     "también se revisa.",)),
+        Tarjeta("rfsp", "Balance amplio (RFSP), 12 meses", "eco.fiscal.balance.rfsp_pib",
+                "eco.fiscal.balance.rfsp", "% del PIB", derivar="suma12_pib", insumos=(PIB,),
+                nota="Agrega al balance presupuestario obligaciones que quedan fuera del presupuesto (IPAB, "
+                     "FONADIN, Pidiregas, banca de desarrollo). Es la medida de déficit más amplia que "
+                     "publica Hacienda; negativo = déficit."),
         Tarjeta("tributarios", "Ingresos tributarios, 12 meses", "eco.fiscal.ingresos.tributarios_pib",
                 "eco.fiscal.ingresos.tributarios", "% del PIB", derivar="suma12_pib", insumos=(PIB,),
                 nota="Solo impuestos federales: no incluye cuotas de seguridad social, ingresos "
@@ -243,6 +263,18 @@ SECCIONES: dict[str, tuple[str, list[Tarjeta]]] = {
                 "% del PIB", derivar="suma12_pib", insumos=(PIB,),
                 nota="Todo el gasto presupuestario, incluidos intereses y participaciones a estados. No dice "
                      "en qué se gasta ni con qué resultado; también sube si cae el PIB, como en 2020."),
+        Tarjeta("deuda", "Deuda amplia (SHRFSP)", "eco.fiscal.deuda.shrfsp_pib",
+                "eco.fiscal.deuda.shrfsp", "% del PIB", derivar="saldo_pib", insumos=(PIB,),
+                trimestral=True,
+                nota="Deuda neta del sector público federal. Sube por nueva deuda, porque el peso se "
+                     "deprecia o porque cae el PIB, como en 2020. No hay un umbral único a partir del cual "
+                     "sea insostenible.",
+                advertencias=(
+                    "Hacienda divide la deuda entre el PIB que estima para todo el año; aquí se usa el PIB "
+                    "observado de los últimos cuatro trimestres. Dentro del año el porcentaje puede diferir "
+                    "alrededor de un punto del oficial.",
+                    "Antes de 2014 la deuda solo tiene dato por trimestre: su percentil compara cierres de "
+                    "trimestre. No incluye deuda de estados y municipios.",)),
         Tarjeta("costo_financiero", "Costo financiero de la deuda, 12 meses",
                 "eco.fiscal.deuda.costo_financiero_ingresos", "eco.fiscal.deuda.costo_financiero",
                 "% de los ingresos", derivar="suma12_razon",
@@ -279,7 +311,7 @@ def build(paths: Paths, catalog: Catalog) -> list[str]:
             transformaciones += pasos
             rupturas = sorted(obs.filter((pl.col("series_id") == sid) & (pl.col("obs_status") == "B"))
                               ["period"].unique().to_list())
-            ctx = _contexto(valores, t.cambio_en, rupturas, t.percentil)
+            ctx = _contexto(valores, t.cambio_en, rupturas, t.percentil, t.trimestral)
             en_curso = not obs.filter((pl.col("series_id") == sid) & (pl.col("obs_status") == "P")
                                       & (pl.col("period") == ctx["periodo"])).is_empty()
             if en_curso and t.base == "eco.precios.politica_monetaria.tasa_objetivo":
@@ -288,6 +320,8 @@ def build(paths: Paths, catalog: Catalog) -> list[str]:
                 ctx["periodo_texto"] = f"12 meses a {ctx['periodo_texto']}"
                 ctx["detalle"] = (_en_pesos(mensual) if t.derivar in ("suma12_pib", "suma12_razon")
                                   else _solo_ultimo_mes(mensual, 0 if t.derivar == "suma12" else 1))
+            elif t.derivar == "saldo_pib":
+                ctx["detalle"] = _billones(leer(t.base).sort("period_start")["value"][-1])
             vintage = lock[sid.split(":", 1)[0]]["vintage"]
             lineas += [{"tarjeta": t.id, **x} for x in ctx.pop("linea")]
             filas.append({"id": t.id, "titulo": t.titulo, "unidad": unidad, "cambio_en": t.cambio_en,

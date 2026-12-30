@@ -69,6 +69,10 @@ def _series_provenance(paths: Paths, catalog: Catalog, indicator_ids: list[str])
             ds = catalog.datasets[dataset_id]
             entry = lock[dataset_id]
             manifest = store.manifest(ds.fuente, dataset_id, entry["vintage"])
+            # Si ningún archivo lleva el código de la serie (la fuente publica todo junto), la serie sale
+            # del conjunto: se listan todos los archivos de la versión y se dice así.
+            propios = [f for f in manifest["files"]
+                       if _es_archivo_de(codigo_fuente(sid.split(":", 1)[1]), f["name"])]
             out.append({
                 "series_id": sid,
                 "dataset": ds.nombre,
@@ -78,8 +82,8 @@ def _series_provenance(paths: Paths, catalog: Catalog, indicator_ids: list[str])
                 "source_declared_version": manifest.get("source_declared_version"),
                 "raw_content_sha256": manifest["content_sha256"],
                 "raw_files": [{"name": f["name"], "sha256": f["sha256"], "url": f["url"]}
-                              for f in manifest["files"]
-                              if _es_archivo_de(codigo_fuente(sid.split(":", 1)[1]), f["name"])],
+                              for f in propios or manifest["files"]],
+                "raw_files_compartidos": not propios,
                 "license": ds.licencia.nombre,
                 "license_url": str(ds.licencia.url),
                 "validation_status": entry.get("validation_status"),

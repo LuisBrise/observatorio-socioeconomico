@@ -1,0 +1,12 @@
+# Revisión humana de atípicos (docs/diseno/06-pipeline-y-validacion.md §7).
+# resolucion: valor_real | dudoso | ruptura_metodologica | error_fuente | pendiente. Nunca se borran datos.
+- serie: shcp_deuda:SHRF5000
+  geo: MEX
+  periodo: 2008-12
+  resolucion: valor_real
+  nota: >
+    +21.8 % en el cuarto trimestre de 2008 (3.34 → 4.06 billones). En los desgloses de Hacienda, la deuda externa sube
+    39 % (el dólar pasó de 10.6 a 13.4 pesos entre septiembre y diciembre) y la interna del Gobierno Federal 21 %. Esta
+    última incluiría las obligaciones de la reforma de pensiones del ISSSTE: por confirmar en el informe de Hacienda de 2008.
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-30
