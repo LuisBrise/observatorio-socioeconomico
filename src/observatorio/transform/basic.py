@@ -167,3 +167,29 @@ def var_interanual(values: pl.DataFrame, rezago: int = 12) -> pl.DataFrame:
             .filter(pl.col("_prev") != 0)
             .with_columns(((pl.col("value") / pl.col("_prev") - 1) * 100).alias("value"))
             .select(VALUE_COLS).sort("geo_id", "period_start"))
+
+
+@transform("suma_movil", 1)
+def suma_movil(values: pl.DataFrame, meses: int = 12) -> pl.DataFrame:
+    """Suma de los últimos `meses` meses (series mensuales), solo si están todos: un hueco anula la suma."""
+    s = values.sort("geo_id", "period_start").with_columns(
+        pl.col("value").rolling_sum(window_size=meses).over("geo_id").alias("_suma"),
+        pl.col("period_start").shift(meses - 1).over("geo_id").alias("_primero"),
+    )
+    return (s.filter(pl.col("_primero") == pl.col("period_start").dt.offset_by(f"-{meses - 1}mo"))
+            .with_columns(pl.col("_suma").alias("value")).select(VALUE_COLS))
+
+
+@transform("pesos_constantes", 1)
+def pesos_constantes(dolares: pl.DataFrame, tipo_cambio: pl.DataFrame, precios: pl.DataFrame,
+                     periodo_base: str, escala: float = 1.0) -> pl.DataFrame:
+    """Dólares → pesos del mismo periodo → pesos con los precios de `periodo_base`."""
+    base = precios.filter(pl.col("period") == periodo_base)
+    if base.height != 1:
+        raise ValueError(f"pesos_constantes: sin índice de precios en {periodo_base}")
+    k = ["geo_id", "period"]
+    return (dolares.join(tipo_cambio.select(*k, pl.col("value").alias("_tc")), on=k, how="inner")
+            .join(precios.select(*k, pl.col("value").alias("_ip")), on=k, how="inner")
+            .with_columns((pl.col("value") * pl.col("_tc") * base["value"][0] / pl.col("_ip") * escala)
+                          .alias("value"))
+            .select(VALUE_COLS).sort("geo_id", "period_start"))

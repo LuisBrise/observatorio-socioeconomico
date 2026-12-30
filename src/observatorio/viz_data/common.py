@@ -35,6 +35,14 @@ class ChartSpec:
     periodos: list[str] | None = None
 
 
+def series_base(catalog: Catalog, ind_id: str) -> list[str]:
+    """Series de un indicador o, si es derivado, las del indicador del que parte (en cadena)."""
+    ind = catalog.indicators[ind_id]
+    if ind.series or not ind.derivacion or "indicador" not in ind.derivacion.parametros:
+        return list(ind.series)
+    return series_base(catalog, str(ind.derivacion.parametros["indicador"]))
+
+
 def _series_provenance(paths: Paths, catalog: Catalog, indicator_ids: list[str]) -> list[dict]:
     lock = read_lock(paths)
     store = RawStore(paths.raw, paths.root)
@@ -43,9 +51,7 @@ def _series_provenance(paths: Paths, catalog: Catalog, indicator_ids: list[str])
         ind = catalog.indicators[ind_id]
         series = list(ind.series)
         if ind.derivacion:
-            base = ind.derivacion.parametros.get("indicador")
-            if base:
-                series += catalog.indicators[str(base)].series
+            series += series_base(catalog, ind_id)
         for sid in series:
             if sid in seen:
                 continue
@@ -65,7 +71,8 @@ def _series_provenance(paths: Paths, catalog: Catalog, indicator_ids: list[str])
                 "source_declared_version": manifest.get("source_declared_version"),
                 "raw_content_sha256": manifest["content_sha256"],
                 "raw_files": [{"name": f["name"], "sha256": f["sha256"], "url": f["url"]}
-                              for f in manifest["files"] if sid.split(":", 1)[1] in f["name"]],
+                              for f in manifest["files"]
+                              if sid.split(":", 1)[1].removesuffix(".fin_de_mes") in f["name"]],
                 "license": ds.licencia.nombre,
                 "license_url": str(ds.licencia.url),
                 "validation_status": entry.get("validation_status"),
@@ -93,7 +100,7 @@ def write_chart(paths: Paths, catalog: Catalog, spec: ChartSpec,
 
     for ind_id in spec.indicators:
         ind = catalog.indicators[ind_id]
-        base = ind.series or catalog.indicators[str(ind.derivacion.parametros["indicador"])].series
+        base = series_base(catalog, ind_id)
         base = [b for b in base if b.split(":", 1)[0] in read_lock(paths)  # solo lo publicado
                 and catalog.series_spec(b).variante in ("estimacion", "mediana")
                 and (spec.series_usadas is None or b in spec.series_usadas)]

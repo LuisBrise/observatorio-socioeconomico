@@ -4,8 +4,8 @@ subtitle: "¿Cómo está México ahora, en cada dimensión, respecto a su propia
 ---
 
 ::: {.callout-note appearance="minimal"}
-**Estado: en construcción.** Precios, política monetaria, tipo de cambio, actividad, empleo y seguridad.
-Siguen: finanzas públicas, remesas y comercio exterior, y un mapa de calor de percentiles para ver qué
+**Estado: en construcción.** Precios, política monetaria, tipo de cambio, remesas, actividad, empleo y
+seguridad. Siguen: finanzas públicas y comercio exterior, y un mapa de calor de percentiles para ver qué
 está fuera de lo habitual.
 :::
 
@@ -43,7 +43,11 @@ pre === null ? html`<p class="obs-sub">Datos pendientes de publicación.</p>` : 
 </div>`
 ```
 
-## Tipo de cambio
+## Tipo de cambio y remesas
+
+[ANÁLISIS]{.obs-tag} Las remesas llegan en dólares, pero los hogares gastan en pesos. Si el peso se
+aprecia o suben los precios en México, la misma cantidad de dólares compra menos; si se deprecia, compra
+más. Por eso se muestran de las dos formas: pueden moverse en sentido contrario.
 
 ```{ojs}
 //| echo: false

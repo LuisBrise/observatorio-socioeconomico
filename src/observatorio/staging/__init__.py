@@ -31,6 +31,7 @@ PARSERS: dict[str, Parser] = {"wb_wdi": parse_wb_wdi, "fmi_weo": parse_fmi_weo,
                               "inegi_poblacion": parse_inegi_tabulados,
                               "inegi_bie_coyuntura": parse_inegi_bie,
                               "banxico_sie": parse_banxico_sie,
+                              "banxico_remesas": parse_banxico_sie,
                               "rnpdno": parse_rnpdno,
                               "sesnsp_victimas": parse_sesnsp}
 

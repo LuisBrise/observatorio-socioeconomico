@@ -20,14 +20,8 @@
   --obs-ord-1: #b3abeb; --obs-ord-2: #7c6fd6; --obs-ord-3: #4a3aa7;
   --obs-font: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
-@media (prefers-color-scheme: dark) {
-  :root:where(:not([data-theme="light"])) {
-    --obs-surface: #1a1a19; --obs-page: #0d0d0d; --obs-ink: #ffffff; --obs-ink-2: #c3c2b7;
-    --obs-muted: #898781; --obs-grid: #2c2c2a; --obs-axis: #383835; --obs-context: #4a4a46;
-    --obs-band: rgba(195, 194, 183, 0.14); --obs-focus: #9085e9; --obs-compare: #c98500;
-    --obs-ord-1: #5a4cc0; --obs-ord-2: #9085e9; --obs-ord-3: #c4bdf5;
-  }
-}
+/* Los componentes siguen el tema de la página (botón de Quarto), no el del sistema: si siguieran al sistema,
+   en un teléfono en modo oscuro quedaría texto claro sobre la página clara. */
 :root[data-theme="dark"], body.quarto-dark {
   --obs-surface: #1a1a19; --obs-page: #0d0d0d; --obs-ink: #ffffff; --obs-ink-2: #c3c2b7;
   --obs-muted: #898781; --obs-grid: #2c2c2a; --obs-axis: #383835; --obs-context: #4a4a46;
@@ -68,4 +62,4 @@
 .obs-tarjeta-meta { font-size: .78rem; color: var(--obs-muted); margin: .15rem 0 .4rem; }
 .obs-tarjeta-linea { font-size: .85rem; color: var(--obs-ink-2); margin: .3rem 0 0;
   font-variant-numeric: tabular-nums; }
-.obs-tarjeta-nota { font-size: .78rem; color: var(--obs-muted); margin: .45rem 0 0; }
+.obs-tarjeta-nota { font-size: .78rem; color: var(--obs-ink-2); margin: .45rem 0 0; }

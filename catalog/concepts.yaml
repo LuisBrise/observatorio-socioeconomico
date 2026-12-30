@@ -38,6 +38,7 @@
       nombre: Sector externo
       conceptos:
         - {id: eco.externo.tipo_cambio, nombre: Tipo de cambio}
+        - {id: eco.externo.remesas, nombre: Remesas}
     - {id: eco.inversion, nombre: Inversión y crédito}
 - id: bie
   nombre: Bienestar, pobreza y distribución

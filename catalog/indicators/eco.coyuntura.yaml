@@ -134,3 +134,73 @@
     diferencia de inflación con EE.UU.
   preguntas: [D2]
   fecha_alta: 2026-12-30
+
+- id: eco.externo.remesas.ingresos
+  nombre: Ingresos por remesas familiares (mensual)
+  concepto: eco.externo.remesas
+  definicion: Remesas familiares recibidas del exterior en el mes, por todos los medios, en dólares corrientes.
+  unidad: millones de dólares
+  facetas: {tipo_medicion: administrativo, cadena: resultado, ritmo: coyuntural, direccion_normativa: en_disputa,
+            cobertura: [mexico]}
+  series: [banxico_remesas:SE27803]
+  rangos_validos: {min: 0}
+  atipicos: {z: 8.0, cambio_minimo: 0.3}
+  notas_interpretacion: >
+    Es muy estacional (sube en mayo y baja en enero): un mes solo se compara con el mismo mes de otro año. Más remesas
+    pueden reflejar más ingreso de quienes migraron, más migración o más necesidad en los hogares de origen: no son por
+    sí mismas una buena ni una mala noticia.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: eco.externo.remesas.acumulado_12m
+  nombre: Ingresos por remesas, suma de 12 meses
+  concepto: eco.externo.remesas
+  definicion: Suma de los ingresos por remesas de los últimos doce meses, en dólares corrientes.
+  unidad: millones de dólares
+  facetas: {tipo_medicion: administrativo, cadena: resultado, ritmo: coyuntural, direccion_normativa: en_disputa,
+            cobertura: [mexico]}
+  derivacion:
+    receta: suma_movil@1
+    parametros: {indicador: eco.externo.remesas.ingresos, meses: 12}
+  rangos_validos: {min: 0}
+  notas_interpretacion: >
+    Sumar doce meses elimina la estacionalidad. No descuenta la inflación de Estados Unidos.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: eco.externo.remesas.ingresos_reales
+  nombre: Ingresos por remesas en pesos constantes (mensual)
+  concepto: eco.externo.remesas
+  definicion: >
+    Remesas del mes convertidas a pesos con el FIX promedio de ese mes y expresadas en precios del último mes disponible
+    con el INPC general.
+  unidad: miles de millones de pesos constantes
+  facetas: {tipo_medicion: administrativo, cadena: resultado, ritmo: coyuntural, direccion_normativa: en_disputa,
+            cobertura: [mexico]}
+  derivacion:
+    receta: pesos_constantes@1
+    parametros: {indicador: eco.externo.remesas.ingresos, tipo_cambio: eco.externo.tipo_cambio.fix_mensual,
+                 precios: eco.precios.inflacion.inpc, escala: 0.001}
+  rangos_validos: {min: 0}
+  notas_interpretacion: >
+    Aproxima cuánto pueden comprar en México las remesas. Los hogares reciben un tipo de cambio algo menor al FIX y pagan
+    comisiones, y su canasta puede diferir de la del INPC, que es urbano.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: eco.externo.remesas.acumulado_12m_real
+  nombre: Ingresos por remesas en pesos constantes, suma de 12 meses
+  concepto: eco.externo.remesas
+  definicion: Suma de doce meses de los ingresos por remesas en pesos constantes del último mes disponible.
+  unidad: miles de millones de pesos constantes
+  facetas: {tipo_medicion: administrativo, cadena: resultado, ritmo: coyuntural, direccion_normativa: en_disputa,
+            cobertura: [mexico]}
+  derivacion:
+    receta: suma_movil@1
+    parametros: {indicador: eco.externo.remesas.ingresos_reales, meses: 12}
+  rangos_validos: {min: 0}
+  notas_interpretacion: >
+    Puede bajar aunque lleguen más dólares, si el peso se aprecia o suben los precios en México. El nivel cambia cada mes
+    porque cambia el mes de referencia de los precios; las variaciones no.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30

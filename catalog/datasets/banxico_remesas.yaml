@@ -1,0 +1,44 @@
+id: banxico_remesas
+nombre: Ingresos por remesas familiares (Sistema de Información Económica de Banxico)
+fuente: banxico
+conector: banxico_sie
+url: https://www.banxico.org.mx/SieInternet/
+acceso:
+  metodo: api
+  endpoint: https://www.banxico.org.mx/SieAPIRest/service/v1/series
+  credenciales: env:BANXICO_TOKEN
+  formato: json
+licencia:
+  nombre: Reproducción y uso autorizados citando la fuente y la dirección de Internet del Banco de México
+  url: https://www.banxico.org.mx/footer-es/salvedad-politicas-uso-banco-.html
+  redistribucion: permitida_con_atribucion
+cobertura:
+  geografica: Nacional
+  temporal: Mensual desde enero de 1995
+  poblacion: Remesas recibidas por residentes en México, desde cualquier país
+frecuencia: mensual
+rezago_tipico_dias: 32
+calendario: Banxico publica cada mes alrededor del día 1, con un mes de rezago.
+metodologia: https://www.banxico.org.mx/SieInternet/
+revisiones: >
+  Las remesas en efectivo y especie de los meses recientes son estimaciones preliminares de Banxico; se revisan cada
+  trimestre con la Encuesta de Viajeros Internacionales de INEGI. Son menos de 1 % del total (0.7 % en enero-octubre
+  de 2026). Ejemplo: septiembre de 2026 pasó de 5,362 a 5,373 millones en un mes.
+limitaciones: >
+  Mide dinero que entra por medios registrados (99 % transferencias electrónicas), no cuántos hogares lo reciben ni para
+  qué lo usan. Algunos estudios sostienen que incluye transferencias que no son remesas familiares. El total anual salta
+  54 % entre 2002 y 2003: se atribuye en parte a cambios en la medición, lo que no hemos verificado con un documento de
+  Banxico; no conviene comparar antes y después. El Banco Mundial publica cifras mayores (67.9 mil millones en 2024
+  frente a 65.0) porque suma la remuneración de trabajadores fronterizos y temporales; no es una fuente independiente,
+  pues parte de la balanza de pagos de Banxico.
+archivos: ["SE27803"]
+series:
+  - codigo: SE27803
+    indicador: eco.externo.remesas.ingresos
+    unidad: millones de dólares de EE.UU.
+    origen: banxico_balanza_pagos
+umbrales:
+  revision_advertencia_pct: 1.0      # la parte preliminar es menor a 1 % del total
+  revision_advertencia_share: 0.1
+  caida_cobertura_pct: 0.0
+fecha_alta: 2026-12-30

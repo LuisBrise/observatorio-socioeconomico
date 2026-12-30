@@ -43,6 +43,7 @@ STATUS_MAP: dict[str, dict[str, str]] = {
     "inegi_homicidios": {"": "A", "P": "P"},  # P = cifra preliminar (nota del cuadro)
     "inegi_poblacion": {"": "A"},
     "inegi_bie_coyuntura": {"": "A"},
+    "banxico_remesas": {"": "A"},
     "banxico_sie": {"": "A", "P": "P"},  # P = mes en curso (último valor disponible)
     "rnpdno": {"": "A", "P": "P"},  # P = año de la consulta y el anterior (registro incompleto)
     "sesnsp_victimas": {"": "A", "P": "P"},  # P = año con meses aún sin dato

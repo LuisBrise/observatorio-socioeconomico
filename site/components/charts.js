@@ -804,6 +804,7 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
           text: `Percentil en su historia (${c.rango.desde.slice(0, 4)}–hoy): ${c.percentil}` }) : null,
         pct,
         el("p", { class: "obs-tarjeta-linea", text: cambio }),
+        c.detalle ? el("p", { class: "obs-tarjeta-linea", text: c.detalle }) : null,
         c.nota ? el("p", { class: "obs-tarjeta-nota", text: c.nota }) : null,
       ]);
     };
