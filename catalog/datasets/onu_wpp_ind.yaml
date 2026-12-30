@@ -1,0 +1,37 @@
+id: onu_wpp_ind
+nombre: World Population Prospects 2024 — indicadores demográficos anuales
+fuente: onu_desa
+conector: descarga_archivos
+url: https://population.un.org/wpp/
+acceso:
+  metodo: descarga_masiva
+  credenciales: ninguna
+  formato: csv comprimido
+licencia:
+  nombre: CC BY 3.0 IGO
+  url: https://population.un.org/wpp/
+  redistribucion: permitida_con_atribucion
+cobertura:
+  geografica: 237 países y áreas + agregados
+  temporal: 1950–2023 (estimaciones) y 2024–2100 (proyección, variante media)
+  poblacion: Población residente
+frecuencia: bienal (revisiones de WPP)
+rezago_tipico_dias: 730
+calendario: Revisión 2024 publicada en julio de 2024. La siguiente, prevista para 2026, se aplazó a julio de 2027.
+metodologia: https://population.un.org/wpp/assets/Files/WPP2024_Methodology-Report_Final.pdf
+revisiones: Cada revisión de WPP reemplaza toda la serie (estimaciones y proyecciones).
+limitaciones: >
+  Estimaciones de un modelo que combina censos, encuestas y registros; no son un conteo. A partir de 2024 son
+  proyecciones hechas a mediados de 2024, sin los datos nacionales publicados después.
+archivos:
+  - "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Demographic_Indicators_Medium.csv.gz"
+series:
+  - {codigo: Births, indicador: dem.fecundidad.nacimientos.estimados_onu, unidad: nacimientos, multiplicador: 1000, origen: onu_wpp}
+  - {codigo: Deaths, indicador: dem.mortalidad.defunciones.estimadas_onu, unidad: defunciones, multiplicador: 1000, origen: onu_wpp}
+  - {codigo: TFR, indicador: dem.fecundidad.tasa_global.hijos_por_mujer, unidad: hijos por mujer, origen: onu_wpp}
+  - {codigo: MedianAgePop, indicador: dem.poblacion.estructura.edad_mediana, unidad: años, origen: onu_wpp}
+umbrales:
+  revision_advertencia_pct: 1.0
+  revision_advertencia_share: 0.25
+  caida_cobertura_pct: 2.0
+fecha_alta: 2026-12-30

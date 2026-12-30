@@ -19,6 +19,7 @@ from observatorio.ingestion.base import RawStore
 from observatorio.paths import Paths
 from observatorio.pipeline import indicator_values, load_current, read_lock
 from observatorio.transform import LineageStep, get_transform
+from observatorio.viz_data import d2_demografia
 from observatorio.viz_data.common import ChartSpec, write_chart
 
 VENTANA = "2005-01"  # inicio común de la historia de referencia (la ENOE empieza en 2005)
@@ -508,4 +509,4 @@ def build(paths: Paths, catalog: Catalog) -> list[str]:
         built.append(spec.chart_id)
     if mapa["filas"]:
         built.append(_mapa(paths, catalog, mapa))
-    return built
+    return built + d2_demografia.build(paths, catalog, obs)

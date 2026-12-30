@@ -62,6 +62,10 @@ jobs:
         run: scripts/actualizar.sh shcp_deuda
       - name: Descargar y validar PIB trimestral (INEGI BIE; requiere el secreto INEGI_TOKEN)
         run: scripts/actualizar.sh inegi_pib
+      - name: Descargar y validar nacimientos y defunciones (INEGI; requiere el secreto INEGI_TOKEN)
+        run: scripts/actualizar.sh inegi_vitales
+      # inegi_enr no se consulta aquí: cada septiembre INEGI publica un reporte nuevo con otra dirección, que se
+      # agrega a mano en catalog/datasets/inegi_enr.yaml.
       - name: Descargar y validar INEGI (población por entidad, años censales)
         run: scripts/actualizar.sh inegi_poblacion
       - name: Descargar y validar RNPDNO (instantánea semanal del registro de personas desaparecidas)
@@ -85,8 +89,8 @@ jobs:
       - name: Descargar y validar ONU WPP (revisiones bienales, publicadas en julio)
         run: |
           case "$COMPLETO-$(date -u +%m)" in
-            true-*|*-07|*-08) scripts/actualizar.sh onu_wpp_prob ;;
-            *) echo "onu_wpp_prob: fuera de los meses de publicación, no se consulta" | tee -a run.log ;;
+            true-*|*-07|*-08) scripts/actualizar.sh onu_wpp_prob; scripts/actualizar.sh onu_wpp_ind ;;
+            *) echo "ONU WPP: fuera de los meses de publicación, no se consulta" | tee -a run.log ;;
           esac
       - name: Comparar fuentes
         run: uv run obs comparar | tee -a run.log || true

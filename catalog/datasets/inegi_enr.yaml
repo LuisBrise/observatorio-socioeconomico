@@ -1,0 +1,38 @@
+id: inegi_enr
+nombre: Nacimientos por año en que ocurrieron y año en que se registraron (INEGI, reporte de la ENR)
+fuente: inegi
+conector: descarga_archivos
+url: https://www.inegi.org.mx/programas/natalidad/
+acceso:
+  metodo: descarga_masiva
+  credenciales: ninguna
+  formato: pdf (tabla 1 del reporte de resultados)
+licencia:
+  nombre: Términos de libre uso de la información del INEGI
+  url: https://www.inegi.org.mx/inegi/terminos.html
+  redistribucion: permitida_con_atribucion
+cobertura:
+  geografica: Nacional
+  temporal: Nacimientos ocurridos de 2016 a 2025 y registrados hasta 2025
+  poblacion: Nacimientos inscritos en el Registro Civil
+frecuencia: anual
+rezago_tipico_dias: 270
+calendario: En septiembre, con la Estadística de Nacimientos Registrados. Cada año hay que agregar la dirección del reporte nuevo.
+metodologia: https://www.inegi.org.mx/programas/natalidad/
+revisiones: >
+  Cada edición suma los registros tardíos del último año a los nacimientos de años anteriores, así que todos
+  los años suben un poco.
+limitaciones: >
+  Los dos años más recientes están incompletos porque muchos nacimientos se registran después; según INEGI, más de
+  94 % se registra en el año en que ocurre o en los dos siguientes. No incluye los nacimientos que nunca se
+  registran. INEGI solo publica este cruce en un PDF.
+archivos:
+  - https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/enr/ENR2025_RR.pdf
+series:
+  - {codigo: ocurridos, indicador: dem.fecundidad.nacimientos.ocurridos, unidad: nacimientos, origen: inegi_registros_vitales}
+  - {codigo: ocurridos_mismo_anio, indicador: dem.fecundidad.nacimientos.ocurridos_mismo_anio, unidad: nacimientos, origen: inegi_registros_vitales}
+umbrales:
+  revision_advertencia_pct: 5.0
+  revision_advertencia_share: 0.3
+  caida_cobertura_pct: 10.0
+fecha_alta: 2026-12-30

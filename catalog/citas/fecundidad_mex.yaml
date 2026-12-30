@@ -1,0 +1,9 @@
+# Hijos por mujer según la encuesta demográfica de INEGI (ENADID), para compararla con la ONU (dashboard D2).
+# Cada edición mide el promedio de los tres años anteriores; INEGI la publica en un comunicado, no en su API.
+fuente: INEGI, Encuesta Nacional de la Dinámica Demográfica (ENADID)
+url: https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2024/ENADID/ENADID2023.pdf
+referencia: "Comunicado de prensa 305/24, 22 de mayo de 2024: tasa global de fecundidad, ediciones 2018 y 2023, con sus periodos de referencia."
+consultado: 2026-12-30
+valores:
+  - {edicion: "2018", anios: ["2015", "2016", "2017"], valor: 2.07}
+  - {edicion: "2023", anios: ["2020", "2021", "2022"], valor: 1.60}

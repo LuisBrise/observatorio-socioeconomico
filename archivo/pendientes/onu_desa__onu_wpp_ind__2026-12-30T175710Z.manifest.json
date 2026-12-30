@@ -1,0 +1,29 @@
+{
+  "source_id": "onu_desa",
+  "dataset_id": "onu_wpp_ind",
+  "vintage": "2026-12-30T175710Z",
+  "retrieved_at": "2026-12-30T17:57:10Z",
+  "content_sha256": "1993e159420f3fc00e79c3fabd2379054751dd94cb657a8c41adf0dbd59cc20f",
+  "files": [
+    {
+      "name": "WPP2024_Demographic_Indicators_Medium.csv.gz",
+      "sha256": "286ac36bb1415e2e1ade03acfef0a29f0e4c087e2f78e38c48f50c5df89082bc",
+      "bytes": 16557272,
+      "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Demographic_Indicators_Medium.csv.gz",
+      "params": {},
+      "content_type": "application/x-gzip"
+    }
+  ],
+  "source_declared_version": null,
+  "license": {
+    "nombre": "CC BY 3.0 IGO",
+    "url": "https://population.un.org/wpp/",
+    "redistribucion": "permitida_con_atribucion"
+  },
+  "connector": {
+    "name": "descarga_archivos",
+    "version": "0.1.0",
+    "git_sha": "03c3d74aa93c8bfbc4b2c9051cc783d1b3106c59"
+  },
+  "previous_vintage": null
+}

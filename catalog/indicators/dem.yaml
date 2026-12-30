@@ -102,3 +102,123 @@
   rangos_validos: {min: 1, max: 300000000}
   preguntas: [D4]
   fecha_alta: 2026-10-07
+
+- id: dem.fecundidad.nacimientos.registrados
+  nombre: Nacimientos registrados (INEGI)
+  concepto: dem.fecundidad.nacimientos
+  definicion: >
+    Nacimientos inscritos en el Registro Civil durante el año, sin importar en qué año ocurrieron.
+  unidad: nacimientos
+  facetas: {tipo_medicion: administrativo, cadena: contexto, ritmo: estructural, direccion_normativa: neutral, cobertura: [mexico]}
+  series: ['inegi_vitales:1002000026']
+  rangos_validos: {min: 0}
+  atipicos: {z: 6.0, cambio_minimo: 0.15}
+  notas_interpretacion: >
+    Mezcla nacimientos de varios años. Para saber cuántos nacen cada año, usa los nacimientos por año en que ocurrieron.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: dem.fecundidad.nacimientos.ocurridos
+  nombre: Nacimientos por año en que ocurrieron (INEGI)
+  concepto: dem.fecundidad.nacimientos
+  definicion: >
+    Nacimientos que ocurrieron en el año y se han inscrito en el Registro Civil hasta la fecha del último reporte.
+  unidad: nacimientos
+  facetas: {tipo_medicion: administrativo, cadena: contexto, ritmo: estructural, direccion_normativa: neutral, cobertura: [mexico]}
+  series: ['inegi_enr:ocurridos']
+  rangos_validos: {min: 0}
+  atipicos: {z: 1000, cambio_minimo: 100}  # los años recientes bajan porque están incompletos, no por un error
+  notas_interpretacion: >
+    Los dos años más recientes están incompletos y van a subir.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: dem.fecundidad.nacimientos.ocurridos_mismo_anio
+  nombre: Nacimientos ocurridos y registrados el mismo año (INEGI)
+  concepto: dem.fecundidad.nacimientos
+  definicion: >
+    Nacimientos que ocurrieron en el año y se inscribieron en el Registro Civil antes de que terminara.
+  unidad: nacimientos
+  facetas: {tipo_medicion: administrativo, cadena: contexto, ritmo: estructural, direccion_normativa: neutral, cobertura: [mexico]}
+  series: ['inegi_enr:ocurridos_mismo_anio']
+  rangos_validos: {min: 0}
+  atipicos: {z: 6.0, cambio_minimo: 0.15}
+  notas_interpretacion: >
+    Permite comparar los años recientes entre sí, porque a todos se les dio el mismo tiempo para registrarse. Depende también de qué tan pronto registran las familias.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: dem.fecundidad.nacimientos.estimados_onu
+  nombre: Nacimientos estimados (ONU)
+  concepto: dem.fecundidad.nacimientos
+  definicion: >
+    Nacimientos ocurridos en el año según el modelo de la ONU; desde 2024, proyección de la variante media.
+  unidad: nacimientos
+  facetas: {tipo_medicion: estimacion_modelada, cadena: contexto, ritmo: estructural, direccion_normativa: neutral, cobertura: [mundo]}
+  series: ['onu_wpp_ind:Births']
+  rangos_validos: {min: 0}
+  atipicos: {z: 1000, cambio_minimo: 100}  # serie modelada con guerras y desastres reales en decenas de países; no se revisa una por una
+  notas_interpretacion: >
+    Es una estimación, no un conteo. En México difiere de los registros de INEGI; el tablero muestra cuánto.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: dem.mortalidad.defunciones.registradas
+  nombre: Defunciones registradas (INEGI)
+  concepto: dem.mortalidad.defunciones
+  definicion: >
+    Defunciones inscritas en el año, por todas las causas.
+  unidad: defunciones
+  facetas: {tipo_medicion: administrativo, cadena: contexto, ritmo: estructural, direccion_normativa: neutral, cobertura: [mexico]}
+  series: ['inegi_vitales:1002000030']
+  rangos_validos: {min: 0}
+  atipicos: {z: 6.0, cambio_minimo: 0.15}
+  notas_interpretacion: >
+    Sube cuando la población crece y envejece, aunque las condiciones de salud no empeoren.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: dem.mortalidad.defunciones.estimadas_onu
+  nombre: Defunciones estimadas (ONU)
+  concepto: dem.mortalidad.defunciones
+  definicion: >
+    Defunciones ocurridas en el año según el modelo de la ONU; desde 2024, proyección de la variante media.
+  unidad: defunciones
+  facetas: {tipo_medicion: estimacion_modelada, cadena: contexto, ritmo: estructural, direccion_normativa: neutral, cobertura: [mundo]}
+  series: ['onu_wpp_ind:Deaths']
+  rangos_validos: {min: 0}
+  atipicos: {z: 1000, cambio_minimo: 100}  # serie modelada con guerras y desastres reales en decenas de países; no se revisa una por una
+  notas_interpretacion: >
+    Es una estimación, no un conteo.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: dem.fecundidad.tasa_global.hijos_por_mujer
+  nombre: Hijos por mujer (tasa global de fecundidad)
+  concepto: dem.fecundidad.tasa_global
+  definicion: >
+    Hijos que tendría en promedio una mujer a lo largo de su vida si se mantuvieran las tasas de fecundidad por edad de ese año.
+  unidad: hijos por mujer
+  facetas: {tipo_medicion: estimacion_modelada, cadena: contexto, ritmo: estructural, direccion_normativa: neutral, cobertura: [mundo]}
+  series: ['onu_wpp_ind:TFR']
+  rangos_validos: {min: 0, max: 10}
+  atipicos: {z: 1000, cambio_minimo: 100}  # serie modelada con guerras y desastres reales en decenas de países; no se revisa una por una
+  notas_interpretacion: >
+    Mide el ritmo de un año, no cuántos hijos han tenido las mujeres. Si los nacimientos se posponen, baja aunque el total final no cambie.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: dem.poblacion.estructura.edad_mediana
+  nombre: Edad mediana
+  concepto: dem.poblacion.estructura
+  definicion: >
+    Edad que divide a la población en dos mitades iguales, una más joven y otra mayor.
+  unidad: años
+  facetas: {tipo_medicion: estimacion_modelada, cadena: contexto, ritmo: estructural, direccion_normativa: neutral, cobertura: [mundo]}
+  series: ['onu_wpp_ind:MedianAgePop', 'inegi_vitales:1002000010']
+  rangos_validos: {min: 0, max: 100}
+  atipicos: {z: 1000, cambio_minimo: 100}  # serie modelada con guerras y desastres reales en decenas de países; no se revisa una por una
+  notas_interpretacion: >
+    INEGI la publicó en años cumplidos en varios censos y con decimales en 2015 y 2025: las diferencias de menos de un año no son interpretables.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30

@@ -1,0 +1,46 @@
+id: inegi_vitales
+nombre: Nacimientos y defunciones registrados, y edad mediana (Banco de Indicadores de INEGI)
+fuente: inegi
+conector: inegi_bie
+url: https://www.inegi.org.mx/servicios/api_indicadores.html
+acceso:
+  metodo: api
+  endpoint: https://www.inegi.org.mx/app/api/indicadores/desarrolladores/jsonxml/INDICATOR
+  credenciales: env:INEGI_TOKEN
+  formato: json
+licencia:
+  nombre: Términos de libre uso de la información del INEGI
+  url: https://www.inegi.org.mx/inegi/terminos.html
+  redistribucion: permitida_con_atribucion
+cobertura:
+  geografica: Nacional
+  temporal: Nacimientos y defunciones, anual desde 1994; edad mediana, cada cinco años desde 1995
+  poblacion: Hechos registrados en el Registro Civil; edad mediana, población residente
+frecuencia: anual
+rezago_tipico_dias: 270
+calendario: Nacimientos, en septiembre; defunciones (cifras definitivas), en noviembre del año siguiente.
+metodologia: https://www.inegi.org.mx/programas/natalidad/
+revisiones: Las cifras anuales son definitivas; INEGI no las recalcula cada año.
+limitaciones: >
+  Los nacimientos se cuentan en el año en que se registran, no en el que ocurren: cada año incluye
+  nacimientos de años anteriores (registro tardío) y deja fuera los que aún no se registran. La edad mediana
+  combina censos, conteos y encuestas intercensales (2015 y 2025).
+archivos: ["BISE/1002000026", "BISE/1002000030", "BISE/1002000010"]
+series:
+  - codigo: "1002000026"
+    indicador: dem.fecundidad.nacimientos.registrados
+    unidad: nacimientos
+    origen: inegi_registros_vitales
+  - codigo: "1002000030"
+    indicador: dem.mortalidad.defunciones.registradas
+    unidad: defunciones
+    origen: inegi_registros_vitales
+  - codigo: "1002000010"
+    indicador: dem.poblacion.estructura.edad_mediana
+    unidad: años
+    origen: inegi_censos
+umbrales:
+  revision_advertencia_pct: 1.0
+  revision_advertencia_share: 0.1
+  caida_cobertura_pct: 0.0
+fecha_alta: 2026-12-30

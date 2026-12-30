@@ -43,6 +43,12 @@ datasets:
     retrieved_at: '2026-12-30T00:59:53Z'
     source_declared_version: '2026-12-24'
     validation_status: ok
+  inegi_enr:
+    vintage: 2026-12-30T175707Z
+    content_sha256: 5e7a4e1fc917dc4de884de5f1f4212dafc88dc5290c40a4508de09d361ce63d4
+    retrieved_at: '2026-12-30T17:57:07Z'
+    source_declared_version: null
+    validation_status: ok
   inegi_homicidios:
     vintage: 2026-11-16T194029Z
     content_sha256: 6542d91c03a801aaf29f5f2c3b75992d969bb6f521ea2f74937e1f2dd018aa90
@@ -65,6 +71,18 @@ datasets:
     vintage: 2026-10-07T051909Z
     content_sha256: f5057e263d5d41cdee4857e04e6bee17b9dae40be914aa3d67b2ebaf9afc0a33
     retrieved_at: '2026-10-07T05:19:09Z'
+    source_declared_version: null
+    validation_status: ok
+  inegi_vitales:
+    vintage: 2026-12-30T175704Z
+    content_sha256: 4ea8d8895181f221da2e019824ce68f73c2c526ffb8c1b7621128d776da65b03
+    retrieved_at: '2026-12-30T17:57:04Z'
+    source_declared_version: '2026-11-10'
+    validation_status: advertencia
+  onu_wpp_ind:
+    vintage: 2026-12-30T175710Z
+    content_sha256: 1993e159420f3fc00e79c3fabd2379054751dd94cb657a8c41adf0dbd59cc20f
+    retrieved_at: '2026-12-30T17:57:10Z'
     source_declared_version: null
     validation_status: ok
   onu_wpp_prob:

@@ -11,9 +11,10 @@ from observatorio.staging.banxico_sie import parse_banxico_sie
 from observatorio.staging.cepal import parse_cepal
 from observatorio.staging.fmi_weo import parse_fmi_weo
 from observatorio.staging.inegi_bie import parse_inegi_bie
+from observatorio.staging.inegi_enr import parse_inegi_enr
 from observatorio.staging.inegi_pm import parse_inegi_pm
 from observatorio.staging.inegi_tabulados import parse_inegi_tabulados
-from observatorio.staging.onu_wpp import parse_onu_wpp
+from observatorio.staging.onu_wpp import parse_onu_wpp, parse_onu_wpp_indicadores
 from observatorio.staging.rnpdno import parse_rnpdno
 from observatorio.staging.sesnsp import parse_sesnsp
 from observatorio.staging.shcp_deuda import parse_shcp_deuda
@@ -37,6 +38,9 @@ PARSERS: dict[str, Parser] = {"wb_wdi": parse_wb_wdi, "fmi_weo": parse_fmi_weo,
                               "banxico_fiscal": parse_banxico_sie,
                               "banxico_comercio": parse_banxico_sie,
                               "inegi_pib": parse_inegi_bie,
+                              "inegi_vitales": parse_inegi_bie,
+                              "inegi_enr": parse_inegi_enr,
+                              "onu_wpp_ind": parse_onu_wpp_indicadores,
                               "shcp_deuda": parse_shcp_deuda,
                               "vdem": parse_vdem,
                               "rnpdno": parse_rnpdno,

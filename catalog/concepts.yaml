@@ -12,7 +12,12 @@
       nombre: Mortalidad y longevidad
       conceptos:
         - {id: dem.mortalidad.longevidad, nombre: Longevidad}
-    - {id: dem.fecundidad, nombre: Fecundidad}
+        - {id: dem.mortalidad.defunciones, nombre: Defunciones}
+    - id: dem.fecundidad
+      nombre: Fecundidad
+      conceptos:
+        - {id: dem.fecundidad.nacimientos, nombre: Nacimientos}
+        - {id: dem.fecundidad.tasa_global, nombre: Hijos por mujer}
     - {id: dem.migracion, nombre: Migración}
     - {id: dem.urbanizacion, nombre: Urbanización}
 - id: eco

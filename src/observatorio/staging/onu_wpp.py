@@ -9,6 +9,7 @@ Todas las cifras son proyecciones (obs_status F). Los valores vienen redondeados
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import fastexcel
@@ -16,6 +17,9 @@ import polars as pl
 
 VARIANTS = {"Lower 95": "L95", "Lower 80": "L80", "Median": "MED", "Upper 80": "U80",
             "Upper 95": "U95"}
+# Primer año proyectado de cada revisión (los anteriores son estimaciones).
+PRIMERA_PROYECCION = {"WPP2024": 2024}
+INDICADORES = ("Births", "Deaths", "TFR", "MedianAgePop")
 COLUMNS = {"TotalDepRatio": "15-64", "OldAgeDepRatio": "15-64", "ChildDepRatio": "15-64"}
 
 
@@ -65,4 +69,40 @@ def parse_onu_wpp(raw_dir: Path, dataset_id: str, vintage: str) -> tuple[pl.Data
     geos = (obs.select("source_geo", pl.col("source_geo_name").alias("name")).unique()
             .with_columns(pl.col("source_geo").str.starts_with("LOC").alias("is_aggregate"))
             .cast(GEO_SCHEMA))
+    return obs, geos
+
+
+def parse_onu_wpp_indicadores(raw_dir: Path, dataset_id: str, vintage: str
+                              ) -> tuple[pl.DataFrame, pl.DataFrame]:
+    """Indicadores demográficos anuales de WPP (`WPP2024_Demographic_Indicators_Medium.csv.gz`).
+
+    Trae estimaciones (E) y la proyección de la variante media (F). Nacimientos y defunciones vienen en miles.
+    """
+    from observatorio.staging import GEO_SCHEMA, STAGING_SCHEMA
+
+    archivos = sorted(raw_dir.glob("*_Demographic_Indicators_Medium.csv.gz"))
+    if len(archivos) != 1:
+        raise ValueError(f"Se esperaba un archivo de indicadores de WPP y hay {len(archivos)}")
+    revision = re.match(r"WPP\d{4}", archivos[0].name)
+    if not revision or revision[0] not in PRIMERA_PROYECCION:
+        raise ValueError(f"{archivos[0].name}: revisión desconocida; falta declarar su primer año proyectado")
+    df = pl.read_csv(archivos[0], infer_schema=False, encoding="utf8-lossy").filter(pl.col("Time") != "")
+    if set(df["Variant"].unique()) != {"Medium"}:
+        raise ValueError(f"{archivos[0].name}: variantes inesperadas {df['Variant'].unique().to_list()}")
+    if df.select("LocID", "Time").is_duplicated().any():
+        raise ValueError(f"{archivos[0].name}: hay más de una fila por lugar y año")
+    largo = (
+        df.with_columns(
+            pl.when(pl.col("ISO3_code").fill_null("") != "").then(pl.col("ISO3_code"))
+            .otherwise(pl.lit("LOC") + pl.col("LocID")).alias("source_geo"),
+            pl.when(pl.col("Time").cast(pl.Int32) >= PRIMERA_PROYECCION[revision[0]]).then(pl.lit("F"))
+            .otherwise(pl.lit("E")).alias("source_obs_status"))
+        .unpivot(on=list(INDICADORES), index=["source_geo", "Location", "Time", "source_obs_status"],
+                 variable_name="source_series", value_name="value"))
+    obs = largo.select(
+        pl.lit(dataset_id).alias("dataset_id"), pl.lit(vintage).alias("vintage_id"), "source_series",
+        "source_geo", pl.col("Location").alias("source_geo_name"), pl.col("Time").alias("source_period"),
+        pl.col("value").cast(pl.Float64, strict=False), "source_obs_status").cast(STAGING_SCHEMA)
+    geos = (obs.select("source_geo", pl.col("source_geo_name").alias("name")).unique()
+            .with_columns(pl.col("source_geo").str.starts_with("LOC").alias("is_aggregate")).cast(GEO_SCHEMA))
     return obs, geos

@@ -606,13 +606,18 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
 
   // Varias series de nivel (conteos) con etiqueta final, tramo punteado y punto hueco para
   // cifras preliminares. Cada serie declara su color con un token (focus, compare, ink2...).
-  function lineasSeries(data, { tokens: t = DEFAULT_TOKENS, width = 720, unidad = "", series = [] } = {}) {
+  function lineasSeries(data, { tokens: t = DEFAULT_TOKENS, width = 720, unidad = "", series = [],
+    millones = false, preliminar = "Cifra preliminar", leyendaHueco = "Cifra preliminar",
+    cortoPendiente = null } = {}) {
+    const fmtV = (v) => (millones ? fmt2.format(v / 1e6) : fmtNum.format(v));
     const color = Object.fromEntries(series.map((s) => [s.key, t[s.color] ?? s.color]));
     const label = Object.fromEntries(series.map((s) => [s.key, s.label]));
     const corto = Object.fromEntries(series.map((s) => [s.key, s.corto ?? s.label]));
     const rows = data.serie.filter((d) => label[d.serie]).map((d) => ({ ...d, year: year(d) }));
-    const firmes = rows.filter((d) => d.obs_status !== "P");
-    const prelim = rows.filter((d) => d.obs_status === "P");
+    // Punteado y punto hueco: lo que no es definitivo (P, preliminar o incompleto; F, proyección).
+    const PENDIENTE = { P: preliminar, F: "Proyección" };
+    const firmes = rows.filter((d) => !PENDIENTE[d.obs_status]);
+    const prelim = rows.filter((d) => PENDIENTE[d.obs_status]);
     const puentes = series.flatMap((s) => {
       const p = prelim.filter((d) => d.serie === s.key);
       const f = firmes.filter((d) => d.serie === s.key).at(-1);
@@ -629,7 +634,7 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
       marginLeft: 56, marginRight: 140, marginTop: 30, style: baseStyle(t),
       x: { label: null, tickFormat: "d", ticks: Math.max(4, Math.floor(width / 110)) },
       y: { label: unidad, labelAnchor: "top", domain: [0, yMax * 1.08], nice: true,
-        tickFormat: (v) => fmtNum.format(v) },
+        tickFormat: (v) => (millones ? fmt1.format(v / 1e6) : fmtNum.format(v)) },
       marks: [
         Plot.gridY({ stroke: t.grid, strokeOpacity: 1 }),
         Plot.ruleY([0], { stroke: t.axis }),
@@ -641,10 +646,11 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
         Plot.dot(prelim, { x: "year", y: "value", r: 4, fill: t.surface, stroke: (d) => color[d.serie],
           strokeWidth: 2 }),
         Plot.text(etiquetas, { x: "year", y: "value", dx: 8, textAnchor: "start", fill: t.ink,
-          text: (d) => `${corto[d.serie]}: ${fmtNum.format(d.value)}` }),
+          text: (d) => `${corto[d.serie]}: ${fmtV(d.value)}` +
+            (cortoPendiente?.[d.obs_status] ? `\n(${cortoPendiente[d.obs_status]})` : "") }),
         Plot.tip(rows, Plot.pointer({ x: "year", y: "value", fill: t.surface, stroke: t.axis,
-          title: (d) => `${label[d.serie]} · ${d.period}\n${fmtNum.format(d.value)} ${unidad}` +
-            (d.obs_status === "P" ? "\nCifra preliminar" : "") })),
+          title: (d) => `${label[d.serie]} · ${d.period}\n${fmtNum.format(d.value)} ${millones ? "" : unidad}`.trimEnd() +
+            (PENDIENTE[d.obs_status] ? `\n${PENDIENTE[d.obs_status]}` : "") })),
       ],
     });
     fig.setAttribute("role", "img");
@@ -654,7 +660,7 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
     return el("div", {}, [
       el("div", { class: "obs-legend" }, [
         ...series.map((s) => el("span", {}, [el("i", { class: "obs-key-line", style: `border-color:${color[s.key]}` }), s.label])),
-        prelim.length ? el("span", {}, [hueco, "Cifra preliminar"]) : null,
+        prelim.length ? el("span", {}, [hueco, leyendaHueco]) : null,
       ]),
       fig,
     ]);
@@ -758,12 +764,14 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
     const w = Math.max(240, Math.floor((width - (cols - 1) * 16) / cols) - 30);
     const tarjeta = (c) => {
       const f = fmtD(c.decimales ?? 1);
-      const fmtV = (v) => (v < 0 ? "−" : "") + (Math.abs(v) >= 100 ? fmtNum : f).format(Math.abs(v));
+      const fmtV = (v) => (v < 0 ? "−" : "") + (Math.abs(v) >= 100 && !c.anual ? fmtNum : f).format(Math.abs(v));
       // Los cambios en puntos llevan los decimales del dato; los relativos, uno.
-      const fc = c.cambio_en === "pp" ? f : fmt1;
+      const fc = c.cambio_en === "%" ? fmt1 : f;
+      const enUnidad = { pp: "pp", "%": "%", abs: c.unidad }[c.cambio_en];
+      const plazo = c.anual ? "un año" : "12 meses";
       const signo = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + fc.format(Math.abs(v));
       const rows = data.lineas.filter((d) => d.tarjeta === c.id)
-        .map((d) => ({ ...d, x: new Date(`${d.period}-01T00:00:00`) }));
+        .map((d) => ({ ...d, x: new Date(`${d.period}${c.anual ? "-01" : ""}-01T00:00:00`) }));
       const ultimo = rows.at(-1);
       const unidad = c.unidad === "%" ? " %" : "";
       const linea = Plot.plot({
@@ -774,8 +782,9 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
           Math.max(c.rango.max, ...rows.map((d) => d.value))] },
         marks: [
           // Banda: rango completo de la ventana histórica (no solo de los 10 años dibujados).
-          Plot.rectY([c.rango], { x1: () => rows[0].x, x2: () => ultimo.x, y1: "min", y2: "max",
-            fill: t.band }),
+          // En las anuales la línea ya es toda la historia: no hay nada más que mostrar.
+          ...(c.anual ? [] : [Plot.rectY([c.rango], { x1: () => rows[0].x, x2: () => ultimo.x, y1: "min", y2: "max",
+            fill: t.band })]),
           ...(c.ruptura ? [Plot.ruleX([new Date(`${c.ruptura}-01T00:00:00`)], { stroke: t.axis, strokeDasharray: "3,3" })] : []),
           Plot.lineY(rows, { x: "x", y: "value", stroke: t.focus, strokeWidth: 1.5 }),
           Plot.dot([ultimo], { x: "x", y: "value", r: 3.5, fill: t.focus, stroke: t.surface, strokeWidth: 1.5 }),
@@ -784,7 +793,9 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
         ],
       });
       linea.setAttribute("role", "img");
-      linea.setAttribute("aria-label", `${c.titulo}: últimos ${rows.length} meses; banda = rango desde ${c.rango.desde.slice(0, 4)}.`);
+      linea.setAttribute("aria-label", c.anual
+        ? `${c.titulo}: dato anual de ${rows[0].period} a ${ultimo.period}.`
+        : `${c.titulo}: últimos ${rows.length} meses; banda = rango desde ${c.rango.desde.slice(0, 4)}.`);
       const pct = c.percentil == null ? null : Plot.plot({
         document: doc, width: w, height: 30, marginLeft: 4, marginRight: 4, marginTop: 4, marginBottom: 14,
         style: { ...baseStyle(t), fontSize: "10px" },
@@ -797,9 +808,9 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
       });
       pct?.setAttribute("role", "img");
       pct?.setAttribute("aria-label", `Percentil ${c.percentil} en su historia desde ${c.rango.desde.slice(0, 4)}.`);
-      const cambio = c.cambio_12m == null ? "Cambio en 12 meses: no comparable (cambio de metodología)"
-        : `Cambio en 12 meses: ${signo(c.cambio_12m)} ${c.cambio_en === "pp" ? "pp" : "%"}` +
-          (c.cambio_tipico == null ? "" : ` (típico: ±${fc.format(c.cambio_tipico)} ${c.cambio_en === "pp" ? "pp" : "%"})`);
+      const cambio = c.cambio_12m == null ? `Cambio en ${plazo}: no comparable (cambio de metodología)`
+        : `Cambio en ${plazo}: ${signo(c.cambio_12m)} ${enUnidad}` +
+          (c.cambio_tipico == null ? "" : ` (típico: ±${fc.format(c.cambio_tipico)} ${enUnidad})`);
       return el("div", { class: "obs-tarjeta" }, [
         el("p", { class: "obs-tarjeta-titulo", text: c.titulo }),
         el("p", { class: "obs-tarjeta-valor" }, [`${fmtV(c.valor)}${unidad}`,
@@ -1028,6 +1039,47 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
     ]);
   }
 
+  // D2 · INEGI frente a la ONU: qué dice cada una y cuánto difieren.
+  function tablaInegiOnu(data) {
+    const val = (v, f) => (f === "conteo" ? (v >= 1e7 ? `${fmt1.format(v / 1e6)} millones`
+      : v >= 1e6 ? `${fmt2.format(v / 1e6)} millones` : fmtNum.format(v)) : f === "tasa" ? fmt2.format(v) : `${fmt1.format(v)} años`);
+    const dif = (f) => {
+      const d = Math.abs(f.diferencia) < 10 ? 1 : 0;
+      const n = new Intl.NumberFormat("es-MX", { minimumFractionDigits: d, maximumFractionDigits: d }).format(Math.abs(f.diferencia));
+      return `${f.diferencia < 0 ? "−" : "+"}${n} ${f.formato === "edad" ? "años" : "%"}`;
+    };
+    const titulos = ["Qué se compara", "Año", "INEGI", "ONU", "INEGI frente a la ONU"];
+    const nota = data.filas.find((f) => f.nota)?.nota;
+    return el("div", {}, [el("div", { class: "obs-tabla obs-apilable" }, el("table", {}, [
+      el("thead", {}, el("tr", {}, titulos.map((x) => el("th", {}, x)))),
+      el("tbody", {}, data.filas.map((f) => el("tr", {}, [f.tema, f.periodo, val(f.inegi, f.formato) + (f.nota ? "*" : ""),
+        val(f.onu, f.formato) + (f.proyeccion ? " (proyección)" : ""), dif(f)]
+        .map((x, i) => el("td", { "data-titulo": titulos[i] }, x))))),
+    ])),
+    nota ? el("p", { class: "obs-source", text: `* ${nota}.` }) : null,
+    el("p", { class: "obs-source" }, ["Hijos por mujer, INEGI: ", el("a", { href: data.cita.url, text: data.cita.fuente }),
+      `. ${data.cita.referencia} Consultado el ${data.cita.consultado}.`])]);
+  }
+
+  // D2 · Los hallazgos de la comparación, calculados con los datos.
+  function fraseInegiOnu(data) {
+    const nac = (p) => data.filas.find((f) => f.tema === "Nacimientos ocurridos" && f.periodo === p);
+    const def = data.filas.find((f) => f.tema === "Defunciones");
+    const [a, b] = [nac(data.nac_primero), nac(data.nac_ultimo)];
+    const pct = (f) => `${(Math.abs(f.diferencia) < 1 ? fmt1 : fmtNum).format(Math.abs(f.diferencia))} %`;
+    const lado = (f) => (f.diferencia < 0 ? "menos" : "más");
+    return el("p", { text: `En nacimientos, las dos fuentes diferían ${pct(a)} en ${a.periodo}. Para ${b.periodo}, INEGI ` +
+      `cuenta ${pct(b)} ${lado(b)} que la ONU: ${fmt2.format(b.inegi / 1e6)} millones registrados hasta ${data.anio_registro}, ` +
+      `frente a ${fmt2.format(b.onu / 1e6)} millones estimados. En defunciones, la diferencia es de ${pct(def)} en ${def.periodo}.` });
+  }
+
+  function fraseNacimientos(data) {
+    const mov = (v) => (Math.abs(v) < 0.05 ? "no cambiaron" : `${v > 0 ? "subieron" : "bajaron"} ${fmt1.format(Math.abs(v))} %`);
+    return el("p", { text: `En ${data.fin}, los nacimientos registrados ${mov(data.cambio_registrados)} frente a ${data.anterior}. ` +
+      `Pero ${fmtNum.format(data.de_otros_anios)} de cada 100 de esos registros son de personas que nacieron en años anteriores. ` +
+      `Si se cuentan solo los que nacieron y se registraron el mismo año, ${mov(data.cambio_mismo_anio)}.` });
+  }
+
   // D3 · México según varias fuentes: cada una con su escala, su margen (si lo publica) y sus propias palabras.
   function tablaFuentes(data) {
     const val = (f, x) => (f.escala === 1 ? (x.bajo == null ? fmt2.format(x.valor) : conMargen(x.valor, x.bajo, x.alto))
@@ -1078,7 +1130,7 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
       (resto ? `, aunque aclara que ${resto.replace(/\)$/, "")}: está cerca del umbral entre ambas categorías.` : ".")]);
   }
 
-  return { panelesIntervalo, cambioIntervalos, tablaFuentes, fraseFuentes, fraseDemocracia, mapaPercentiles, legend, serieDistribucion, multiplesReferencia, abanico, lineasTramos, pesas,
+  return { tablaInegiOnu, fraseInegiOnu, fraseNacimientos, panelesIntervalo, cambioIntervalos, tablaFuentes, fraseFuentes, fraseDemocracia, mapaPercentiles, legend, serieDistribucion, multiplesReferencia, abanico, lineasTramos, pesas,
     panelesDefiniciones, dosFuentes, seriePreliminar, barrasEstatus, lineasSeries, puntosOrdenados, dispersion,
     serieMensual, tarjetas, procedencia, advertencias };
 }

@@ -14,6 +14,7 @@ dependencies = [
   "pyarrow>=17",
   "pycountry>=24.6",
   "pydantic>=2.8",
+  "pypdf>=5.0",
   "pyreadr>=0.5.9",
   "pyyaml>=6.0",
   "tenacity>=9.0",

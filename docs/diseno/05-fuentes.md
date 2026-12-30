@@ -171,6 +171,7 @@ se escribe antes y se verifica con los datos.
 | Pobreza | Oficial de México · Banco Mundial (PIP) · CEPAL | Definición (multidimensional vs monetaria), líneas, escalas de equivalencia, ajuste a cuentas nacionales. |
 | Desigualdad | ENIGH / SEDLAC · WID | Cobertura de ingresos altos (encuesta vs datos fiscales y cuentas nacionales). |
 | PIB per cápita (PPA) | WDI · FMI WEO · Maddison · Penn World Table | Ronda de PPA, año base, métodos de extrapolación. |
+| Nacimientos | INEGI (registros, por año de registro y de ocurrencia) · ONU WPP · ENADID (hijos por mujer) · CONAPO (pendiente: su servidor no permite la descarga automática) | Registro tardío, subregistro y supuestos del modelo. Comparación publicada en D2. |
 | Población | CONAPO · ONU WPP · INEGI (censo) | Supuestos de migración y mortalidad, conciliación demográfica. |
 | Democracia | V-Dem · Freedom House · IDEA · EIU | Concepto de democracia, codificadores, agregación, escala. |
 | Desempleo | INEGI (ENOE) · OIT (estimaciones modeladas) | Ajustes de armonización internacional. |

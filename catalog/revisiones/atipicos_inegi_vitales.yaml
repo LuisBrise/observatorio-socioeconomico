@@ -1,0 +1,30 @@
+# Revisión humana de atípicos (docs/diseno/06-pipeline-y-validacion.md §7).
+# resolucion: valor_real | dudoso | ruptura_metodologica | error_fuente | pendiente. Nunca se borran datos.
+- serie: inegi_vitales:1002000026
+  geo: MEX
+  periodo: '2020'
+  resolucion: valor_real
+  nota: 'México: 2.092e+06 → 1.629e+06 (-22.1 %, z=-15). Registros aplazados, no solo menos nacimientos: de los nacimientos de 2020, 504,677 se registraron en 2021 (reporte ENR 2025, tabla 1), más que en el año siguiente de cualquier otra generación desde 2016. Coincide con la pandemia.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-30
+- serie: inegi_vitales:1002000026
+  geo: MEX
+  periodo: '2021'
+  resolucion: valor_real
+  nota: 'México: 1.629e+06 → 1.912e+06 (+17.4 %, z=12). Rebote por los registros aplazados de 2020 (ver 2020): incluye 504,677 nacimientos ocurridos en 2020.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-30
+- serie: inegi_vitales:1002000030
+  geo: MEX
+  periodo: '2020'
+  resolucion: valor_real
+  nota: 'México: 7.478e+05 → 1.087e+06 (+45.3 %, z=15). Pandemia de COVID-19. La estimación de la ONU (WPP 2024) muestra el mismo salto: 765 mil en 2019 y 1.07 millones en 2020.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-30
+- serie: inegi_vitales:1002000030
+  geo: MEX
+  periodo: '2022'
+  resolucion: valor_real
+  nota: 'México: 1.122e+06 → 8.477e+05 (-24.5 %, z=-13). Baja después de los dos años con más defunciones de la pandemia. La ONU (WPP 2024) muestra lo mismo: 1.15 millones en 2021 y 839 mil en 2022.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-30
