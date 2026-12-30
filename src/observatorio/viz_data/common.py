@@ -8,6 +8,7 @@ Contrato (docs/diseno/06-pipeline-y-validacion.md §9): cada gráfica recibe
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -18,6 +19,7 @@ from observatorio.catalog import Catalog
 from observatorio.ingestion.base import RawStore, _git_sha
 from observatorio.paths import Paths
 from observatorio.pipeline import read_lock
+from observatorio.staging.banxico_sie import codigo_fuente
 
 
 @dataclass
@@ -41,6 +43,11 @@ def series_base(catalog: Catalog, ind_id: str) -> list[str]:
     if ind.series or not ind.derivacion or "indicador" not in ind.derivacion.parametros:
         return list(ind.series)
     return series_base(catalog, str(ind.derivacion.parametros["indicador"]))
+
+
+def _es_archivo_de(codigo: str, archivo: str) -> bool:
+    """El código aparece completo en el nombre: `SG1` está en `sie_SG1.json`, no en `sie_SG10.json`."""
+    return re.search(rf"(?<![A-Za-z0-9]){re.escape(codigo)}(?![A-Za-z0-9])", archivo) is not None
 
 
 def _series_provenance(paths: Paths, catalog: Catalog, indicator_ids: list[str]) -> list[dict]:
@@ -72,7 +79,7 @@ def _series_provenance(paths: Paths, catalog: Catalog, indicator_ids: list[str])
                 "raw_content_sha256": manifest["content_sha256"],
                 "raw_files": [{"name": f["name"], "sha256": f["sha256"], "url": f["url"]}
                               for f in manifest["files"]
-                              if sid.split(":", 1)[1].removesuffix(".fin_de_mes") in f["name"]],
+                              if _es_archivo_de(codigo_fuente(sid.split(":", 1)[1]), f["name"])],
                 "license": ds.licencia.nombre,
                 "license_url": str(ds.licencia.url),
                 "validation_status": entry.get("validation_status"),
@@ -98,9 +105,12 @@ def write_chart(paths: Paths, catalog: Catalog, spec: ChartSpec,
     # Indicadores sin una segunda fuente independiente → advertencia explícita.
     from observatorio.validation.cross_source import series_origin
 
+    una_fuente: dict[str, list[str]] = {}
     for ind_id in spec.indicators:
         ind = catalog.indicators[ind_id]
         base = series_base(catalog, ind_id)
+        if not ind.series and any(catalog.indicators[i].series == base for i in spec.indicators):
+            continue  # derivado de un indicador que ya está en la gráfica: misma advertencia
         base = [b for b in base if b.split(":", 1)[0] in read_lock(paths)  # solo lo publicado
                 and catalog.series_spec(b).variante in ("estimacion", "mediana")
                 and (spec.series_usadas is None or b in spec.series_usadas)]
@@ -134,9 +144,11 @@ def write_chart(paths: Paths, catalog: Catalog, spec: ChartSpec,
                 f"de concepto distinto en {', '.join(d.id for d in otros)} "
                 f"(estado: {', '.join(d.estado for d in otros)}).")
         elif len(origins) < 2:
-            spec.caveats.append(
-                f"{ind.nombre}: por ahora proviene de una sola fuente ({', '.join(sorted(origins))}); "
-                "aún no está verificado contra una fuente independiente.")
+            una_fuente.setdefault(", ".join(sorted(origins)), []).append(ind.nombre)
+    for origen, nombres in una_fuente.items():
+        spec.caveats.append(
+            f"{'; '.join(nombres)}: por ahora {'provienen' if len(nombres) > 1 else 'proviene'} de una sola "
+            f"fuente ({origen}); aún sin verificar contra una fuente independiente.")
     # Valores revisados como "dudoso" que aparecen en esta gráfica → advertencia automática.
     sids = {s["series_id"] for s in series}
     geos = {g for df in tables.values() if "geo_id" in df.columns for g in df["geo_id"].to_list()}

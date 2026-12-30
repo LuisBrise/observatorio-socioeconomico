@@ -1,0 +1,39 @@
+id: inegi_pib
+nombre: PIB trimestral a precios corrientes (Banco de Indicadores de INEGI)
+fuente: inegi
+conector: inegi_bie
+url: https://www.inegi.org.mx/temas/pib/
+acceso:
+  metodo: api
+  endpoint: https://www.inegi.org.mx/app/api/indicadores/desarrolladores/jsonxml/INDICATOR
+  credenciales: env:INEGI_TOKEN
+  formato: json
+licencia:
+  nombre: Términos de libre uso de la información del INEGI
+  url: https://www.inegi.org.mx/inegi/terminos.html
+  redistribucion: permitida_con_atribucion
+cobertura:
+  geografica: Nacional
+  temporal: Trimestral desde 1993, a tasa anual
+  poblacion: No aplica
+frecuencia: trimestral
+rezago_tipico_dias: 53
+calendario: >
+  Unos 53 días después de cerrar el trimestre (febrero, mayo, agosto y noviembre). Calendario oficial en
+  https://www.inegi.org.mx/app/calendario/
+metodologia: https://www.inegi.org.mx/temas/pib/
+revisiones: Cada publicación revisa los trimestres recientes; en agosto se incorporan las Cuentas Nacionales anuales.
+limitaciones: >
+  Cada trimestre viene a tasa anual (el PIB de un año es el promedio de sus cuatro trimestres, no la suma). La API no
+  marca qué cifras son preliminares. Los cambios de año base revisan el nivel: la base 2018 lo elevó 2.8 % en 2018.
+archivos: ["735979"]
+series:
+  - codigo: "735979"
+    indicador: eco.actividad.pib.nominal_trimestral
+    unidad: millones de pesos corrientes, a tasa anual
+    origen: inegi_scnm
+umbrales:
+  revision_advertencia_pct: 1.0
+  revision_advertencia_share: 0.25
+  caida_cobertura_pct: 0.0
+fecha_alta: 2026-12-30

@@ -23,6 +23,7 @@ from observatorio.viz_data.common import ChartSpec, write_chart
 
 VENTANA = "2005-01"  # inicio común de la historia de referencia (la ENOE empieza en 2005)
 ANIOS_LINEA = 10
+PIB = "eco.actividad.pib.nominal_trimestral"
 MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
 
 
@@ -34,7 +35,9 @@ class Tarjeta:
     base: str                 # indicador con serie (para la derivación y la fecha de la fuente)
     unidad: str
     # "" = la serie tal cual; "var12" = variación anual; "suma12" = suma de 12 meses;
-    # "suma12_real" = suma de 12 meses en pesos constantes (usa `insumos`: tipo de cambio y precios).
+    # "suma12_real" = suma de 12 meses en pesos constantes (usa `insumos`: tipo de cambio y precios);
+    # "suma12_pib" = suma de 12 meses como % del PIB (`insumos`: PIB trimestral);
+    # "suma12_razon" = suma de 12 meses como % de la de otra serie (`insumos`: denominador).
     derivar: str = ""
     insumos: tuple[str, ...] = ()
     cambio_en: str = "pp"     # "pp" (puntos) o "%" (variación relativa)
@@ -71,8 +74,23 @@ def _derivar(t: Tarjeta, leer: Callable[[str], pl.DataFrame]
         base = get_transform("pesos_constantes@1")(base, tc, precios, **params)
         pasos.append(LineageStep("pesos_constantes@1", params, [t.base, *t.insumos]).to_dict())
         unidad, entrada = f"{t.unidad} de {_mes(mes)}", "pesos_constantes@1 (paso anterior)"
+    suma = get_transform("suma_movil@1")
     pasos.append(LineageStep("suma_movil@1", {"meses": 12}, [entrada]).to_dict())
-    return get_transform("suma_movil@1")(base, meses=12), base, unidad, pasos
+    valores, previo = suma(base, meses=12), "suma_movil@1 (paso anterior)"
+    if t.derivar == "suma12_pib":
+        valores = get_transform("porcentaje_pib@1")(valores, leer(t.insumos[0]))
+        pasos.append(LineageStep("porcentaje_pib@1", {}, [previo, t.insumos[0]]).to_dict())
+    elif t.derivar == "suma12_razon":
+        valores = get_transform("razon@1")(valores, suma(leer(t.insumos[0]), meses=12))
+        pasos.append(LineageStep("suma_movil@1", {"meses": 12}, [t.insumos[0]]).to_dict())
+        pasos.append(LineageStep("razon@1", {"escala": 100}, [previo, f"suma de {t.insumos[0]}"]).to_dict())
+    return valores, base, unidad, pasos
+
+
+def _en_pesos(mensual: pl.DataFrame) -> str:
+    """Suma de 12 meses en billones de pesos (la serie viene en millones)."""
+    total = get_transform("suma_movil@1")(mensual, meses=12).sort("period_start")["value"][-1]
+    return f"En pesos corrientes: {'−' if total < 0 else ''}{abs(total) / 1e6:,.2f} billones."
 
 
 def _solo_ultimo_mes(mensual: pl.DataFrame, decimales: int) -> str:
@@ -198,6 +216,40 @@ SECCIONES: dict[str, tuple[str, list[Tarjeta]]] = {
                     "El nivel se expresa en precios del último mes, así que cambia con cada actualización; "
                     "las variaciones no cambian por ese motivo.",)),
     ]),
+    "fiscal": ("Finanzas públicas", [
+        Tarjeta("balance", "Balance presupuestario, 12 meses", "eco.fiscal.balance.presupuestario_pib",
+                "eco.fiscal.balance.presupuestario", "% del PIB", derivar="suma12_pib", insumos=(PIB,),
+                nota="Ingresos menos gasto del sector público federal; negativo = déficit. No es bueno ni "
+                     "malo por sí mismo: depende de en qué se usa, cómo se financia y el momento económico.",
+                advertencias=(
+                    "Cuentas del sector público presupuestario federal: Gobierno Federal, Pemex, CFE, IMSS e "
+                    "ISSSTE. No incluyen gobiernos estatales ni municipales, salvo lo que la Federación les "
+                    "transfiere.",
+                    "El balance presupuestario es más estrecho que los requerimientos financieros del sector "
+                    "público (RFSP), la medida que determina la deuda amplia: el déficit según los RFSP "
+                    "suele ser mayor.",
+                    "Desde 2009 el gasto incluye inversión de Pemex que antes se registraba fuera del "
+                    "presupuesto, y hay ingresos y gastos extraordinarios que no se repiten: el percentil y "
+                    "el cambio en 12 meses los incluyen.",
+                    "Son cifras de Hacienda republicadas por Banxico; las del año en curso son "
+                    "preliminares. El PIB es el promedio de los últimos cuatro trimestres terminados, y "
+                    "también se revisa.",)),
+        Tarjeta("tributarios", "Ingresos tributarios, 12 meses", "eco.fiscal.ingresos.tributarios_pib",
+                "eco.fiscal.ingresos.tributarios", "% del PIB", derivar="suma12_pib", insumos=(PIB,),
+                nota="Solo impuestos federales: no incluye cuotas de seguridad social, ingresos "
+                     "petroleros ni impuestos locales. Más recaudación puede venir de más actividad, de mejor cobro o de "
+                     "tasas más altas."),
+        Tarjeta("gasto", "Gasto neto, 12 meses", "eco.fiscal.gasto.neto_pib", "eco.fiscal.gasto.neto",
+                "% del PIB", derivar="suma12_pib", insumos=(PIB,),
+                nota="Todo el gasto presupuestario, incluidos intereses y participaciones a estados. No dice "
+                     "en qué se gasta ni con qué resultado; también sube si cae el PIB, como en 2020."),
+        Tarjeta("costo_financiero", "Costo financiero de la deuda, 12 meses",
+                "eco.fiscal.deuda.costo_financiero_ingresos", "eco.fiscal.deuda.costo_financiero",
+                "% de los ingresos", derivar="suma12_razon",
+                insumos=("eco.fiscal.ingresos.presupuestarios",),
+                nota="De cada 100 pesos de ingresos públicos, cuántos van a intereses y otros costos de la "
+                     "deuda. Depende de cuánto se debe y de las tasas de interés."),
+    ]),
     "seguridad": ("Seguridad", [
         Tarjeta("homicidio", "Víctimas de homicidio doloso por mes (SESNSP)",
                 "seg.violencia_letal.homicidio.victimas_doloso_mensual",
@@ -234,7 +286,8 @@ def build(paths: Paths, catalog: Catalog) -> list[str]:
                 ctx["periodo_texto"] += " (mes en curso)"
             if mensual is not None:
                 ctx["periodo_texto"] = f"12 meses a {ctx['periodo_texto']}"
-                ctx["detalle"] = _solo_ultimo_mes(mensual, 0 if t.derivar == "suma12" else 1)
+                ctx["detalle"] = (_en_pesos(mensual) if t.derivar in ("suma12_pib", "suma12_razon")
+                                  else _solo_ultimo_mes(mensual, 0 if t.derivar == "suma12" else 1))
             vintage = lock[sid.split(":", 1)[0]]["vintage"]
             lineas += [{"tarjeta": t.id, **x} for x in ctx.pop("linea")]
             filas.append({"id": t.id, "titulo": t.titulo, "unidad": unidad, "cambio_en": t.cambio_en,

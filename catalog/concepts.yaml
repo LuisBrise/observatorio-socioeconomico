@@ -23,6 +23,7 @@
       conceptos:
         - {id: eco.actividad.ingreso_pc, nombre: Ingreso (producción) por persona}
         - {id: eco.actividad.coyuntura, nombre: Actividad económica de corto plazo}
+        - {id: eco.actividad.pib, nombre: Producto interno bruto}
     - {id: eco.productividad, nombre: Productividad y estructura}
     - id: eco.precios
       nombre: Precios y política monetaria
@@ -33,7 +34,13 @@
       nombre: Mercado laboral
       conceptos:
         - {id: eco.laboral.desocupacion, nombre: Desocupación}
-    - {id: eco.fiscal, nombre: Finanzas públicas}
+    - id: eco.fiscal
+      nombre: Finanzas públicas
+      conceptos:
+        - {id: eco.fiscal.balance, nombre: Balance (déficit o superávit)}
+        - {id: eco.fiscal.ingresos, nombre: Ingresos públicos}
+        - {id: eco.fiscal.gasto, nombre: Gasto público}
+        - {id: eco.fiscal.deuda, nombre: Deuda pública y su costo}
     - id: eco.externo
       nombre: Sector externo
       conceptos:

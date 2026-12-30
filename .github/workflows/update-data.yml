@@ -54,6 +54,10 @@ jobs:
         run: scripts/actualizar.sh banxico_sie
       - name: Descargar y validar remesas (Banxico SIE; requiere el secreto BANXICO_TOKEN)
         run: scripts/actualizar.sh banxico_remesas
+      - name: Descargar y validar ingresos y gastos públicos (Banxico SIE; requiere el secreto BANXICO_TOKEN)
+        run: scripts/actualizar.sh banxico_fiscal
+      - name: Descargar y validar PIB trimestral (INEGI BIE; requiere el secreto INEGI_TOKEN)
+        run: scripts/actualizar.sh inegi_pib
       - name: Descargar y validar INEGI (población por entidad, años censales)
         run: scripts/actualizar.sh inegi_poblacion
       - name: Descargar y validar RNPDNO (instantánea semanal del registro de personas desaparecidas)

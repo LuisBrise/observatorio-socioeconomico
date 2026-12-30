@@ -1,6 +1,12 @@
 # Versión (vintage) de cada dataset que alimenta la publicación vigente.
 # Lo actualiza `obs lock`; su historial en git es el historial de datos del observatorio.
 datasets:
+  banxico_fiscal:
+    vintage: 2026-12-30T020804Z
+    content_sha256: a6f563b7db5fc173a2fba200bedec88149acd5044b012083971d57632a812aa9
+    retrieved_at: '2026-12-30T02:08:04Z'
+    source_declared_version: '2026-10-01'
+    validation_status: ok
   banxico_remesas:
     vintage: 2026-12-30T013126Z
     content_sha256: 59a22bd9100b8692c566b21b0e28f9798fc1b424fd6222ddc486d94118285c8a
@@ -37,6 +43,12 @@ datasets:
     retrieved_at: '2026-11-16T19:40:29Z'
     source_declared_version: null
     validation_status: advertencia
+  inegi_pib:
+    vintage: 2026-12-30T020805Z
+    content_sha256: 626ab81f04b098c73997fa1159a3d0a895532a8d8c99f2c7f6d3f0c90392567c
+    retrieved_at: '2026-12-30T02:08:05Z'
+    source_declared_version: '2026-11-23'
+    validation_status: ok
   inegi_pm:
     vintage: 2026-10-06T233506Z
     content_sha256: 5091169f92019c33860cf1df5cfcf1a5dffb969569b5575e37ca4c0f7dd5f763

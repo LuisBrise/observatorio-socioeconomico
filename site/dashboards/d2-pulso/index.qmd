@@ -4,8 +4,8 @@ subtitle: "¿Cómo está México ahora, en cada dimensión, respecto a su propia
 ---
 
 ::: {.callout-note appearance="minimal"}
-**Estado: en construcción.** Precios, política monetaria, tipo de cambio, remesas, actividad, empleo y
-seguridad. Siguen: finanzas públicas y comercio exterior, y un mapa de calor de percentiles para ver qué
+**Estado: en construcción.** Precios, política monetaria, tipo de cambio, remesas, actividad, empleo,
+finanzas públicas y seguridad. Siguen: deuda pública y comercio exterior, y un mapa de calor de percentiles para ver qué
 está fuera de lo habitual.
 :::
 
@@ -28,6 +28,8 @@ emp = FileAttachment("../../data/d2/empleo/data.json").json().catch(() => null)
 empProv = FileAttachment("../../data/d2/empleo/provenance.json").json().catch(() => null)
 ext = FileAttachment("../../data/d2/externo/data.json").json().catch(() => null)
 extProv = FileAttachment("../../data/d2/externo/provenance.json").json().catch(() => null)
+fis = FileAttachment("../../data/d2/fiscal/data.json").json().catch(() => null)
+fisProv = FileAttachment("../../data/d2/fiscal/provenance.json").json().catch(() => null)
 seg = FileAttachment("../../data/d2/seguridad/data.json").json().catch(() => null)
 segProv = FileAttachment("../../data/d2/seguridad/provenance.json").json().catch(() => null)
 ```
@@ -77,6 +79,20 @@ emp === null ? html`<p class="obs-sub">Datos pendientes de publicación.</p>` : 
   ${charts.tarjetas(emp, { tokens, width })}
   ${charts.procedencia(empProv, { csv: [["series (CSV)", "../../data/d2/empleo/lineas.csv"]] })}
   ${charts.advertencias(empProv)}
+</div>`
+```
+
+## Finanzas públicas
+
+[DATO]{.obs-tag} Cuánto ingresa y gasta el sector público federal, sumando los últimos 12 meses para quitar
+la estacionalidad, y como proporción del tamaño de la economía (PIB) para poder comparar en el tiempo.
+
+```{ojs}
+//| echo: false
+fis === null ? html`<p class="obs-sub">Datos pendientes de publicación.</p>` : html`<div class="obs-chart">
+  ${charts.tarjetas(fis, { tokens, width })}
+  ${charts.procedencia(fisProv, { csv: [["series (CSV)", "../../data/d2/fiscal/lineas.csv"]] })}
+  ${charts.advertencias(fisProv)}
 </div>`
 ```
 

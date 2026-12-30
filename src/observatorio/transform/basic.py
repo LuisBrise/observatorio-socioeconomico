@@ -193,3 +193,35 @@ def pesos_constantes(dolares: pl.DataFrame, tipo_cambio: pl.DataFrame, precios: 
             .with_columns((pl.col("value") * pl.col("_tc") * base["value"][0] / pl.col("_ip") * escala)
                           .alias("value"))
             .select(VALUE_COLS).sort("geo_id", "period_start"))
+
+
+@transform("razon", 1)
+def razon(numerador: pl.DataFrame, denominador: pl.DataFrame, escala: float = 100.0) -> pl.DataFrame:
+    """Numerador / denominador × `escala`, donde ambos existen y el denominador no es cero."""
+    den = denominador.select("geo_id", "period", pl.col("value").alias("_den"))
+    return (numerador.join(den, on=["geo_id", "period"], how="inner").filter(pl.col("_den") != 0)
+            .with_columns((pl.col("value") / pl.col("_den") * escala).alias("value"))
+            .select(VALUE_COLS).sort("geo_id", "period_start"))
+
+
+@transform("porcentaje_pib", 1)
+def porcentaje_pib(values: pl.DataFrame, pib: pl.DataFrame, rezago_maximo: int = 2) -> pl.DataFrame:
+    """Serie mensual como porcentaje del PIB nominal de los últimos cuatro trimestres terminados.
+
+    `pib` es trimestral a tasa anual (como lo publica INEGI): el PIB de un año es el promedio de sus
+    cuatro trimestres. Para cada mes se usan los cuatro trimestres más recientes que ya terminaron; si
+    el último aún no se publica, los cuatro anteriores (hasta `rezago_maximo` trimestres de atraso).
+    """
+    p = pib.sort("geo_id", "period_start").with_columns(
+        pl.col("value").rolling_mean(window_size=4).over("geo_id").alias("_pib"),
+        pl.col("period_start").shift(3).over("geo_id").alias("_primero"),
+        pl.col("period_start").dt.offset_by("2mo").alias("_mes"),  # último mes del trimestre
+    ).filter(pl.col("_primero") == pl.col("period_start").dt.offset_by("-9mo")).select(
+        "geo_id", "_mes", "_pib").sort("_mes")
+    return (values.sort("period_start")
+            .join_asof(p, left_on="period_start", right_on="_mes", by="geo_id", strategy="backward",
+                       check_sortedness=False)
+            .filter(pl.col("_pib").is_not_null()
+                    & (pl.col("_mes") > pl.col("period_start").dt.offset_by(f"-{3 * (rezago_maximo + 1)}mo")))
+            .with_columns((pl.col("value") / pl.col("_pib") * 100).alias("value"))
+            .select(VALUE_COLS).sort("geo_id", "period_start"))

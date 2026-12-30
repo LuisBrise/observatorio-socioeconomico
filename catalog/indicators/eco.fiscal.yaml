@@ -1,0 +1,179 @@
+# Finanzas públicas (D2). Flujos mensuales del sector público presupuestario y sus derivados de 12 meses.
+
+- id: eco.actividad.pib.nominal_trimestral
+  nombre: PIB a precios corrientes, trimestral a tasa anual
+  concepto: eco.actividad.pib
+  definicion: >
+    Valor de los bienes y servicios finales producidos en el trimestre, a precios corrientes de mercado y a tasa anual.
+  unidad: 'millones de pesos'
+  facetas: {tipo_medicion: cuentas_nacionales, cadena: resultado, ritmo: coyuntural, direccion_normativa: neutral,
+            cobertura: [mexico]}
+  series: [inegi_pib:735979]
+  rangos_validos: {min: 0}
+  atipicos: {z: 8.0, cambio_minimo: 0.1}
+  notas_interpretacion: >
+    Se usa como denominador. A precios corrientes crece también por la inflación: no mide crecimiento real.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: eco.fiscal.ingresos.presupuestarios
+  nombre: Ingresos presupuestarios del sector público (mensual)
+  concepto: eco.fiscal.ingresos
+  definicion: >
+    Ingresos del Gobierno Federal, Pemex, CFE, IMSS e ISSSTE en el mes, sin contar endeudamiento.
+  unidad: 'millones de pesos'
+  facetas: {tipo_medicion: administrativo, cadena: insumo, ritmo: coyuntural, direccion_normativa: neutral,
+            cobertura: [mexico]}
+  series: [banxico_fiscal:SG8.flujo_mensual]
+  rangos_validos: {min: 0}
+  atipicos: {z: 12.0, cambio_minimo: 1.0}
+  notas_interpretacion: >
+    Incluye ingresos petroleros y extraordinarios que no se repiten cada año.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: eco.fiscal.ingresos.tributarios
+  nombre: Ingresos tributarios del Gobierno Federal (mensual)
+  concepto: eco.fiscal.ingresos
+  definicion: >
+    Recaudación de impuestos federales en el mes (ISR, IVA, IEPS, comercio exterior y otros), neta de devoluciones.
+  unidad: 'millones de pesos'
+  facetas: {tipo_medicion: administrativo, cadena: insumo, ritmo: coyuntural, direccion_normativa: en_disputa,
+            cobertura: [mexico]}
+  series: [banxico_fiscal:SG10.flujo_mensual]
+  rangos_validos: {min: 0}
+  atipicos: {z: 12.0, cambio_minimo: 1.0}
+  notas_interpretacion: >
+    Más recaudación puede venir de más actividad, de mejor fiscalización o de tasas más altas. No incluye cuotas a la seguridad social ni impuestos locales.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: eco.fiscal.gasto.neto
+  nombre: Gasto neto presupuestario del sector público (mensual)
+  concepto: eco.fiscal.gasto
+  definicion: >
+    Gasto total pagado en el mes por el sector público presupuestario, incluidos intereses y participaciones a estados.
+  unidad: 'millones de pesos'
+  facetas: {tipo_medicion: administrativo, cadena: insumo, ritmo: coyuntural, direccion_normativa: en_disputa,
+            cobertura: [mexico]}
+  series: [banxico_fiscal:SG1.flujo_mensual]
+  rangos_validos: {min: 0}
+  atipicos: {z: 12.0, cambio_minimo: 1.0}
+  notas_interpretacion: >
+    El monto no dice en qué se gasta ni con qué resultado.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: eco.fiscal.deuda.costo_financiero
+  nombre: Costo financiero del sector público (mensual)
+  concepto: eco.fiscal.deuda
+  definicion: >
+    Intereses, comisiones y gastos de la deuda pública, y apoyos a ahorradores y deudores de la banca, pagados en el mes.
+  unidad: 'millones de pesos'
+  facetas: {tipo_medicion: administrativo, cadena: resultado, ritmo: coyuntural, direccion_normativa: neutral,
+            cobertura: [mexico]}
+  series: [banxico_fiscal:SG5.flujo_mensual]
+  atipicos: {z: 30.0, cambio_minimo: 5.0}
+  notas_interpretacion: >
+    Muy variable de un mes a otro por el calendario de pago de intereses: conviene ver sumas de 12 meses.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: eco.fiscal.balance.presupuestario
+  nombre: Balance presupuestario del sector público (mensual)
+  concepto: eco.fiscal.balance
+  definicion: >
+    Ingresos presupuestarios menos gasto neto presupuestario. Negativo = déficit.
+  unidad: 'millones de pesos'
+  facetas: {tipo_medicion: administrativo, cadena: resultado, ritmo: coyuntural, direccion_normativa: en_disputa,
+            cobertura: [mexico]}
+  series: [banxico_fiscal:SG41.flujo_mensual]
+  notas_interpretacion: >
+    Un déficit no es bueno ni malo por sí mismo: depende de en qué se usa, de cómo se financia y del ciclo económico.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: eco.fiscal.balance.presupuestario_pib
+  nombre: Balance presupuestario, 12 meses, % del PIB
+  concepto: eco.fiscal.balance
+  definicion: >
+    Suma de 12 meses del balance presupuestario entre el PIB nominal de los últimos cuatro trimestres terminados. Negativo = déficit.
+  unidad: '% del PIB'
+  facetas: {tipo_medicion: administrativo, cadena: resultado, ritmo: coyuntural, direccion_normativa: en_disputa,
+            cobertura: [mexico]}
+  derivacion:
+    receta: porcentaje_pib@1
+    parametros: {indicador: eco.fiscal.balance.presupuestario, meses: 12, pib: eco.actividad.pib.nominal_trimestral}
+  rangos_validos: {min: -30, max: 30}
+  notas_interpretacion: >
+    Es más estrecho que los RFSP, la medida que Hacienda usa para la deuda.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: eco.fiscal.ingresos.presupuestarios_pib
+  nombre: Ingresos presupuestarios, 12 meses, % del PIB
+  concepto: eco.fiscal.ingresos
+  definicion: >
+    Suma de 12 meses de los ingresos presupuestarios entre el PIB nominal de los últimos cuatro trimestres terminados.
+  unidad: '% del PIB'
+  facetas: {tipo_medicion: administrativo, cadena: insumo, ritmo: coyuntural, direccion_normativa: neutral,
+            cobertura: [mexico]}
+  derivacion:
+    receta: porcentaje_pib@1
+    parametros: {indicador: eco.fiscal.ingresos.presupuestarios, meses: 12, pib: eco.actividad.pib.nominal_trimestral}
+  rangos_validos: {min: 0, max: 100}
+  notas_interpretacion: >
+    Incluye ingresos extraordinarios.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: eco.fiscal.ingresos.tributarios_pib
+  nombre: Ingresos tributarios, 12 meses, % del PIB
+  concepto: eco.fiscal.ingresos
+  definicion: >
+    Suma de 12 meses de la recaudación de impuestos federales entre el PIB nominal de los últimos cuatro trimestres terminados.
+  unidad: '% del PIB'
+  facetas: {tipo_medicion: administrativo, cadena: insumo, ritmo: coyuntural, direccion_normativa: en_disputa,
+            cobertura: [mexico]}
+  derivacion:
+    receta: porcentaje_pib@1
+    parametros: {indicador: eco.fiscal.ingresos.tributarios, meses: 12, pib: eco.actividad.pib.nominal_trimestral}
+  rangos_validos: {min: 0, max: 100}
+  notas_interpretacion: >
+    Hasta 2014 el IEPS a gasolinas podía ser negativo (subsidio) y se restaba. No es la carga fiscal total que publica la OCDE, que suma seguridad social e impuestos locales.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: eco.fiscal.gasto.neto_pib
+  nombre: Gasto neto presupuestario, 12 meses, % del PIB
+  concepto: eco.fiscal.gasto
+  definicion: >
+    Suma de 12 meses del gasto neto presupuestario entre el PIB nominal de los últimos cuatro trimestres terminados.
+  unidad: '% del PIB'
+  facetas: {tipo_medicion: administrativo, cadena: insumo, ritmo: coyuntural, direccion_normativa: en_disputa,
+            cobertura: [mexico]}
+  derivacion:
+    receta: porcentaje_pib@1
+    parametros: {indicador: eco.fiscal.gasto.neto, meses: 12, pib: eco.actividad.pib.nominal_trimestral}
+  rangos_validos: {min: 0, max: 100}
+  notas_interpretacion: >
+    Puede subir porque crece el gasto o porque cae el PIB, como en 2020.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30
+
+- id: eco.fiscal.deuda.costo_financiero_ingresos
+  nombre: Costo financiero, 12 meses, % de los ingresos presupuestarios
+  concepto: eco.fiscal.deuda
+  definicion: >
+    De cada 100 pesos de ingresos presupuestarios en 12 meses, cuántos se destinan al costo financiero de la deuda.
+  unidad: '% de los ingresos presupuestarios'
+  facetas: {tipo_medicion: administrativo, cadena: resultado, ritmo: coyuntural, direccion_normativa: en_disputa,
+            cobertura: [mexico]}
+  derivacion:
+    receta: razon@1
+    parametros: {indicador: eco.fiscal.deuda.costo_financiero, denominador: eco.fiscal.ingresos.presupuestarios, meses: 12}
+  rangos_validos: {min: 0, max: 100}
+  notas_interpretacion: >
+    Depende de cuánto se debe y de las tasas de interés; sube con tasas altas aunque la deuda no crezca.
+  preguntas: [D2]
+  fecha_alta: 2026-12-30

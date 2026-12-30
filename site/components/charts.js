@@ -750,7 +750,7 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
     const w = Math.max(240, Math.floor((width - (cols - 1) * 16) / cols) - 30);
     const tarjeta = (c) => {
       const f = fmtD(c.decimales ?? 1);
-      const fmtV = (v) => (Math.abs(v) >= 100 ? fmtNum : f).format(v);
+      const fmtV = (v) => (v < 0 ? "−" : "") + (Math.abs(v) >= 100 ? fmtNum : f).format(Math.abs(v));
       // Los cambios en puntos llevan los decimales del dato; los relativos, uno.
       const fc = c.cambio_en === "pp" ? f : fmt1;
       const signo = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + fc.format(Math.abs(v));

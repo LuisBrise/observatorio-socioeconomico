@@ -1,0 +1,61 @@
+id: banxico_fiscal
+nombre: Ingresos y gastos presupuestarios del sector público (cifras de Hacienda, vía Banxico)
+fuente: banxico
+conector: banxico_sie
+url: https://www.banxico.org.mx/SieInternet/
+acceso:
+  metodo: api
+  endpoint: https://www.banxico.org.mx/SieAPIRest/service/v1/series
+  credenciales: env:BANXICO_TOKEN
+  formato: json
+licencia:
+  nombre: Reproducción y uso autorizados citando la fuente y la dirección de Internet del Banco de México
+  url: https://www.banxico.org.mx/footer-es/salvedad-politicas-uso-banco-.html
+  redistribucion: permitida_con_atribucion
+cobertura:
+  geografica: Nacional (sector público presupuestario federal)
+  temporal: Mensual desde enero de 1977
+  poblacion: >
+    Gobierno Federal, Pemex, CFE, IMSS e ISSSTE. No incluye gobiernos estatales ni municipales, salvo lo que la
+    Federación les transfiere.
+frecuencia: mensual
+rezago_tipico_dias: 30
+calendario: Hacienda publica cada mes hacia el día 30, con un mes de rezago; Banxico lo republica después.
+metodologia: https://www.banxico.org.mx/SieInternet/
+revisiones: >
+  Las cifras del año en curso son preliminares. Las del año anterior se corrigen con la Cuenta Pública (abril).
+limitaciones: >
+  La fuente primaria es la Secretaría de Hacienda; Banxico la republica, así que no son dos fuentes independientes. La
+  fuente publica acumulados desde enero: aquí se convierten a flujos mensuales. El balance presupuestario es una medida
+  más estrecha que los requerimientos financieros del sector público (RFSP), que incluyen otras obligaciones. Desde 2009
+  el gasto incluye inversión de Pemex que antes se registraba fuera del presupuesto (Pidiregas): el nivel anterior no
+  es del todo comparable. Hay ingresos y gastos extraordinarios que no se repiten (remanentes de Banxico en 2015-2017,
+  coberturas petroleras, aportaciones a Pemex).
+archivos: ["SG8", "SG10", "SG1", "SG5", "SG41"]
+series:
+  - codigo: SG8.flujo_mensual
+    indicador: eco.fiscal.ingresos.presupuestarios
+    unidad: millones de pesos corrientes
+    origen: shcp_cuentas_presupuestarias
+  - codigo: SG10.flujo_mensual
+    indicador: eco.fiscal.ingresos.tributarios
+    unidad: millones de pesos corrientes
+    origen: shcp_cuentas_presupuestarias
+  - codigo: SG1.flujo_mensual
+    indicador: eco.fiscal.gasto.neto
+    unidad: millones de pesos corrientes
+    origen: shcp_cuentas_presupuestarias
+  - codigo: SG5.flujo_mensual
+    indicador: eco.fiscal.deuda.costo_financiero
+    unidad: millones de pesos corrientes
+    origen: shcp_cuentas_presupuestarias
+  - codigo: SG41.flujo_mensual
+    indicador: eco.fiscal.balance.presupuestario
+    unidad: millones de pesos corrientes
+    origen: shcp_cuentas_presupuestarias
+umbrales:
+  revision_advertencia_pct: 5.0      # flujos mensuales: una corrección pequeña del acumulado pesa más en un mes
+  revision_advertencia_share: 0.1
+  revision_piso: 20000               # el balance mensual cruza cero: se ignoran cambios relativos en montos chicos
+  caida_cobertura_pct: 0.0
+fecha_alta: 2026-12-30
