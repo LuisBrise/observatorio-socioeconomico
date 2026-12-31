@@ -89,8 +89,15 @@
         - {id: pol.democracia.regimen, nombre: Clasificación de régimen}
     - {id: pol.elecciones, nombre: Elecciones y competencia}
     - {id: pol.representacion, nombre: Representación}
-    - {id: pol.opinion, nombre: Opinión pública}
-    - {id: pol.estado_derecho, nombre: Estado de derecho y corrupción}
+    - id: pol.opinion
+      nombre: Opinión pública
+      conceptos:
+        - {id: pol.opinion.servicios, nombre: Satisfacción con trámites y servicios públicos}
+    - id: pol.estado_derecho
+      nombre: Estado de derecho y corrupción
+      conceptos:
+        - {id: pol.estado_derecho.corrupcion, nombre: Corrupción}
+        - {id: pol.estado_derecho.autoridades, nombre: Opinión sobre autoridades de seguridad y justicia}
     - {id: pol.libertades, nombre: Libertades}
     - {id: pol.accion_colectiva, nombre: Acción colectiva}
     - {id: pol.cambio_institucional, nombre: Cambio institucional}
@@ -116,7 +123,10 @@
       nombre: Percepción de inseguridad
       conceptos:
         - {id: seg.percepcion.inseguridad, nombre: Personas que consideran inseguro el lugar donde viven}
-    - {id: seg.justicia, nombre: Justicia}
+    - id: seg.justicia
+      nombre: Justicia
+      conceptos:
+        - {id: seg.justicia.cifra_oculta, nombre: Delitos sin denuncia o sin investigación}
     - {id: seg.capacidades, nombre: Capacidades y gasto}
     - {id: seg.violencia_organizada, nombre: Violencia organizada}
 - id: ene

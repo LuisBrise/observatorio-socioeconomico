@@ -44,11 +44,14 @@ class TarjetaAnual:
     series_id: str
     unidad: str
     nota: str
-    cambio_en: str = "%"      # "%" (relativo) o "abs" (en la unidad de la serie)
+    cambio_en: str = "%"      # "%" (relativo), "pp" o "abs" (en la unidad de la serie)
     decimales: int = 0
     escala: float = 1.0
     hasta: str = "9999"       # último año que se muestra
     proyeccion_desde: str = "9999"  # a partir de este año la fuente proyecta: la tarjeta lo dice
+    paso: int = 1             # años entre un dato y el siguiente (2 en las encuestas bienales)
+    unidad_cambio: str | None = None  # si la del valor no sirve para nombrar un cambio
+    detalle: str | None = None
 
 
 def _serie(obs: pl.DataFrame, sid: str) -> Serie:
@@ -61,21 +64,23 @@ def _mediana(xs: list[float]) -> float:
 
 
 def _fila(t: TarjetaAnual, consultado: str) -> tuple[dict, list[dict]]:
-    """Tarjeta anual y su línea. El cambio típico es la mediana del cambio anual absoluto desde `DESDE`."""
+    """Tarjeta anual y su línea. El cambio típico es la mediana del cambio absoluto entre
+    dos datos seguidos (`paso` años) desde `DESDE`."""
     serie = {p: v * t.escala for p, (v, _) in t.serie.items() if DESDE <= p <= t.hasta}
     ultimo = max(serie)
 
     def cambio(p: str) -> float | None:
-        previo = serie.get(str(int(p) - 1))
+        previo = serie.get(str(int(p) - t.paso))
         if previo is None:
             return None
-        return serie[p] - previo if t.cambio_en == "abs" else (serie[p] / previo - 1) * 100
+        return serie[p] - previo if t.cambio_en in ("abs", "pp") else (serie[p] / previo - 1) * 100
 
     cambios = [abs(c) for p in serie if (c := cambio(p)) is not None]
     fila = {
         "id": t.id, "titulo": t.titulo, "unidad": t.unidad, "cambio_en": t.cambio_en,
         "decimales": t.decimales, "nota": t.nota, "actualizado_fuente": None, "consultado": consultado,
-        "anual": True, "percentil": None, "ruptura": None,
+        "anual": True, "paso": t.paso, "unidad_cambio": t.unidad_cambio, "detalle": t.detalle,
+        "percentil": None, "ruptura": None,
         "valor": serie[ultimo], "periodo": ultimo,
         "periodo_texto": ultimo + (" (proyección)" if ultimo >= t.proyeccion_desde else ""),
         "cambio_12m": cambio(ultimo), "cambio_tipico": _mediana(cambios),

@@ -187,3 +187,19 @@
     Incluye los delitos que no se denunciaron. No incluye homicidios, porque la encuesta pregunta a las propias víctimas.
   preguntas: [D2]
   fecha_alta: 2026-12-30
+
+- id: seg.justicia.cifra_oculta.delitos
+  nombre: Delitos sin denuncia o sin carpeta de investigación (cifra oculta)
+  concepto: seg.justicia.cifra_oculta
+  definicion: >
+    Porcentaje de los delitos del año que no se denunciaron, o que se denunciaron pero no derivaron en una carpeta de
+    investigación (antes, averiguación previa).
+  unidad: '% de los delitos'
+  facetas: {tipo_medicion: encuesta, cadena: proceso, ritmo: estructural, direccion_normativa: menos_es_mejor, cobertura: [mexico]}
+  series: ['inegi_envipe:6200005821']
+  rangos_validos: {min: 0, max: 100}
+  atipicos: {z: 6.0, cambio_minimo: 0.25}
+  notas_interpretacion: >
+    INEGI también la llama cifra negra. No incluye homicidios, porque la encuesta pregunta a las propias víctimas.
+  preguntas: [D2]
+  fecha_alta: 2026-12-31

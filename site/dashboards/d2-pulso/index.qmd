@@ -5,8 +5,8 @@ subtitle: "¿Cómo está México ahora, en cada dimensión, respecto a su propia
 
 ::: {.callout-note appearance="minimal"}
 **Estado: en construcción.** Precios, política monetaria, tipo de cambio, remesas, actividad, empleo,
-comercio exterior, finanzas públicas, seguridad, percepción y demografía. Primero, una vista de conjunto; después, las
-tarjetas de cada tema.
+comercio exterior, finanzas públicas, seguridad, percepción, política e instituciones, y demografía. Primero, una vista de
+conjunto; después, las tarjetas de cada tema.
 :::
 
 [DATO]{.obs-tag} Este tablero **no resume a México en un índice ni usa semáforos**. Cada indicador
@@ -43,6 +43,14 @@ pce = FileAttachment("../../data/d2/percepcion-cercania/data.json").json().catch
 pceProv = FileAttachment("../../data/d2/percepcion-cercania/provenance.json").json().catch(() => null)
 pde = FileAttachment("../../data/d2/percepcion-delitos/data.json").json().catch(() => null)
 pdeProv = FileAttachment("../../data/d2/percepcion-delitos/provenance.json").json().catch(() => null)
+pol = FileAttachment("../../data/d2/politica/data.json").json().catch(() => null)
+polProv = FileAttachment("../../data/d2/politica/provenance.json").json().catch(() => null)
+pva = FileAttachment("../../data/d2/politica-participacion/data.json").json().catch(() => null)
+pvaProv = FileAttachment("../../data/d2/politica-participacion/provenance.json").json().catch(() => null)
+pau = FileAttachment("../../data/d2/politica-autoridades/data.json").json().catch(() => null)
+pauProv = FileAttachment("../../data/d2/politica-autoridades/provenance.json").json().catch(() => null)
+pex = FileAttachment("../../data/d2/politica-expertos/data.json").json().catch(() => null)
+pexProv = FileAttachment("../../data/d2/politica-expertos/provenance.json").json().catch(() => null)
 dem = FileAttachment("../../data/d2/demografia/data.json").json().catch(() => null)
 demProv = FileAttachment("../../data/d2/demografia/provenance.json").json().catch(() => null)
 nac = FileAttachment("../../data/d2/nacimientos/data.json").json().catch(() => null)
@@ -236,6 +244,82 @@ pde === null ? html`<p class="obs-sub">Datos pendientes de publicación.</p>` : 
 
 Para ver los homicidios con más detalle, consulta [Violencia letal y desapariciones](../d4-violencia/index.qmd).
 
+## Política e instituciones
+
+[DATO]{.obs-tag} Contexto **anual**: las instituciones cambian despacio y estas mediciones se publican una vez al año o
+cada dos. Por eso estas tarjetas no llevan percentil ni están en la vista de conjunto. El detalle de la democracia, por
+componente y por país, está en [Democracia e instituciones](../d3-democracia/index.qmd).
+
+```{ojs}
+//| echo: false
+pol === null ? html`<p class="obs-sub">Datos pendientes de publicación.</p>` : html`<div class="obs-chart">
+  ${charts.tarjetas(pol, { tokens, width })}
+  ${charts.procedencia(polProv, { csv: [["series (CSV)", "../../data/d2/politica/lineas.csv"]] })}
+  ${charts.advertencias(polProv)}
+</div>`
+```
+
+### ¿Cuánta gente vota?
+
+```{ojs}
+//| echo: false
+pva === null ? html`` : charts.fraseParticipacion(pva)
+```
+
+```{ojs}
+//| echo: false
+pva === null ? html`<p class="obs-sub">Datos pendientes de publicación.</p>` : html`<div class="obs-chart">
+  ${charts.barrasEleccion(pva, { tokens, width })}
+  ${charts.procedencia(pvaProv, { csv: [["elecciones (CSV)", "../../data/d2/politica-participacion/filas.csv"]] })}
+  ${charts.advertencias(pvaProv)}
+</div>`
+```
+
+### ¿Qué opina la gente de cada autoridad?
+
+[DATO]{.obs-tag} INEGI pregunta por cada autoridad de seguridad y justicia que la persona conoce: si su trabajo es
+**efectivo** y si es **corrupta**. Las autoridades van de la más a la menos efectiva según esa opinión.
+
+```{ojs}
+//| echo: false
+pau === null ? html`` : charts.fraseAutoridades(pau)
+```
+
+```{ojs}
+//| echo: false
+pau === null ? html`<p class="obs-sub">Datos pendientes de publicación.</p>` : html`<div class="obs-chart">
+  ${charts.panelesAutoridades(pau, { tokens, width })}
+  ${charts.procedencia(pauProv, { csv: [["series (CSV)", "../../data/d2/politica-autoridades/serie.csv"]] })}
+  ${charts.advertencias(pauProv)}
+</div>`
+```
+
+### ¿Expertos y gente ven lo mismo?
+
+[ANÁLISIS]{.obs-tag} No. En los dos temas donde hay ambas miradas, el índice de los **expertos** (V-Dem) y lo que la
+**gente** responde a INEGI se mueven de forma distinta.
+
+```{ojs}
+//| echo: false
+pex === null ? html`` : charts.fraseExpertos(pex)
+```
+
+```{ojs}
+//| echo: false
+pex === null ? html`<p class="obs-sub">Datos pendientes de publicación.</p>` : html`<div class="obs-chart">
+  ${charts.panelesExpertos(pex, { tokens, width })}
+  ${charts.procedencia(pexProv, { csv: [["series (CSV)", "../../data/d2/politica-expertos/serie.csv"]] })}
+  ${charts.advertencias(pexProv)}
+</div>`
+```
+
+[INTERPRETACIÓN]{.obs-tag} Que no coincidan no significa que una de las dos esté mal: responden preguntas distintas. En
+corrupción, los expertos consideran también los altos cargos, el Congreso y el desvío de recursos, que casi nadie ve en
+una ventanilla. En tribunales, evalúan si los jueces pueden frenar al Ejecutivo; la gente opina sobre si son efectivos o
+corruptos. También puede influir de dónde saca cada quien su información: noticias, experiencia propia o clima político.
+La estimación de los expertos sobre los tribunales baja cada año desde 2020, antes de la reforma judicial de 2024 y también
+después. Estos datos no permiten saber cuánto pesa cada explicación.
+
 ## Demografía
 
 [DATO]{.obs-tag} La población cambia despacio y sus datos son **anuales**: estas tarjetas dan contexto y no entran en
@@ -303,7 +387,7 @@ primera, pero no descarta la segunda.
 
 - **Último dato y fechas:** el mes al que se refiere el dato, cuándo lo actualizó la fuente y cuándo lo
   consultó el observatorio. Distintos indicadores tienen distinto rezago: el «presente» de esta página
-  mezcla meses. En demografía, el dato es anual; en inseguridad percibida, trimestral.
+  mezcla meses. En política y demografía, el dato es anual o cada dos años; en inseguridad percibida, trimestral.
 - **Línea:** los últimos 10 años; la banda gris es el rango completo desde 2005.
 - **Percentil:** posición del último dato entre todos los meses desde 2005 (0 = el más bajo).
 - **Cambio en 12 meses:** comparado con la mediana del cambio en 12 meses en el mismo periodo.

@@ -70,6 +70,8 @@ jobs:
         run: scripts/actualizar.sh inegi_ensu
       - name: Descargar y validar víctimas y percepción nacional (INEGI, ENVIPE; requiere el secreto INEGI_TOKEN)
         run: scripts/actualizar.sh inegi_envipe
+      - name: Descargar y validar corrupción en trámites y servicios (INEGI, ENCIG; requiere el secreto INEGI_TOKEN)
+        run: scripts/actualizar.sh inegi_encig
       # inegi_enr no se consulta aquí: cada septiembre INEGI publica un reporte nuevo con otra dirección, que se
       # agrega a mano en catalog/datasets/inegi_enr.yaml.
       - name: Descargar y validar INEGI (población por entidad, años censales)

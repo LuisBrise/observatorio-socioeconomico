@@ -211,6 +211,7 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
 
   // Pie de fuente + panel de procedencia ("¿De dónde viene esto?").
   function procedencia(prov, { csv = [] } = {}) {
+    const citas = prov.citas ?? [];
     const fuentes = [...new Set(prov.series.map((s) => `${s.source}, ${s.dataset}`))].join("; ");
     const vints = [...new Set(prov.series.map((s) => s.vintage))].sort();
     const vint = vints.length > 1 ? `${vints.length} versiones de datos; la más reciente, ${vints.at(-1)}`
@@ -233,20 +234,23 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
       el("li", {}, [el("code", { text: g }), ` (${m.length}): ${m.join(", ")}`]));
     return el("div", {}, [
       el("p", { class: "obs-source" }, [
-        `Fuente: ${fuentes} (${vint}). Licencia: ${prov.licenses.join(", ")}. `,
+        prov.series.length ? `Fuente: ${fuentes} (${vint}). Licencia: ${prov.licenses.join(", ")}. ` : "",
+        ...citas.flatMap((c) => ["Cifras citadas de ", el("a", { href: c.url, text: c.fuente }), ` (consultado: ${c.consultado}). `]),
         ...csv.flatMap(([name, href], i) => [i ? " · " : "Datos: ", el("a", { href, text: name })]),
       ]),
       el("details", {}, [
         el("summary", { text: "Fuente y método: ¿de dónde viene esta gráfica?" }),
         el("p", {}, [el("strong", { text: "Pregunta: " }), prov.question]),
-        el("p", { text: "Indicadores:" }),
+        prov.indicators.length ? el("p", { text: "Indicadores:" }) : null,
         el("ul", {}, prov.indicators.map((i) => el("li", {}, [el("code", { text: i.id }), ` — ${i.nombre} (${i.unidad})`]))),
         transf.length ? el("p", { text: "Transformaciones:" }) : null,
         transf.length ? el("ul", {}, transf) : null,
         grupos.length ? el("p", { text: "Grupos usados:" }) : null,
         grupos.length ? el("ul", {}, grupos) : null,
-        el("p", { text: "Cadena hasta los datos originales:" }),
+        items.length ? el("p", { text: "Cadena hasta los datos originales:" }) : null,
         el("ul", {}, items),
+        citas.length ? el("p", { text: "Cifras citadas (copiadas de la fuente y revisadas a mano):" }) : null,
+        el("ul", {}, citas.map((c) => el("li", {}, [`${c.referencia} Archivo: `, el("code", { text: c.archivo })]))),
         el("p", { text: `Construido: ${prov.built_at} · commit ${prov.git_sha ?? "—"}` }),
       ]),
     ]);
@@ -802,15 +806,15 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
       const fmtV = (v) => (v < 0 ? "−" : "") + (Math.abs(v) >= 100 && !c.anual ? fmtNum : f).format(Math.abs(v));
       // Los cambios en puntos llevan los decimales del dato; los relativos, uno.
       const fc = c.cambio_en === "%" ? fmt1 : f;
-      const enUnidad = { pp: "pp", "%": "%", abs: c.unidad }[c.cambio_en];
-      const plazo = c.anual ? "un año" : "12 meses";
+      const enUnidad = { pp: "pp", "%": "%", abs: c.unidad_cambio ?? c.unidad }[c.cambio_en];
+      const plazo = !c.anual ? "12 meses" : (c.paso ?? 1) === 1 ? "un año" : `${c.paso} años`;
       const signo = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + fc.format(Math.abs(v));
       const rows = data.lineas.filter((d) => d.tarjeta === c.id)
         .map((d) => ({ ...d, x: fechaPeriodo(d.period) }));
       const ultimo = rows.at(-1);
       const unidad = c.unidad === "%" ? " %" : "";
       const linea = Plot.plot({
-        document: doc, width: w, height: 70, marginLeft: 4, marginRight: 4, marginTop: 6, marginBottom: 16,
+        document: doc, width: w, height: 70, marginLeft: 14, marginRight: 14, marginTop: 6, marginBottom: 16,
         style: { ...baseStyle(t), fontSize: "10px" },
         x: { type: "utc", ticks: 3, tickSize: 0, label: null },
         y: { axis: null, domain: [Math.min(c.rango.min, ...rows.map((d) => d.value)),
@@ -832,7 +836,7 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
         ? `${c.titulo}: dato anual de ${rows[0].period} a ${ultimo.period}.`
         : `${c.titulo}: últimos ${rows.length} ${c.periodo.includes("Q") ? "trimestres" : "meses"}; banda = rango desde ${c.rango.desde.slice(0, 4)}.`);
       const pct = c.percentil == null ? null : Plot.plot({
-        document: doc, width: w, height: 30, marginLeft: 4, marginRight: 4, marginTop: 4, marginBottom: 14,
+        document: doc, width: w, height: 30, marginLeft: 14, marginRight: 14, marginTop: 4, marginBottom: 14,
         style: { ...baseStyle(t), fontSize: "10px" },
         x: { domain: [0, 100], ticks: [0, 50, 100], tickSize: 0, label: null },
         y: { axis: null },
@@ -1072,6 +1076,188 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
   const veces = (n, total, unidad) => (n === total ? `en los ${fmtNum.format(total)} ${unidad} con datos`
     : `en ${fmtNum.format(n)} de los ${fmtNum.format(total)} ${unidad} con datos`);
 
+  // D2 · Participación electoral: una barra por elección; el color separa las presidenciales de las intermedias.
+  function barrasEleccion(data, { tokens: t = DEFAULT_TOKENS, width = 720 } = {}) {
+    const color = (d) => (d.tipo === "presidencial" ? t.focus : t.compare);
+    const fig = Plot.plot({
+      document: doc, width, height: 270, marginLeft: 34, marginRight: 8, marginTop: 22, marginBottom: 26,
+      style: baseStyle(t),
+      x: { type: "band", label: null, padding: 0.25, tickSize: 0,
+        tickFormat: (d) => (width < 460 ? `’${d.slice(2)}` : d) },
+      y: { label: null, domain: [0, 80], ticks: [0, 20, 40, 60, 80], tickSize: 0 },
+      marks: [
+        Plot.gridY([20, 40, 60, 80], { stroke: t.grid, strokeOpacity: 1 }),
+        Plot.barY(data.filas, { x: "anio", y: "valor", fill: color, ry2: 4 }),
+        Plot.ruleY([0], { stroke: t.axis }),
+        Plot.text(data.filas, { x: "anio", y: "valor", dy: -9, fill: t.ink,
+          text: (d) => (width < 460 ? fmtNum.format(d.valor) : d.valor.toFixed(1)) }),
+        Plot.tip(data.filas, Plot.pointerX({ x: "anio", y: "valor", fill: t.surface, stroke: t.axis,
+          title: (d) => `${d.anio} · elección ${d.tipo}\n${fmt1.format(d.valor)} % de la lista nominal\n` +
+            `${fmtNum.format(d.votos)} votos de ${fmtNum.format(d.lista)} personas inscritas` })),
+      ],
+    });
+    fig.setAttribute("role", "img");
+    fig.setAttribute("aria-label", data.filas.map((d) => `${d.anio}: ${fmt1.format(d.valor)} %`).join("; "));
+    return el("div", {}, [legend([{ label: "Elección presidencial", color: t.focus, kind: "band" },
+      { label: "Elección intermedia (diputaciones)", color: t.compare, kind: "band" }]),
+      el("p", { class: "obs-sub", style: "margin:0;font-size:.78rem", text: "% de la lista nominal que votó" }), fig]);
+  }
+
+  function fraseParticipacion(data) {
+    const p = data.promedios.presidencial, i = data.promedios.intermedia, u = data.filas.at(-1), j = data.judicial;
+    return el("p", {}, [`En ${u.anio} votó el ${fmt1.format(u.valor)} % de la lista nominal. Desde ${data.filas[0].anio}, ` +
+      `las elecciones presidenciales promedian ${fmt1.format(p.valor)} % y las intermedias, ${fmt1.format(i.valor)} %. En la ` +
+      `elección judicial de ${j.anio}, que fue la primera de su tipo, votó el ${fmt1.format(j.valor)} % (`,
+      el("a", { href: j.url, text: "INE" }), ")."]);
+  }
+
+  // D2 · Una autoridad por panel, con la misma escala: % que la considera efectiva y % que la considera corrupta.
+  function panelesAutoridades(data, { tokens: t = DEFAULT_TOKENS, width = 720 } = {}) {
+    const cols = Math.max(2, Math.min(3, Math.floor((width + 20) / 230)));
+    const w = Math.floor((width - (cols - 1) * 20) / cols);
+    const medidas = [{ id: "efectividad", texto: "La consideran efectiva", color: t.focus },
+      { id: "corrupcion", texto: "La consideran corrupta", color: t.compare }];
+    const paneles = data.paneles.map((p) => {
+      const rows = data.serie.filter((d) => d.panel === p.id).map((d) => ({ ...d, x: +d.period }));
+      const fin = medidas.map((m) => ({ ...m, x: +p[m.id].periodo, y: p[m.id].fin }));
+      // Si las dos líneas terminan casi juntas, las etiquetas se separan (el punto queda en su valor).
+      const [baja, alta] = [...fin].sort((a, b) => a.y - b.y), falta = Math.max(0, 12 - (alta.y - baja.y)) / 2;
+      alta.yTexto = alta.y + falta;
+      baja.yTexto = baja.y - falta;
+      const porAnio = d3group(rows, (d) => d.period);
+      const fig = Plot.plot({
+        document: doc, width: w, height: 140, marginLeft: 32, marginRight: 24, marginTop: 8, marginBottom: 20,
+        style: { ...baseStyle(t), fontSize: "11px" },
+        x: { label: null, domain: [2011, Math.max(...data.serie.map((d) => +d.period))], ticks: [2011, 2018, 2025],
+          tickFormat: "d", tickSize: 0 },
+        y: { label: null, domain: [0, 100], ticks: [0, 50, 100], tickSize: 0 },
+        marks: [
+          Plot.gridY([0, 50, 100], { stroke: t.grid, strokeOpacity: 1 }),
+          ...medidas.map((m) => Plot.lineY(rows.filter((d) => d.serie === m.id), { x: "x", y: "value", stroke: m.color,
+            strokeWidth: 2 })),
+          Plot.dot(fin, { x: "x", y: "y", r: 3, fill: "color", stroke: t.surface, strokeWidth: 1 }),
+          Plot.text(fin, { x: "x", y: "yTexto", dx: 6, textAnchor: "start", fill: t.ink,
+            text: (d) => fmtNum.format(d.y) }),
+          Plot.tip(rows.filter((d) => d.serie === "efectividad"), Plot.pointerX({ x: "x", y: "value", fill: t.surface,
+            stroke: t.axis, lineWidth: 12, title: (d) => `${d.period}\n` + medidas.flatMap((m) => {
+              const f = porAnio.get(d.period).find((r) => r.serie === m.id);
+              return f ? [`${m.id === "efectividad" ? "Efectiva" : "Corrupta"}: ${fmt1.format(f.value)} %`] : [];
+            }).join("\n") })),
+        ],
+      });
+      fig.setAttribute("role", "img");
+      fig.setAttribute("aria-label", `${p.titulo}: ${medidas.map((m) => `${m.texto.toLowerCase()} ${fmt1.format(p[m.id].fin)} % ` +
+        `en ${p[m.id].periodo} (${fmt1.format(p[m.id].inicio)} % en ${p[m.id].desde})`).join("; ")}.`);
+      fig.style.marginTop = "auto";
+      return el("div", { style: "display:flex;flex-direction:column" }, [
+        el("p", { class: "obs-panel-title", text: p.titulo }), fig]);
+    });
+    const celda = (tag, texto, clase) => el(tag, { text: texto, ...(clase ? { class: clase } : {}) });
+    const par = (m) => [`${fmt1.format(m.inicio)} (${m.desde})`, fmt1.format(m.fin)];
+    const ultimo = data.paneles[0].efectividad.periodo;
+    return el("div", {}, [
+      legend(medidas.map((m) => ({ label: m.texto, color: m.color }))),
+      el("p", { class: "obs-sub", style: "margin:0 0 .5rem;font-size:.78rem", text: "% de quienes identifican a esa autoridad" }),
+      el("div", { style: `display:grid;grid-template-columns:repeat(${cols},minmax(0,1fr));gap:1rem 20px` }, paneles),
+      el("details", {}, [
+        el("summary", { text: "Ver el primer y el último dato de cada autoridad en una tabla" }),
+        el("div", { class: "obs-tabla" }, el("table", {}, [
+          el("thead", {}, el("tr", {}, [celda("th", "Autoridad"), celda("th", "Efectiva, primer dato", "num"),
+            celda("th", `Efectiva, ${ultimo}`, "num"), celda("th", "Corrupta, primer dato", "num"),
+            celda("th", `Corrupta, ${ultimo}`, "num")])),
+          el("tbody", {}, data.paneles.map((p) => el("tr", {}, [celda("td", p.titulo),
+            ...[...par(p.efectividad), ...par(p.corrupcion)].map((x) => celda("td", x, "num"))]))),
+        ])),
+      ]),
+    ]);
+  }
+
+  const listar = (xs) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} y ${xs.at(-1)}`);
+
+  function fraseAutoridades(data) {
+    const p = data.paneles, a = p[0], z = p.at(-1), n = fmtNum.format;
+    const sube = p.filter((d) => d.efectividad.cambio > data.umbral);
+    const masCorruptas = p.filter((d) => d.corrupcion.cambio > data.umbral);
+    const menos = p.filter((d) => d.corrupcion.cambio < -data.umbral);
+    return el("p", { text: `En ${a.efectividad.periodo}, la autoridad que más gente considera efectiva es ${a.nombre} (${n(a.efectividad.fin)} de ` +
+      `cada 100) y la que menos, ${z.nombre} (${n(z.efectividad.fin)} de cada 100). Desde el primer dato de cada una, la ` +
+      `efectividad percibida subió más de ${n(data.umbral)} puntos en ${sube.length === p.length ? `las ${p.length}` : `${sube.length} de las ${p.length}`}. La percepción de ` +
+      `corrupción bajó más de ${n(data.umbral)} puntos en ${menos.length}` + (masCorruptas.length
+        ? ` y subió en ${masCorruptas.length}: ${listar(masCorruptas.map((d) => `${d.nombre} (de ${n(d.corrupcion.inicio)} a ${n(d.corrupcion.fin)})`))}.` : ".") });
+  }
+
+  // D2 · Expertos (V-Dem, con margen) y encuestas (INEGI), una fila por tema. Cada panel tiene su propia escala.
+  function panelesExpertos(data, { tokens: t = DEFAULT_TOKENS, width = 720 } = {}) {
+    const cols = width >= 560 ? 2 : 1;
+    const w = Math.floor((width - (cols - 1) * 28) / cols);
+    const filas = data.serie.map((d) => ({ ...d, x: +d.period }));
+    const rango = [Math.min(...filas.map((d) => d.x)), Math.max(...filas.map((d) => d.x))];
+    const panel = (tipo, titulo, unidad, tope, lineas) => {
+      const f = tope === 1 ? fmt2 : fmt1;
+      const rows = filas.filter((d) => lineas.some((l) => l.id === d.serie));
+      const color = Object.fromEntries(lineas.map((l) => [l.id, l.color]));
+      const fin = lineas.map((l) => ({ ...rows.filter((d) => d.serie === l.id).at(-1), texto: l.texto }));
+      const fig = Plot.plot({
+        document: doc, width: w, height: 190, marginLeft: 30, marginRight: 40, marginTop: 12, marginBottom: 22,
+        style: { ...baseStyle(t), fontSize: "11px" },
+        x: { label: null, domain: rango, ticks: [2011, 2015, 2020, 2025], tickFormat: "d", tickSize: 0 },
+        y: { label: null, domain: [0, tope], ticks: 5, tickSize: 0 },
+        marks: [
+          Plot.gridY({ stroke: t.grid, strokeOpacity: 1, ticks: 5 }), Plot.ruleY([0], { stroke: t.axis }),
+          Plot.areaY(rows.filter((d) => d.bajo != null), { x: "x", y1: "bajo", y2: "alto", fill: t.focus, fillOpacity: 0.2 }),
+          ...lineas.map((l) => Plot.lineY(rows.filter((d) => d.serie === l.id), { x: "x", y: "value", stroke: l.color, strokeWidth: 2 })),
+          // En encuestas cada dato es un punto: entre dos ediciones la línea solo los une.
+          Plot.dot(rows.filter((d) => d.bajo == null), { x: "x", y: "value", r: 2.5, fill: (d) => color[d.serie] }),
+          Plot.dot(fin, { x: "x", y: "value", r: 3.5, fill: (d) => color[d.serie], stroke: t.surface, strokeWidth: 1.5 }),
+          Plot.text(fin, { x: "x", y: "value", dx: 7, textAnchor: "start", fill: t.ink, text: (d) => f.format(d.value) }),
+          Plot.tip(rows, Plot.pointer({ x: "x", y: "value", fill: t.surface, stroke: t.axis, lineWidth: 18,
+            title: (d) => `${d.period}\n` + (d.bajo == null ? `${lineas.find((l) => l.id === d.serie).texto}: ${f.format(d.value)}`
+              : conMargen(d.value, d.bajo, d.alto)) })),
+        ],
+      });
+      fig.setAttribute("role", "img");
+      fig.setAttribute("aria-label", `${titulo}. ` + fin.map((d) => `${d.texto}: ${f.format(d.value)} en ${d.period}`).join("; ") + ".");
+      fig.style.marginTop = "auto";
+      return el("div", { style: "display:flex;flex-direction:column" }, [
+        el("p", { class: "obs-sub", style: "margin:0;font-size:.78rem", text: tipo }),
+        el("p", { class: "obs-panel-title", text: titulo }),
+        el("p", { class: "obs-sub", style: "margin:0;font-size:.78rem", text: unidad }),
+        lineas.length > 1 ? legend(lineas.map((l) => ({ label: l.texto, color: l.color }))) : null, fig]);
+    };
+    const una = (id, texto) => [{ id, texto, color: t.focus }];
+    return el("div", {}, [
+      legend([{ label: "Margen de incertidumbre (solo expertos)", color: t.band, kind: "band" }]),
+      el("div", { style: `display:grid;grid-template-columns:repeat(${cols},minmax(0,1fr));gap:1.4rem 28px` }, [
+        panel("Corrupción · expertos", "Corrupción política", "Índice de 0 a 1; más alto = más corrupción", 1, una("corrupcion", "Índice")),
+        panel("Corrupción · encuesta", "Vivieron corrupción al hacer un trámite", "Por cada 100 habitantes, ciudades de 100 mil o más", 25,
+          una("tramites", "Por cada 100")),
+        panel("Tribunales · expertos", "Control judicial al Ejecutivo", "Índice de 0 a 1; más alto = más control", 1, una("tribunales", "Índice")),
+        panel("Tribunales · encuesta", "Opinión sobre juezas y jueces", "% de quienes los identifican, todo el país", 100, [
+          { id: "jueces_efectivos", texto: "Efectivos", color: t.focus }, { id: "jueces_corruptos", texto: "Corruptos", color: t.compare }]),
+      ]),
+    ]);
+  }
+
+  function fraseExpertos(data) {
+    const c = data.temas.corrupcion, j = data.temas.tribunales, n = fmtNum.format;
+    const v = (d) => `${fmt2.format(d.value)} en ${d.period}`;
+    const mueve = (e) => (!e.supera_margen ? "no cambia de forma concluyente" : e.sube ? "sube" : "baja");
+    const cambio = (e) => `${mueve(e)} (${v(e.inicio)}; ${v(e.fin)})`;
+    const alterno = c.alterno && c.alterno.supera_margen !== c.expertos.supera_margen
+      ? ` Ese resultado depende del año inicial: si se parte de ${c.alterno.inicio.period}, el cambio ` +
+        `${c.alterno.supera_margen ? "supera el" : "cabe dentro del"} margen de incertidumbre.` : "";
+    return el("ul", {}, [
+      el("li", {}, [el("strong", { text: "Corrupción: " }), `el índice de expertos ${cambio(c.expertos)}, mientras que las personas que la ` +
+        `vivieron en trámites pasan de ${fmt1.format(c.gente.inicio)} por cada 100 en ${c.gente.desde} a ${fmt1.format(c.gente.fin)} en ` +
+        `${c.gente.periodo}.${alterno}`]),
+      el("li", {}, [el("strong", { text: "Tribunales: " }), `el control judicial al Ejecutivo ${cambio(j.expertos)}, según los expertos. ` +
+        `Entre la gente que identifica a las juezas y los jueces, quienes los consideran efectivos pasan de ${n(j.gente.inicio)} de cada 100 ` +
+        `en ${j.gente.desde} a ${n(j.gente.fin)} en ${j.gente.periodo}, y quienes los consideran corruptos ` +
+        (n(j.corruptos.inicio) === n(j.corruptos.fin) ? `siguen en ${n(j.corruptos.fin)}.`
+          : `pasan de ${n(j.corruptos.inicio)} a ${n(j.corruptos.fin)}.`)]),
+    ]);
+  }
+
   function fraseEconomia(data) {
     const r = data.resumen;
     return el("p", { text: `En ${textoPeriodo(r.periodo)}, la situación del hogar recibió ${fmt1.format(r.cerca)} puntos y ` +
@@ -1245,7 +1431,8 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
       (resto ? `, aunque aclara que ${resto.replace(/\)$/, "")}: está cerca del umbral entre ambas categorías.` : ".")]);
   }
 
-  return { panelesPropios, fraseEconomia, fraseCercania, fraseDelitos, tablaInegiOnu, fraseInegiOnu, fraseNacimientos, panelesIntervalo, cambioIntervalos, tablaFuentes, fraseFuentes, fraseDemocracia, mapaPercentiles, legend, serieDistribucion, multiplesReferencia, abanico, lineasTramos, pesas,
+  return { barrasEleccion, fraseParticipacion, panelesAutoridades, fraseAutoridades, panelesExpertos, fraseExpertos,
+    panelesPropios, fraseEconomia, fraseCercania, fraseDelitos, tablaInegiOnu, fraseInegiOnu, fraseNacimientos, panelesIntervalo, cambioIntervalos, tablaFuentes, fraseFuentes, fraseDemocracia, mapaPercentiles, legend, serieDistribucion, multiplesReferencia, abanico, lineasTramos, pesas,
     panelesDefiniciones, dosFuentes, seriePreliminar, barrasEstatus, lineasSeries, puntosOrdenados, dispersion,
     serieMensual, tarjetas, procedencia, advertencias };
 }

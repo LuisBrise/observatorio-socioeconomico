@@ -58,6 +58,9 @@ series:
   - {codigo: v2xlg_legcon, indicador: pol.democracia.componentes.control_legislativo, unidad: índice (0-1), origen: vdem}
   - {codigo: v2xlg_legcon_codelow, indicador: pol.democracia.componentes.control_legislativo, unidad: índice (0-1), origen: vdem, variante: inferior_68}
   - {codigo: v2xlg_legcon_codehigh, indicador: pol.democracia.componentes.control_legislativo, unidad: índice (0-1), origen: vdem, variante: superior_68}
+  - {codigo: v2x_corr, indicador: pol.estado_derecho.corrupcion.indice_expertos, unidad: índice (0-1), origen: vdem}
+  - {codigo: v2x_corr_codelow, indicador: pol.estado_derecho.corrupcion.indice_expertos, unidad: índice (0-1), origen: vdem, variante: inferior_68}
+  - {codigo: v2x_corr_codehigh, indicador: pol.estado_derecho.corrupcion.indice_expertos, unidad: índice (0-1), origen: vdem, variante: superior_68}
   - {codigo: v2x_suffr, indicador: pol.democracia.componentes.sufragio, unidad: índice (0-1), origen: vdem}
   - {codigo: v2x_elecoff, indicador: pol.democracia.componentes.cargos_electos, unidad: índice (0-1), origen: vdem}
   - {codigo: v2x_regime, indicador: pol.democracia.regimen.clase, unidad: categoría (0-3), origen: vdem}

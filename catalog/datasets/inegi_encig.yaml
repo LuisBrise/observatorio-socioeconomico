@@ -1,0 +1,47 @@
+id: inegi_encig
+nombre: Corrupción en trámites y satisfacción con servicios públicos (INEGI, ENCIG)
+fuente: inegi
+conector: inegi_bie
+url: https://www.inegi.org.mx/programas/encig/2025/
+acceso:
+  metodo: api
+  endpoint: https://www.inegi.org.mx/app/api/indicadores/desarrolladores/jsonxml/INDICATOR
+  credenciales: env:INEGI_TOKEN
+  formato: json
+licencia:
+  nombre: Términos de libre uso de la información del INEGI
+  url: https://www.inegi.org.mx/inegi/terminos.html
+  redistribucion: permitida_con_atribucion
+cobertura:
+  geografica: Ciudades de 100 mil habitantes o más (total nacional de ese ámbito)
+  temporal: Cada dos años, de 2013 a 2025
+  poblacion: Personas de 18 años y más
+frecuencia: bienal
+rezago_tipico_dias: 140
+calendario: Primer semestre del año siguiente al de la encuesta (la edición 2025 se publicó el 21 de mayo de 2026).
+metodologia: https://www.inegi.org.mx/programas/encig/2025/
+revisiones: Cada edición agrega un año; INEGI no anuncia revisiones de las anteriores.
+limitaciones: >
+  No cubre localidades de menos de 100 mil habitantes. Mide la corrupción que viven las personas en trámites, no la de
+  los altos cargos. Es una encuesta: tiene margen de error y la API no lo incluye. En 2023 no se pudo encuestar en
+  Acapulco por el huracán Otis. El reporte de la edición 2025 muestra la prevalencia de corrupción solo desde 2017; la
+  API la publica desde 2013 sin advertir una ruptura.
+archivos: ["BISE/6200028376", "BISE/6200028385", "BISE/6200028384"]
+series:
+  - codigo: "6200028376"
+    indicador: pol.estado_derecho.corrupcion.tramites
+    unidad: personas por cada 100 mil habitantes
+    origen: inegi_encig
+  - codigo: "6200028385"
+    indicador: pol.opinion.servicios.basicos
+    unidad: "% de personas de 18 años y más"
+    origen: inegi_encig
+  - codigo: "6200028384"
+    indicador: pol.opinion.servicios.tramites
+    unidad: "% de personas de 18 años y más"
+    origen: inegi_encig
+umbrales:
+  revision_advertencia_pct: 1.0
+  revision_advertencia_share: 0.1
+  caida_cobertura_pct: 0.0
+fecha_alta: 2026-12-31

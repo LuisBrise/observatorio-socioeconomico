@@ -1,0 +1,28 @@
+# Participación en las elecciones federales de México (dashboard D2). El porcentaje se calcula aquí: votos / lista nominal.
+# Empieza en 1997: en 1991 y 1994 International IDEA (61.11 % y 78.50 %) y el INE (65.97 % y 77.16 %) no coinciden.
+# V-Dem (v2eltrnout) registra 61.68 % para 2003; el INE publica 41.68 %, igual que esta tabla. Por eso no se usa V-Dem.
+fuente: International IDEA, Voter Turnout Database
+url: https://www.idea.int/data-tools/data/country?country=144&database_theme=293
+referencia: "Tabla de México. Años con elección presidencial: votación para Presidencia. Otros años: votación para diputaciones."
+consultado: 2026-12-31
+contraste:
+  fuente: INE
+  url: https://centralelectoral.ine.mx/2024/06/09/votacion-total-cuantificada-de-los-computos-distritales-indico-que-la-participacion-ciudadana-en-elecciones-2024-fue-del-61-por-ciento/
+  nota: "2024: 60,115,184 votos y 61.04 %. También coinciden los votos de 2018 y 2021 y el porcentaje de 2003 publicados por el INE (leídos en resultados de búsqueda, porque el sitio del INE no es accesible desde el entorno de trabajo)."
+elecciones:
+  - {anio: "1997", tipo: intermedia, votos: 30120221, lista: 52208966}
+  - {anio: "2000", tipo: presidencial, votos: 37603923, lista: 58789209}
+  - {anio: "2003", tipo: intermedia, votos: 26968371, lista: 64710596}
+  - {anio: "2006", tipo: presidencial, votos: 41791322, lista: 71374373}
+  - {anio: "2009", tipo: intermedia, votos: 34560344, lista: 77470785}
+  - {anio: "2012", tipo: presidencial, votos: 49087446, lista: 77738494}
+  - {anio: "2015", tipo: intermedia, votos: 39872757, lista: 83563190}
+  - {anio: "2018", tipo: presidencial, votos: 56611027, lista: 89250881}
+  - {anio: "2021", tipo: intermedia, votos: 49151320, lista: 93328771}
+  - {anio: "2024", tipo: presidencial, votos: 60115184, lista: 98468994}
+judicial:
+  anio: "2025"
+  valor: 13.0
+  fuente: INE, cómputos distritales del 9 de junio de 2025
+  url: https://computospj2025.ine.mx/scjn/nacional/candidatas
+  nota: "Leído en el resultado de búsqueda (13.0184 %, 100 % de las casillas). El INE había estimado entre 12.57 % y 13.32 % la noche de la elección."

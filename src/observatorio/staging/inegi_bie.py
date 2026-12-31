@@ -16,7 +16,7 @@ from pathlib import Path
 import polars as pl
 
 FRECUENCIAS = {"8": ("M", 12), "4": ("Q", 4)}  # letra del periodo y periodos por año
-ANUALES = {"3", "7"}
+ANUALES = {"3", "7", "9"}  # 9 = cada dos años: el periodo es un año, pero no hay dato en todos
 
 
 def parse_inegi_bie(raw_dir: Path, dataset_id: str, vintage: str) -> tuple[pl.DataFrame, pl.DataFrame]:

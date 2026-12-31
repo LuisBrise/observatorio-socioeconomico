@@ -16,7 +16,7 @@ import pyreadr
 
 DESDE = 1970
 INDICES = ("v2x_polyarchy", "v2x_libdem", "v2xel_frefair", "v2x_frassoc_thick", "v2x_freexp_altinf",
-           "v2xcl_rol", "v2x_jucon", "v2xlg_legcon")
+           "v2xcl_rol", "v2x_jucon", "v2xlg_legcon", "v2x_corr")
 OTRAS = ("v2x_suffr", "v2x_elecoff", "v2x_regime", "v2x_regime_amb")
 # PSE = Cisjordania y PSG = Gaza en V-Dem; Somalilandia, Zanzíbar; Alemania Oriental, Vietnam y Yemen del Sur.
 PROPIAS = {"PSE", "PSG", "SML", "ZZB", "DDR", "VDR", "YMD"}

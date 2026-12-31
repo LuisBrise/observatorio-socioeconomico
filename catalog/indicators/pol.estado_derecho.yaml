@@ -1,0 +1,345 @@
+# Estado de derecho, corrupción y servicios públicos: expertos (V-Dem) y encuestas de INEGI (ENCIG y ENVIPE).
+
+- id: pol.estado_derecho.corrupcion.indice_expertos
+  nombre: Corrupción política (juicio de expertos)
+  concepto: pol.estado_derecho.corrupcion
+  definicion: >
+    Qué tan extendida está la corrupción política, según los expertos de V-Dem. Reúne la corrupción del Ejecutivo,
+    del sector público, del Legislativo y del Judicial. Va de 0 a 1.
+  unidad: 'índice (0-1)'
+  facetas: {tipo_medicion: indice_expertos, cadena: resultado, ritmo: estructural, direccion_normativa: menos_es_mejor, cobertura: [mexico, alc, mundo]}
+  series: ['vdem:v2x_corr', 'vdem:v2x_corr_codelow', 'vdem:v2x_corr_codehigh']
+  rangos_validos: {min: 0, max: 1}
+  atipicos: {z: 1000, cambio_minimo: 100}
+  notas_interpretacion: >
+    Al revés que los demás índices de V-Dem, un valor más alto significa más corrupción. Un cambio menor que la
+    incertidumbre no es concluyente.
+  preguntas: [D2]
+  fecha_alta: 2026-12-31
+
+- id: pol.estado_derecho.corrupcion.tramites
+  nombre: Personas que vivieron un acto de corrupción al hacer un trámite
+  concepto: pol.estado_derecho.corrupcion
+  definicion: >
+    Personas de 18 años y más que tuvieron contacto con una persona servidora pública y vivieron al menos un acto de
+    corrupción durante el año, por cada 100 mil habitantes, en ciudades de 100 mil habitantes o más.
+  unidad: 'personas por cada 100 mil habitantes'
+  facetas: {tipo_medicion: encuesta, cadena: resultado, ritmo: estructural, direccion_normativa: menos_es_mejor, cobertura: [mexico]}
+  series: ['inegi_encig:6200028376']
+  rangos_validos: {min: 0, max: 100000}
+  atipicos: {z: 6.0, cambio_minimo: 0.25}
+  notas_interpretacion: >
+    Mide la corrupción cotidiana en trámites, no la de los altos cargos ni la de los contratos públicos.
+  preguntas: [D2]
+  fecha_alta: 2026-12-31
+
+- id: pol.opinion.servicios.basicos
+  nombre: Satisfacción con los servicios públicos básicos y bajo demanda
+  concepto: pol.opinion.servicios
+  definicion: >
+    Porcentaje de personas de 18 años y más satisfechas, en general, con los servicios básicos (como agua, alumbrado o
+    policía) y bajo demanda (como salud o educación), en ciudades de 100 mil habitantes o más.
+  unidad: '% de personas de 18 años y más'
+  facetas: {tipo_medicion: percepcion, cadena: percepcion, ritmo: estructural, direccion_normativa: mas_es_mejor, cobertura: [mexico]}
+  series: ['inegi_encig:6200028385']
+  rangos_validos: {min: 0, max: 100}
+  atipicos: {z: 6.0, cambio_minimo: 0.25}
+  notas_interpretacion: >
+    Es una opinión general. No mide la calidad técnica de los servicios.
+  preguntas: [D2]
+  fecha_alta: 2026-12-31
+
+- id: pol.opinion.servicios.tramites
+  nombre: Satisfacción al realizar trámites, pagos y solicitudes
+  concepto: pol.opinion.servicios
+  definicion: >
+    Porcentaje de personas de 18 años y más satisfechas, en general, con los trámites, pagos o solicitudes que
+    hicieron, en ciudades de 100 mil habitantes o más.
+  unidad: '% de personas de 18 años y más'
+  facetas: {tipo_medicion: percepcion, cadena: percepcion, ritmo: estructural, direccion_normativa: mas_es_mejor, cobertura: [mexico]}
+  series: ['inegi_encig:6200028384']
+  rangos_validos: {min: 0, max: 100}
+  atipicos: {z: 6.0, cambio_minimo: 0.25}
+  notas_interpretacion: >
+    Es una opinión general sobre los trámites que la persona hizo.
+  preguntas: [D2]
+  fecha_alta: 2026-12-31
+
+- id: pol.estado_derecho.autoridades.efectividad_marina
+  nombre: 'Marina: personas que consideran efectivo su trabajo'
+  concepto: pol.estado_derecho.autoridades
+  definicion: >
+    Porcentaje de las personas de 18 años y más que identifican a la Marina y consideran muy o algo efectivo su
+    trabajo.
+  unidad: '% de quienes la identifican'
+  facetas: {tipo_medicion: percepcion, cadena: percepcion, ritmo: estructural, direccion_normativa: mas_es_mejor, cobertura: [mexico]}
+  series: ['inegi_envipe:6200028503']
+  rangos_validos: {min: 0, max: 100}
+  atipicos: {z: 6.0, cambio_minimo: 0.25}
+  notas_interpretacion: >
+    Es una opinión. No mide resultados del trabajo de la autoridad.
+  preguntas: [D2]
+  fecha_alta: 2026-12-31
+
+- id: pol.estado_derecho.autoridades.corrupcion_marina
+  nombre: 'Marina: personas que la consideran corrupta'
+  concepto: pol.estado_derecho.autoridades
+  definicion: >
+    Porcentaje de las personas de 18 años y más que identifican a la Marina y consideran que es corrupta.
+  unidad: '% de quienes la identifican'
+  facetas: {tipo_medicion: percepcion, cadena: percepcion, ritmo: estructural, direccion_normativa: menos_es_mejor, cobertura: [mexico]}
+  series: ['inegi_envipe:6200028521']
+  rangos_validos: {min: 0, max: 100}
+  atipicos: {z: 6.0, cambio_minimo: 0.25}
+  notas_interpretacion: >
+    Es una opinión. No mide actos de corrupción.
+  preguntas: [D2]
+  fecha_alta: 2026-12-31
+
+- id: pol.estado_derecho.autoridades.efectividad_ejercito
+  nombre: 'Ejército: personas que consideran efectivo su trabajo'
+  concepto: pol.estado_derecho.autoridades
+  definicion: >
+    Porcentaje de las personas de 18 años y más que identifican a el Ejército y consideran muy o algo efectivo su
+    trabajo.
+  unidad: '% de quienes la identifican'
+  facetas: {tipo_medicion: percepcion, cadena: percepcion, ritmo: estructural, direccion_normativa: mas_es_mejor, cobertura: [mexico]}
+  series: ['inegi_envipe:6200028489']
+  rangos_validos: {min: 0, max: 100}
+  atipicos: {z: 6.0, cambio_minimo: 0.25}
+  notas_interpretacion: >
+    Es una opinión. No mide resultados del trabajo de la autoridad.
+  preguntas: [D2]
+  fecha_alta: 2026-12-31
+
+- id: pol.estado_derecho.autoridades.corrupcion_ejercito
+  nombre: 'Ejército: personas que la consideran corrupta'
+  concepto: pol.estado_derecho.autoridades
+  definicion: >
+    Porcentaje de las personas de 18 años y más que identifican a el Ejército y consideran que es corrupta.
+  unidad: '% de quienes la identifican'
+  facetas: {tipo_medicion: percepcion, cadena: percepcion, ritmo: estructural, direccion_normativa: menos_es_mejor, cobertura: [mexico]}
+  series: ['inegi_envipe:6200028520']
+  rangos_validos: {min: 0, max: 100}
+  atipicos: {z: 6.0, cambio_minimo: 0.25}
+  notas_interpretacion: >
+    Es una opinión. No mide actos de corrupción.
+  preguntas: [D2]
+  fecha_alta: 2026-12-31
+
+- id: pol.estado_derecho.autoridades.efectividad_fgr
+  nombre: 'Fiscalía General de la República: personas que consideran efectivo su trabajo'
+  concepto: pol.estado_derecho.autoridades
+  definicion: >
+    Porcentaje de las personas de 18 años y más que identifican a la Fiscalía General de la República (antes PGR) y consideran muy o algo efectivo su
+    trabajo.
+  unidad: '% de quienes la identifican'
+  facetas: {tipo_medicion: percepcion, cadena: percepcion, ritmo: estructural, direccion_normativa: mas_es_mejor, cobertura: [mexico]}
+  series: ['inegi_envipe:6200108951']
+  rangos_validos: {min: 0, max: 100}
+  atipicos: {z: 6.0, cambio_minimo: 0.25}
+  notas_interpretacion: >
+    Es una opinión. No mide resultados del trabajo de la autoridad.
+  preguntas: [D2]
+  fecha_alta: 2026-12-31
+
+- id: pol.estado_derecho.autoridades.corrupcion_fgr
+  nombre: 'Fiscalía General de la República: personas que la consideran corrupta'
+  concepto: pol.estado_derecho.autoridades
+  definicion: >
+    Porcentaje de las personas de 18 años y más que identifican a la Fiscalía General de la República (antes PGR) y consideran que es corrupta.
+  unidad: '% de quienes la identifican'
+  facetas: {tipo_medicion: percepcion, cadena: percepcion, ritmo: estructural, direccion_normativa: menos_es_mejor, cobertura: [mexico]}
+  series: ['inegi_envipe:6200108957']
+  rangos_validos: {min: 0, max: 100}
+  atipicos: {z: 6.0, cambio_minimo: 0.25}
+  notas_interpretacion: >
+    Es una opinión. No mide actos de corrupción.
+  preguntas: [D2]
+  fecha_alta: 2026-12-31
+
+- id: pol.estado_derecho.autoridades.efectividad_policia_ministerial
+  nombre: 'Policía ministerial: personas que consideran efectivo su trabajo'
+  concepto: pol.estado_derecho.autoridades
+  definicion: >
+    Porcentaje de las personas de 18 años y más que identifican a la policía ministerial, judicial o de investigación y consideran muy o algo efectivo su
+    trabajo.
+  unidad: '% de quienes la identifican'
+  facetas: {tipo_medicion: percepcion, cadena: percepcion, ritmo: estructural, direccion_normativa: mas_es_mejor, cobertura: [mexico]}
+  series: ['inegi_envipe:6200028506']
+  rangos_validos: {min: 0, max: 100}
+  atipicos: {z: 6.0, cambio_minimo: 0.25}
+  notas_interpretacion: >
+    Es una opinión. No mide resultados del trabajo de la autoridad.
+  preguntas: [D2]
+  fecha_alta: 2026-12-31
+
+- id: pol.estado_derecho.autoridades.corrupcion_policia_ministerial
+  nombre: 'Policía ministerial: personas que la consideran corrupta'
+  concepto: pol.estado_derecho.autoridades
+  definicion: >
+    Porcentaje de las personas de 18 años y más que identifican a la policía ministerial, judicial o de investigación y consideran que es corrupta.
+  unidad: '% de quienes la identifican'
+  facetas: {tipo_medicion: percepcion, cadena: percepcion, ritmo: estructural, direccion_normativa: menos_es_mejor, cobertura: [mexico]}
+  series: ['inegi_envipe:6200028522']
+  rangos_validos: {min: 0, max: 100}
+  atipicos: {z: 6.0, cambio_minimo: 0.25}
+  notas_interpretacion: >
+    Es una opinión. No mide actos de corrupción.
+  preguntas: [D2]
+  fecha_alta: 2026-12-31
+
+- id: pol.estado_derecho.autoridades.efectividad_jueces
+  nombre: 'Jueces: personas que consideran efectivo su trabajo'
+  concepto: pol.estado_derecho.autoridades
+  definicion: >
+    Porcentaje de las personas de 18 años y más que identifican a las juezas y los jueces y consideran muy o algo efectivo su
+    trabajo.
+  unidad: '% de quienes la identifican'
+  facetas: {tipo_medicion: percepcion, cadena: percepcion, ritmo: estructural, direccion_normativa: mas_es_mejor, cobertura: [mexico]}
+  series: ['inegi_envipe:6200028509']
+  rangos_validos: {min: 0, max: 100}
+  atipicos: {z: 6.0, cambio_minimo: 0.25}
+  notas_interpretacion: >
+    Es una opinión. No mide resultados del trabajo de la autoridad.
+  preguntas: [D2]
+  fecha_alta: 2026-12-31
+
+- id: pol.estado_derecho.autoridades.corrupcion_jueces
+  nombre: 'Jueces: personas que la consideran corrupta'
+  concepto: pol.estado_derecho.autoridades
+  definicion: >
+    Porcentaje de las personas de 18 años y más que identifican a las juezas y los jueces y consideran que es corrupta.
+  unidad: '% de quienes la identifican'
+  facetas: {tipo_medicion: percepcion, cadena: percepcion, ritmo: estructural, direccion_normativa: menos_es_mejor, cobertura: [mexico]}
+  series: ['inegi_envipe:6200028518']
+  rangos_validos: {min: 0, max: 100}
+  atipicos: {z: 6.0, cambio_minimo: 0.25}
+  notas_interpretacion: >
+    Es una opinión. No mide actos de corrupción.
+  preguntas: [D2]
+  fecha_alta: 2026-12-31
+
+- id: pol.estado_derecho.autoridades.efectividad_policia_estatal
+  nombre: 'Policía estatal: personas que consideran efectivo su trabajo'
+  concepto: pol.estado_derecho.autoridades
+  definicion: >
+    Porcentaje de las personas de 18 años y más que identifican a la policía estatal y consideran muy o algo efectivo su
+    trabajo.
+  unidad: '% de quienes la identifican'
+  facetas: {tipo_medicion: percepcion, cadena: percepcion, ritmo: estructural, direccion_normativa: mas_es_mejor, cobertura: [mexico]}
+  series: ['inegi_envipe:6200028505']
+  rangos_validos: {min: 0, max: 100}
+  atipicos: {z: 6.0, cambio_minimo: 0.25}
+  notas_interpretacion: >
+    Es una opinión. No mide resultados del trabajo de la autoridad.
+  preguntas: [D2]
+  fecha_alta: 2026-12-31
+
+- id: pol.estado_derecho.autoridades.corrupcion_policia_estatal
+  nombre: 'Policía estatal: personas que la consideran corrupta'
+  concepto: pol.estado_derecho.autoridades
+  definicion: >
+    Porcentaje de las personas de 18 años y más que identifican a la policía estatal y consideran que es corrupta.
+  unidad: '% de quienes la identifican'
+  facetas: {tipo_medicion: percepcion, cadena: percepcion, ritmo: estructural, direccion_normativa: menos_es_mejor, cobertura: [mexico]}
+  series: ['inegi_envipe:6200028515']
+  rangos_validos: {min: 0, max: 100}
+  atipicos: {z: 6.0, cambio_minimo: 0.25}
+  notas_interpretacion: >
+    Es una opinión. No mide actos de corrupción.
+  preguntas: [D2]
+  fecha_alta: 2026-12-31
+
+- id: pol.estado_derecho.autoridades.efectividad_ministerio_publico
+  nombre: 'Ministerio Público y fiscalías estatales: personas que consideran efectivo su trabajo'
+  concepto: pol.estado_derecho.autoridades
+  definicion: >
+    Porcentaje de las personas de 18 años y más que identifican a el Ministerio Público y las fiscalías estatales y consideran muy o algo efectivo su
+    trabajo.
+  unidad: '% de quienes la identifican'
+  facetas: {tipo_medicion: percepcion, cadena: percepcion, ritmo: estructural, direccion_normativa: mas_es_mejor, cobertura: [mexico]}
+  series: ['inegi_envipe:6200028493']
+  rangos_validos: {min: 0, max: 100}
+  atipicos: {z: 6.0, cambio_minimo: 0.25}
+  notas_interpretacion: >
+    Es una opinión. No mide resultados del trabajo de la autoridad.
+  preguntas: [D2]
+  fecha_alta: 2026-12-31
+
+- id: pol.estado_derecho.autoridades.corrupcion_ministerio_publico
+  nombre: 'Ministerio Público y fiscalías estatales: personas que la consideran corrupta'
+  concepto: pol.estado_derecho.autoridades
+  definicion: >
+    Porcentaje de las personas de 18 años y más que identifican a el Ministerio Público y las fiscalías estatales y consideran que es corrupta.
+  unidad: '% de quienes la identifican'
+  facetas: {tipo_medicion: percepcion, cadena: percepcion, ritmo: estructural, direccion_normativa: menos_es_mejor, cobertura: [mexico]}
+  series: ['inegi_envipe:6200028517']
+  rangos_validos: {min: 0, max: 100}
+  atipicos: {z: 6.0, cambio_minimo: 0.25}
+  notas_interpretacion: >
+    Es una opinión. No mide actos de corrupción.
+  preguntas: [D2]
+  fecha_alta: 2026-12-31
+
+- id: pol.estado_derecho.autoridades.efectividad_policia_municipal
+  nombre: 'Policía preventiva municipal: personas que consideran efectivo su trabajo'
+  concepto: pol.estado_derecho.autoridades
+  definicion: >
+    Porcentaje de las personas de 18 años y más que identifican a la policía preventiva municipal y consideran muy o algo efectivo su
+    trabajo.
+  unidad: '% de quienes la identifican'
+  facetas: {tipo_medicion: percepcion, cadena: percepcion, ritmo: estructural, direccion_normativa: mas_es_mejor, cobertura: [mexico]}
+  series: ['inegi_envipe:6200028513']
+  rangos_validos: {min: 0, max: 100}
+  atipicos: {z: 6.0, cambio_minimo: 0.25}
+  notas_interpretacion: >
+    Es una opinión. No mide resultados del trabajo de la autoridad.
+  preguntas: [D2]
+  fecha_alta: 2026-12-31
+
+- id: pol.estado_derecho.autoridades.corrupcion_policia_municipal
+  nombre: 'Policía preventiva municipal: personas que la consideran corrupta'
+  concepto: pol.estado_derecho.autoridades
+  definicion: >
+    Porcentaje de las personas de 18 años y más que identifican a la policía preventiva municipal y consideran que es corrupta.
+  unidad: '% de quienes la identifican'
+  facetas: {tipo_medicion: percepcion, cadena: percepcion, ritmo: estructural, direccion_normativa: menos_es_mejor, cobertura: [mexico]}
+  series: ['inegi_envipe:6200028516']
+  rangos_validos: {min: 0, max: 100}
+  atipicos: {z: 6.0, cambio_minimo: 0.25}
+  notas_interpretacion: >
+    Es una opinión. No mide actos de corrupción.
+  preguntas: [D2]
+  fecha_alta: 2026-12-31
+
+- id: pol.estado_derecho.autoridades.efectividad_transito
+  nombre: 'Policía de tránsito: personas que consideran efectivo su trabajo'
+  concepto: pol.estado_derecho.autoridades
+  definicion: >
+    Porcentaje de las personas de 18 años y más que identifican a la policía de tránsito y consideran muy o algo efectivo su
+    trabajo.
+  unidad: '% de quienes la identifican'
+  facetas: {tipo_medicion: percepcion, cadena: percepcion, ritmo: estructural, direccion_normativa: mas_es_mejor, cobertura: [mexico]}
+  series: ['inegi_envipe:6200028501']
+  rangos_validos: {min: 0, max: 100}
+  atipicos: {z: 6.0, cambio_minimo: 0.25}
+  notas_interpretacion: >
+    Es una opinión. No mide resultados del trabajo de la autoridad.
+  preguntas: [D2]
+  fecha_alta: 2026-12-31
+
+- id: pol.estado_derecho.autoridades.corrupcion_transito
+  nombre: 'Policía de tránsito: personas que la consideran corrupta'
+  concepto: pol.estado_derecho.autoridades
+  definicion: >
+    Porcentaje de las personas de 18 años y más que identifican a la policía de tránsito y consideran que es corrupta.
+  unidad: '% de quienes la identifican'
+  facetas: {tipo_medicion: percepcion, cadena: percepcion, ritmo: estructural, direccion_normativa: menos_es_mejor, cobertura: [mexico]}
+  series: ['inegi_envipe:6200028519']
+  rangos_validos: {min: 0, max: 100}
+  atipicos: {z: 6.0, cambio_minimo: 0.25}
+  notas_interpretacion: >
+    Es una opinión. No mide actos de corrupción.
+  preguntas: [D2]
+  fecha_alta: 2026-12-31

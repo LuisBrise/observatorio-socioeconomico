@@ -92,7 +92,9 @@ Agrupadas por el dashboard que alimentan (ver [09 · Dashboards](09-dashboards-i
 | **SESNSP · Incidencia delictiva** | Víctimas y carpetas por delito, entidad y municipio | Datos abiertos (CSV) | Mensual | Registro administrativo de fiscalías; metodología nueva desde 2015; subregistro (cifra negra). |
 | **INEGI · Defunciones registradas** | Homicidios desde 1990 (certificados de defunción) | Datos abiertos / microdatos | Anual (rezago de varios meses) | Clasificación por causa; diferencias entre año de ocurrencia y de registro. |
 | **INEGI · ENSU** | Percepción de inseguridad en ciudades | API (token gratuito) | Trimestral | Solo ciudades de la encuesta; mide percepción, no incidencia. |
-| **INEGI · ENVIPE** | Percepción de inseguridad (colonia, municipio, estado) y víctimas de delitos | API (token gratuito) | Anual (septiembre) | Las víctimas son del año anterior a la encuesta; no capta homicidios. |
+| **INEGI · ENVIPE** | Percepción de inseguridad (colonia, municipio, estado), víctimas de delitos, cifra oculta y opinión sobre autoridades de seguridad y justicia | API (token gratuito) | Anual (septiembre) | Las víctimas son del año anterior a la encuesta; no capta homicidios. |
+| **INEGI · ENCIG** | Corrupción al hacer trámites y satisfacción con servicios públicos | API (token gratuito) | Bienal (primer semestre) | Solo ciudades de 100 mil habitantes o más; mide la corrupción en trámites, no la de altos cargos. |
+| **International IDEA · Voter Turnout** | Votos y lista nominal en elecciones federales (10 cifras citadas) | Consulta manual | Por elección | No es un dataset: se cita. En 1991 y 1994 difiere del INE. |
 | **INEGI y Banxico · ENCO** | Confianza del consumidor y sus componentes | API (token gratuito) | Mensual | 32 ciudades; encuesta telefónica de abril a julio de 2020. |
 | **INEGI · Pobreza multidimensional** | Pobreza oficial (bienal) | Datos abiertos | Bienal | Transición institucional desde CONEVAL (2025): verificar continuidad metodológica. |
 

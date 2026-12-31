@@ -1,5 +1,5 @@
 id: inegi_envipe
-nombre: Percepción de inseguridad y víctimas de delitos en todo el país (INEGI, ENVIPE)
+nombre: Percepción de inseguridad, víctimas de delitos y opinión sobre autoridades en todo el país (INEGI, ENVIPE)
 fuente: inegi
 conector: inegi_bie
 url: https://www.inegi.org.mx/programas/envipe/2026/
@@ -24,8 +24,14 @@ revisiones: Las ediciones de 2011 y 2012 se ajustaron a las proyecciones de pobl
 limitaciones: >
   La percepción se pregunta en marzo y abril (de febrero a abril en 2026; solo en marzo en 2020) y las víctimas se
   refieren al año anterior completo. Es una encuesta: tiene margen de error y la API no lo incluye. No capta
-  homicidios, porque pregunta a las propias víctimas y a sus hogares.
-archivos: ["BISE/6200005815", "BISE/6200005816", "BISE/6200002198", "BISE/6200002197"]
+  homicidios, porque pregunta a las propias víctimas y a sus hogares. La opinión sobre cada autoridad se calcula solo
+  entre quienes la identifican. La API no tiene series de la Guardia Nacional ni de la Fuerza Aérea; las de la Policía
+  Federal terminan en 2020.
+archivos: ["BISE/6200005815", "BISE/6200005816", "BISE/6200002198", "BISE/6200002197",
+  "BISE/6200005821", "BISE/6200028503", "BISE/6200028521", "BISE/6200028489", "BISE/6200028520",
+  "BISE/6200108951", "BISE/6200108957", "BISE/6200028506", "BISE/6200028522", "BISE/6200028509",
+  "BISE/6200028518", "BISE/6200028505", "BISE/6200028515", "BISE/6200028493", "BISE/6200028517",
+  "BISE/6200028513", "BISE/6200028516", "BISE/6200028501", "BISE/6200028519"]
 series:
   - codigo: "6200005815"
     indicador: seg.percepcion.inseguridad.colonia
@@ -42,6 +48,82 @@ series:
   - codigo: "6200002197"
     indicador: seg.victimizacion.prevalencia.personas
     unidad: víctimas por cada 100 mil habitantes de 18 años y más
+    origen: inegi_envipe
+  - codigo: "6200005821"
+    indicador: seg.justicia.cifra_oculta.delitos
+    unidad: "% de los delitos"
+    origen: inegi_envipe
+  - codigo: "6200028503"
+    indicador: pol.estado_derecho.autoridades.efectividad_marina
+    unidad: "% de quienes identifican a la autoridad"
+    origen: inegi_envipe
+  - codigo: "6200028521"
+    indicador: pol.estado_derecho.autoridades.corrupcion_marina
+    unidad: "% de quienes identifican a la autoridad"
+    origen: inegi_envipe
+  - codigo: "6200028489"
+    indicador: pol.estado_derecho.autoridades.efectividad_ejercito
+    unidad: "% de quienes identifican a la autoridad"
+    origen: inegi_envipe
+  - codigo: "6200028520"
+    indicador: pol.estado_derecho.autoridades.corrupcion_ejercito
+    unidad: "% de quienes identifican a la autoridad"
+    origen: inegi_envipe
+  - codigo: "6200108951"
+    indicador: pol.estado_derecho.autoridades.efectividad_fgr
+    unidad: "% de quienes identifican a la autoridad"
+    origen: inegi_envipe
+  - codigo: "6200108957"
+    indicador: pol.estado_derecho.autoridades.corrupcion_fgr
+    unidad: "% de quienes identifican a la autoridad"
+    origen: inegi_envipe
+  - codigo: "6200028506"
+    indicador: pol.estado_derecho.autoridades.efectividad_policia_ministerial
+    unidad: "% de quienes identifican a la autoridad"
+    origen: inegi_envipe
+  - codigo: "6200028522"
+    indicador: pol.estado_derecho.autoridades.corrupcion_policia_ministerial
+    unidad: "% de quienes identifican a la autoridad"
+    origen: inegi_envipe
+  - codigo: "6200028509"
+    indicador: pol.estado_derecho.autoridades.efectividad_jueces
+    unidad: "% de quienes identifican a la autoridad"
+    origen: inegi_envipe
+  - codigo: "6200028518"
+    indicador: pol.estado_derecho.autoridades.corrupcion_jueces
+    unidad: "% de quienes identifican a la autoridad"
+    origen: inegi_envipe
+  - codigo: "6200028505"
+    indicador: pol.estado_derecho.autoridades.efectividad_policia_estatal
+    unidad: "% de quienes identifican a la autoridad"
+    origen: inegi_envipe
+  - codigo: "6200028515"
+    indicador: pol.estado_derecho.autoridades.corrupcion_policia_estatal
+    unidad: "% de quienes identifican a la autoridad"
+    origen: inegi_envipe
+  - codigo: "6200028493"
+    indicador: pol.estado_derecho.autoridades.efectividad_ministerio_publico
+    unidad: "% de quienes identifican a la autoridad"
+    origen: inegi_envipe
+  - codigo: "6200028517"
+    indicador: pol.estado_derecho.autoridades.corrupcion_ministerio_publico
+    unidad: "% de quienes identifican a la autoridad"
+    origen: inegi_envipe
+  - codigo: "6200028513"
+    indicador: pol.estado_derecho.autoridades.efectividad_policia_municipal
+    unidad: "% de quienes identifican a la autoridad"
+    origen: inegi_envipe
+  - codigo: "6200028516"
+    indicador: pol.estado_derecho.autoridades.corrupcion_policia_municipal
+    unidad: "% de quienes identifican a la autoridad"
+    origen: inegi_envipe
+  - codigo: "6200028501"
+    indicador: pol.estado_derecho.autoridades.efectividad_transito
+    unidad: "% de quienes identifican a la autoridad"
+    origen: inegi_envipe
+  - codigo: "6200028519"
+    indicador: pol.estado_derecho.autoridades.corrupcion_transito
+    unidad: "% de quienes identifican a la autoridad"
     origen: inegi_envipe
 umbrales:
   revision_advertencia_pct: 1.0

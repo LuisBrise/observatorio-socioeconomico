@@ -21,6 +21,8 @@ from observatorio.paths import Paths
 from observatorio.pipeline import read_lock
 from observatorio.staging.banxico_sie import codigo_fuente
 
+CAMPOS_CITA = ("fuente", "url", "referencia", "consultado", "archivo")
+
 
 @dataclass
 class ChartSpec:
@@ -38,6 +40,8 @@ class ChartSpec:
     # Falso en gráficas de conjunto: las advertencias de "una sola fuente" están en la sección de cada
     # indicador.
     advertir_fuentes: bool = True
+    # Cifras citadas de `catalog/citas/` (no pasan por el pipeline). Cada una exige los campos de CAMPOS_CITA.
+    citas: list[dict[str, str]] = field(default_factory=list)
 
 
 def series_base(catalog: Catalog, ind_id: str) -> list[str]:
@@ -188,12 +192,16 @@ def write_chart(paths: Paths, catalog: Catalog, spec: ChartSpec,
                                        if catalog.indicators[i].derivacion else None)}
                        for i in spec.indicators],
         "series": series,
+        "citas": spec.citas,
         "transformations": spec.transformations,
         "groups": spec.groups,
         "caveats": spec.caveats,
         "licenses": sorted({s["license"] for s in series}),
     }
     missing = [k for k in ("series", "caveats") if not provenance[k]]
+    if spec.citas and "series" in missing:  # una gráfica puede apoyarse solo en citas, si están completas
+        missing.remove("series")
+    missing += [f"cita.{k}" for c in spec.citas for k in CAMPOS_CITA if not c.get(k)]
     if missing:  # Compuerta C5: sin procedencia completa no se publica.
         raise ValueError(f"{spec.chart_id}: procedencia incompleta ({missing})")
     (out / "provenance.json").write_text(
