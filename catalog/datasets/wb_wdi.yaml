@@ -56,6 +56,26 @@ series:
     # WDI reproduce la base de homicidio intencional de UNODC, que a su vez compila cifras
     # nacionales (en México, las defunciones registradas de INEGI): no es independiente de INEGI.
     origen: unodc
+  - codigo: SP.POP.0014.TO.ZS
+    indicador: dem.poblacion.estructura.menores_15
+    unidad: "% de la población"
+    origen: onu_wpp   # WDI reproduce World Population Prospects (ONU)
+  - codigo: SL.EMP.TOTL.SP.ZS
+    indicador: eco.laboral.ocupacion.tasa_oit
+    unidad: "% de la población de 15 años y más"
+    origen: oit_modelado   # estimaciones modeladas de la OIT (ILOSTAT), no la encuesta de cada país
+  - codigo: SH.DYN.MORT
+    indicador: dem.mortalidad.infancia.menores_5
+    unidad: por 1,000 nacidos vivos
+    origen: onu_igme   # Grupo Interinstitucional de la ONU para la Estimación de la Mortalidad Infantil
+  - codigo: SE.SEC.CMPT.LO.ZS
+    indicador: bie.educacion.terminacion.secundaria
+    unidad: "% del grupo de edad"
+    origen: unesco_uis
+  - codigo: IT.NET.USER.ZS
+    indicador: tec.digital.acceso.usuarios_internet
+    unidad: "% de la población"
+    origen: uit
 umbrales:
   revision_advertencia_pct: 5.0      # cambio relativo de una observación entre vintages
   revision_advertencia_share: 0.25   # proporción de observaciones revisadas

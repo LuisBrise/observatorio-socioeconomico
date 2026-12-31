@@ -1,0 +1,16 @@
+- id: bie.educacion.terminacion.secundaria
+  nombre: Terminación de la secundaria (primer ciclo)
+  concepto: bie.educacion.terminacion
+  definicion: >
+    Alumnos que ingresan al último grado del primer ciclo de secundaria, sin contar repetidores, como porcentaje
+    de la población con la edad teórica para cursarlo.
+  unidad: "% del grupo de edad"
+  facetas: {tipo_medicion: administrativo, cadena: resultado, ritmo: estructural, direccion_normativa: mas_es_mejor, cobertura: [mundo]}
+  series: [wb_wdi:SE.SEC.CMPT.LO.ZS]
+  rangos_validos: {min: 0, max: 250}   # puede pasar de 100: incluye alumnos con más o menos edad que la teórica
+  atipicos: {z: 6.0, cambio_minimo: 0.25, piso: 10.0}
+  notas_interpretacion: >
+    Mide acceso al último grado, no aprendizaje. Puede superar 100 % porque cuenta alumnos de cualquier edad.
+    Depende de registros escolares y de proyecciones de población, y varios países no reportan todos los años.
+  preguntas: [D1]
+  fecha_alta: 2026-12-31

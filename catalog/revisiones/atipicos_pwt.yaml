@@ -1,0 +1,800 @@
+# Revisión humana de atípicos (docs/diseno/06-pipeline-y-validacion.md §7).
+# resolucion: valor_real | dudoso | ruptura_metodologica | error_fuente | pendiente. Nunca se borran datos.
+- serie: pwt:emp
+  geo: ALB
+  periodo: '1992'
+  resolucion: pendiente
+  nota: 'Albania: 1.236 → 0.9978 (-19.3 %, z=-9)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:emp
+  geo: BIH
+  periodo: '1991'
+  resolucion: pendiente
+  nota: 'Bosnia y Herzegovina: 2.176 → 1.335 (-38.6 %, z=-12)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:emp
+  geo: BIH
+  periodo: '1992'
+  resolucion: pendiente
+  nota: 'Bosnia y Herzegovina: 1.335 → 0.5056 (-62.1 %, z=-25)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:emp
+  geo: BIH
+  periodo: '1993'
+  resolucion: pendiente
+  nota: 'Bosnia y Herzegovina: 0.5056 → 0.2259 (-55.3 %, z=-21)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:emp
+  geo: BIH
+  periodo: '1996'
+  resolucion: pendiente
+  nota: 'Bosnia y Herzegovina: 0.236 → 0.5465 (+131.5 %, z=22)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:emp
+  geo: BIH
+  periodo: '1997'
+  resolucion: pendiente
+  nota: 'Bosnia y Herzegovina: 0.5465 → 0.8588 (+57.1 %, z=12)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:emp
+  geo: CYP
+  periodo: '1974'
+  resolucion: pendiente
+  nota: 'Chipre: 0.1698 → 0.1342 (-20.9 %, z=-15)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:emp
+  geo: KNA
+  periodo: '1980'
+  resolucion: pendiente
+  nota: 'San Cristóbal y Nieves: 0.0229 → 0.01467 (-36.0 %, z=-26)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:emp
+  geo: KNA
+  periodo: '1981'
+  resolucion: pendiente
+  nota: 'San Cristóbal y Nieves: 0.01467 → 0.0227 (+54.8 %, z=26)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:emp
+  geo: KNA
+  periodo: '1983'
+  resolucion: pendiente
+  nota: 'San Cristóbal y Nieves: 0.02278 → 0.015 (-34.2 %, z=-25)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:emp
+  geo: KWT
+  periodo: '1990'
+  resolucion: pendiente
+  nota: 'Kuwait: 0.9332 → 0.7231 (-22.5 %, z=-12)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:emp
+  geo: KWT
+  periodo: '1991'
+  resolucion: pendiente
+  nota: 'Kuwait: 0.7231 → 0.5914 (-18.2 %, z=-10)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:emp
+  geo: LCA
+  periodo: '2020'
+  resolucion: pendiente
+  nota: 'Santa Lucía: 0.08259 → 0.05655 (-31.5 %, z=-24)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:emp
+  geo: LCA
+  periodo: '2021'
+  resolucion: pendiente
+  nota: 'Santa Lucía: 0.05655 → 0.07495 (+32.5 %, z=16)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:emp
+  geo: RWA
+  periodo: '1995'
+  resolucion: pendiente
+  nota: 'Ruanda: 2.998 → 2.497 (-16.7 %, z=-22)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:emp
+  geo: SRB
+  periodo: '1999'
+  resolucion: pendiente
+  nota: 'Serbia: 4.477 → 3.23 (-27.8 %, z=-10)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: ABW
+  periodo: '2020'
+  resolucion: pendiente
+  nota: 'Aruba: 4,396 → 3,244 (-26.2 %, z=-10)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: AGO
+  periodo: '1993'
+  resolucion: pendiente
+  nota: 'Angola: 6.864e+04 → 5.218e+04 (-24.0 %, z=-7)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: ALB
+  periodo: '1991'
+  resolucion: pendiente
+  nota: 'Albania: 1.665e+04 → 1.199e+04 (-28.0 %, z=-14)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: ARM
+  periodo: '1992'
+  resolucion: pendiente
+  nota: 'Armenia: 2.013e+04 → 1.172e+04 (-41.8 %, z=-16)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: ATG
+  periodo: '2020'
+  resolucion: pendiente
+  nota: 'Antigua y Barbuda: 2,862 → 2,322 (-18.9 %, z=-7)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: BGD
+  periodo: '1972'
+  resolucion: pendiente
+  nota: 'Bangladés: 1.112e+05 → 9.568e+04 (-14.0 %, z=-8)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: BHR
+  periodo: '1976'
+  resolucion: pendiente
+  nota: 'Baréin: 1.463e+04 → 1.909e+04 (+30.5 %, z=8)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: BHR
+  periodo: '1985'
+  resolucion: pendiente
+  nota: 'Baréin: 2.337e+04 → 1.962e+04 (-16.1 %, z=-8)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: BHS
+  periodo: '2020'
+  resolucion: pendiente
+  nota: 'Bahamas: 1.185e+04 → 9,311 (-21.4 %, z=-7)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: BIH
+  periodo: '1996'
+  resolucion: pendiente
+  nota: 'Bosnia y Herzegovina: 1.065e+04 → 1.643e+04 (+54.2 %, z=11)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: BIH
+  periodo: '1997'
+  resolucion: pendiente
+  nota: 'Bosnia y Herzegovina: 1.643e+04 → 2.245e+04 (+36.6 %, z=8)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: BOL
+  periodo: '1953'
+  resolucion: pendiente
+  nota: 'Bolivia: 1.95e+04 → 1.638e+04 (-16.0 %, z=-9)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: BRN
+  periodo: '1981'
+  resolucion: pendiente
+  nota: 'Brunéi: 3.407e+04 → 2.731e+04 (-19.8 %, z=-6)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: BTN
+  periodo: '1987'
+  resolucion: pendiente
+  nota: 'Bután: 1,094 → 1,437 (+31.4 %, z=9)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: CAF
+  periodo: '2013'
+  resolucion: pendiente
+  nota: 'República Centroafricana: 7,507 → 4,775 (-36.4 %, z=-14)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: CHN
+  periodo: '1961'
+  resolucion: pendiente
+  nota: 'China: 3.022e+05 → 2.452e+05 (-18.9 %, z=-9)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: COM
+  periodo: '2007'
+  resolucion: pendiente
+  nota: 'Comores, Islas: 1,829 → 1,535 (-16.1 %, z=-11)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: CPV
+  periodo: '1975'
+  resolucion: pendiente
+  nota: 'Cabo Verde: 685.3 → 569.5 (-16.9 %, z=-6)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: CPV
+  periodo: '2020'
+  resolucion: pendiente
+  nota: 'Cabo Verde: 4,995 → 3,956 (-20.8 %, z=-7)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: CUW
+  periodo: '2020'
+  resolucion: pendiente
+  nota: 'Curazao: 4,358 → 3,554 (-18.4 %, z=-9)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: CYP
+  periodo: '1974'
+  resolucion: pendiente
+  nota: 'Chipre: 5,511 → 4,579 (-16.9 %, z=-6)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: CYP
+  periodo: '1975'
+  resolucion: pendiente
+  nota: 'Chipre: 4,579 → 3,708 (-19.0 %, z=-7)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: DZA
+  periodo: '1962'
+  resolucion: pendiente
+  nota: 'Algeria: 8.325e+04 → 5.201e+04 (-37.5 %, z=-16)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: GAB
+  periodo: '1978'
+  resolucion: pendiente
+  nota: 'Gabón: 2.739e+04 → 2.081e+04 (-24.0 %, z=-6)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: GEO
+  periodo: '1991'
+  resolucion: pendiente
+  nota: 'Georgia: 6.744e+04 → 5.305e+04 (-21.3 %, z=-7)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: GEO
+  periodo: '1992'
+  resolucion: pendiente
+  nota: 'Georgia: 5.305e+04 → 2.944e+04 (-44.5 %, z=-16)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: GEO
+  periodo: '1993'
+  resolucion: pendiente
+  nota: 'Georgia: 2.944e+04 → 2.082e+04 (-29.3 %, z=-10)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: GNB
+  periodo: '1966'
+  resolucion: pendiente
+  nota: 'Guinea-Bisáu: 1,796 → 1,485 (-17.3 %, z=-7)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: GNB
+  periodo: '1970'
+  resolucion: pendiente
+  nota: 'Guinea-Bisáu: 1,740 → 1,336 (-23.2 %, z=-9)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: GNB
+  periodo: '1980'
+  resolucion: pendiente
+  nota: 'Guinea-Bisáu: 1,750 → 1,471 (-16.0 %, z=-6)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: GNB
+  periodo: '1998'
+  resolucion: pendiente
+  nota: 'Guinea-Bisáu: 2,503 → 2,080 (-16.9 %, z=-7)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: GNQ
+  periodo: '1997'
+  resolucion: pendiente
+  nota: 'Guinea Ecuatorial: 3,653 → 7,132 (+95.3 %, z=10)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: GNQ
+  periodo: '2001'
+  resolucion: pendiente
+  nota: 'Guinea Ecuatorial: 1.169e+04 → 1.962e+04 (+67.8 %, z=7)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: GUY
+  periodo: '2020'
+  resolucion: pendiente
+  nota: 'Guyana: 9,894 → 1.42e+04 (+43.5 %, z=6)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: GUY
+  periodo: '2022'
+  resolucion: pendiente
+  nota: 'Guyana: 1.704e+04 → 2.784e+04 (+63.3 %, z=9)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: HRV
+  periodo: '1991'
+  resolucion: pendiente
+  nota: 'Croacia: 1.01e+05 → 7.967e+04 (-21.1 %, z=-7)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: IRN
+  periodo: '1970'
+  resolucion: pendiente
+  nota: 'Irán: 6.183e+05 → 3.758e+05 (-39.2 %, z=-8)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: IRQ
+  periodo: '1991'
+  resolucion: pendiente
+  nota: 'Irak: 2.113e+05 → 7.159e+04 (-66.1 %, z=-15)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: JOR
+  periodo: '1955'
+  resolucion: pendiente
+  nota: 'Jordania: 4,234 → 3,536 (-16.5 %, z=-6)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: JOR
+  periodo: '1956'
+  resolucion: pendiente
+  nota: 'Jordania: 3,536 → 4,956 (+40.1 %, z=8)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: KGZ
+  periodo: '1993'
+  resolucion: pendiente
+  nota: 'Kirguistán: 2.396e+04 → 2.026e+04 (-15.5 %, z=-7)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: KGZ
+  periodo: '1994'
+  resolucion: pendiente
+  nota: 'Kirguistán: 2.026e+04 → 1.619e+04 (-20.1 %, z=-9)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: KHM
+  periodo: '1973'
+  resolucion: pendiente
+  nota: 'Camboya: 1.277e+04 → 1.035e+04 (-18.9 %, z=-8)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: KHM
+  periodo: '1977'
+  resolucion: pendiente
+  nota: 'Camboya: 9,673 → 8,254 (-14.7 %, z=-6)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: KWT
+  periodo: '1991'
+  resolucion: pendiente
+  nota: 'Kuwait: 7.633e+04 → 4.503e+04 (-41.0 %, z=-7)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: KWT
+  periodo: '1992'
+  resolucion: pendiente
+  nota: 'Kuwait: 4.503e+04 → 8.231e+04 (+82.8 %, z=8)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: LBN
+  periodo: '1975'
+  resolucion: pendiente
+  nota: 'Líbano: 5.842e+04 → 4.071e+04 (-30.3 %, z=-7)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: LBN
+  periodo: '1976'
+  resolucion: pendiente
+  nota: 'Líbano: 4.071e+04 → 1.751e+04 (-57.0 %, z=-15)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: LBN
+  periodo: '1977'
+  resolucion: pendiente
+  nota: 'Líbano: 1.751e+04 → 3.209e+04 (+83.3 %, z=10)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: LBN
+  periodo: '1982'
+  resolucion: pendiente
+  nota: 'Líbano: 3.541e+04 → 2.238e+04 (-36.8 %, z=-9)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: LBN
+  periodo: '1988'
+  resolucion: pendiente
+  nota: 'Líbano: 5.368e+04 → 3.854e+04 (-28.2 %, z=-6)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: LBN
+  periodo: '1989'
+  resolucion: pendiente
+  nota: 'Líbano: 3.854e+04 → 2.218e+04 (-42.5 %, z=-10)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: LBR
+  periodo: '1990'
+  resolucion: pendiente
+  nota: 'Liberia: 5,137 → 2,515 (-51.0 %, z=-13)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: LBR
+  periodo: '1992'
+  resolucion: pendiente
+  nota: 'Liberia: 2,158 → 1,401 (-35.1 %, z=-8)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: LBR
+  periodo: '1993'
+  resolucion: pendiente
+  nota: 'Liberia: 1,401 → 938.8 (-33.0 %, z=-8)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: LBR
+  periodo: '1997'
+  resolucion: pendiente
+  nota: 'Liberia: 788.4 → 1,626 (+106.3 %, z=12)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: LBR
+  periodo: '2003'
+  resolucion: pendiente
+  nota: 'Liberia: 3,541 → 2,473 (-30.1 %, z=-7)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: LCA
+  periodo: '2020'
+  resolucion: pendiente
+  nota: 'Santa Lucía: 4,005 → 3,029 (-24.4 %, z=-8)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: LTU
+  periodo: '1992'
+  resolucion: pendiente
+  nota: 'Lituania: 6.49e+04 → 5.11e+04 (-21.3 %, z=-8)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: LTU
+  periodo: '1993'
+  resolucion: pendiente
+  nota: 'Lituania: 5.11e+04 → 4.281e+04 (-16.2 %, z=-6)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: LVA
+  periodo: '1992'
+  resolucion: pendiente
+  nota: 'Letonia: 4.303e+04 → 2.803e+04 (-34.9 %, z=-9)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: MAC
+  periodo: '2015'
+  resolucion: pendiente
+  nota: 'Macao: 5.768e+04 → 4.527e+04 (-21.5 %, z=-6)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: MAC
+  periodo: '2020'
+  resolucion: pendiente
+  nota: 'Macao: 5.122e+04 → 2.339e+04 (-54.3 %, z=-17)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: MAC
+  periodo: '2023'
+  resolucion: pendiente
+  nota: 'Macao: 2.323e+04 → 4.066e+04 (+75.1 %, z=10)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: MDA
+  periodo: '1992'
+  resolucion: pendiente
+  nota: 'Moldavia: 4.488e+04 → 3.184e+04 (-29.0 %, z=-6)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: MDA
+  periodo: '1994'
+  resolucion: pendiente
+  nota: 'Moldavia: 3.147e+04 → 2.174e+04 (-30.9 %, z=-7)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: MDV
+  periodo: '2020'
+  resolucion: pendiente
+  nota: 'Maldivas: 1.1e+04 → 7,377 (-32.9 %, z=-16)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: MDV
+  periodo: '2021'
+  resolucion: pendiente
+  nota: 'Maldivas: 7,377 → 1.014e+04 (+37.5 %, z=9)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: MNE
+  periodo: '1992'
+  resolucion: pendiente
+  nota: 'Montenegro: 1.032e+04 → 7,892 (-23.5 %, z=-8)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: MNE
+  periodo: '1993'
+  resolucion: pendiente
+  nota: 'Montenegro: 7,892 → 5,009 (-36.5 %, z=-12)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: MRT
+  periodo: '1964'
+  resolucion: pendiente
+  nota: 'Mauritania: 2,686 → 4,136 (+54.0 %, z=9)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: MSR
+  periodo: '1996'
+  resolucion: pendiente
+  nota: 'Montserrat: 158.6 → 117 (-26.2 %, z=-8)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: MSR
+  periodo: '1997'
+  resolucion: pendiente
+  nota: 'Montserrat: 117 → 91.13 (-22.1 %, z=-7)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: NIC
+  periodo: '1979'
+  resolucion: pendiente
+  nota: 'Nicaragua: 2.565e+04 → 1.886e+04 (-26.5 %, z=-11)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: PAN
+  periodo: '2020'
+  resolucion: pendiente
+  nota: 'Panamá: 1.429e+05 → 1.176e+05 (-17.7 %, z=-7)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: RWA
+  periodo: '1994'
+  resolucion: pendiente
+  nota: 'Ruanda: 6,336 → 3,243 (-48.8 %, z=-15)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: SLE
+  periodo: '1996'
+  resolucion: pendiente
+  nota: 'Sierra Leona: 6,551 → 4,927 (-24.8 %, z=-7)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: SOM
+  periodo: '1994'
+  resolucion: pendiente
+  nota: 'Somalia: 4,944 → 4,062 (-17.8 %, z=-6)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: SRB
+  periodo: '1992'
+  resolucion: pendiente
+  nota: 'Serbia: 1.138e+05 → 8.18e+04 (-28.1 %, z=-10)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: SRB
+  periodo: '1993'
+  resolucion: pendiente
+  nota: 'Serbia: 8.18e+04 → 5.691e+04 (-30.4 %, z=-10)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: SSD
+  periodo: '2012'
+  resolucion: pendiente
+  nota: 'Sudán del Sur: 1.258e+04 → 6,125 (-51.3 %, z=-10)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: SWZ
+  periodo: '1975'
+  resolucion: pendiente
+  nota: 'Esuatini: 1,486 → 1,979 (+33.1 %, z=11)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: SYR
+  periodo: '2012'
+  resolucion: pendiente
+  nota: 'Siria: 3.717e+05 → 2.738e+05 (-26.3 %, z=-6)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: SYR
+  periodo: '2013'
+  resolucion: pendiente
+  nota: 'Siria: 2.738e+05 → 2.018e+05 (-26.3 %, z=-6)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: TCA
+  periodo: '2009'
+  resolucion: pendiente
+  nota: 'Islas Turcas y Caicos: 610 → 490.8 (-19.6 %, z=-21)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: TCA
+  periodo: '2020'
+  resolucion: pendiente
+  nota: 'Islas Turcas y Caicos: 718 → 525.7 (-26.8 %, z=-27)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: TGO
+  periodo: '1993'
+  resolucion: pendiente
+  nota: 'Togo: 6,735 → 5,636 (-16.3 %, z=-9)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: THA
+  periodo: '1970'
+  resolucion: pendiente
+  nota: 'Tailandia: 8.281e+04 → 1.143e+05 (+38.1 %, z=7)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: TJK
+  periodo: '1992'
+  resolucion: pendiente
+  nota: 'Tayikistán: 2.482e+04 → 1.763e+04 (-29.0 %, z=-19)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: TJK
+  periodo: '1993'
+  resolucion: pendiente
+  nota: 'Tayikistán: 1.763e+04 → 1.473e+04 (-16.4 %, z=-11)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: TJK
+  periodo: '1994'
+  resolucion: pendiente
+  nota: 'Tayikistán: 1.473e+04 → 1.16e+04 (-21.3 %, z=-14)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: TJK
+  periodo: '1996'
+  resolucion: pendiente
+  nota: 'Tayikistán: 1.016e+04 → 8,455 (-16.8 %, z=-11)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: TUN
+  periodo: '1970'
+  resolucion: pendiente
+  nota: 'Tunez: 1.357e+04 → 1.769e+04 (+30.3 %, z=8)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: VCT
+  periodo: '1972'
+  resolucion: pendiente
+  nota: 'San Vicente y las Granadinas: 343.8 → 432.6 (+25.8 %, z=8)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: VEN
+  periodo: '2019'
+  resolucion: pendiente
+  nota: 'Venezuela: 9,239 → 6,679 (-27.7 %, z=-6)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: VEN
+  periodo: '2020'
+  resolucion: pendiente
+  nota: 'Venezuela: 6,679 → 4,676 (-30.0 %, z=-7)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: YEM
+  periodo: '2015'
+  resolucion: pendiente
+  nota: 'Yemen: 7.208e+04 → 4.609e+04 (-36.1 %, z=-13)'
+  revisado_por: ''
+  fecha: 2026-12-31
+- serie: pwt:rgdpna
+  geo: ZWE
+  periodo: '2009'
+  resolucion: pendiente
+  nota: 'Zimbabue: 1.585e+04 → 2.529e+04 (+59.5 %, z=7)'
+  revisado_por: ''
+  fecha: 2026-12-31

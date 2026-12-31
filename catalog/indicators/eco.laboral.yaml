@@ -1,0 +1,33 @@
+- id: eco.laboral.ocupacion.tasa_oit
+  nombre: Tasa de ocupación (estimación modelada de la OIT)
+  concepto: eco.laboral.ocupacion
+  definicion: >
+    Personas ocupadas como porcentaje de la población de 15 años y más. Cuenta como ocupada a quien trabajó al
+    menos una hora en la semana de referencia, con o sin contrato.
+  unidad: "% de la población de 15 años y más"
+  facetas: {tipo_medicion: estimacion_modelada, cadena: resultado, ritmo: estructural, direccion_normativa: en_disputa, cobertura: [mundo]}
+  series: [wb_wdi:SL.EMP.TOTL.SP.ZS]
+  rangos_validos: {min: 0, max: 100}
+  atipicos: {z: 6.0, cambio_minimo: 0.12, piso: 5.0}
+  notas_interpretacion: >
+    Es un modelo de la OIT que completa años y países sin encuesta comparable. Una tasa alta no siempre es
+    favorable: en países de ingreso bajo suele reflejar que casi nadie puede permitirse estar sin trabajo.
+    No distingue empleo formal de informal ni horas trabajadas.
+  preguntas: [D1]
+  fecha_alta: 2026-12-31
+
+- id: eco.laboral.ocupacion.personas_pwt
+  nombre: Personas ocupadas (Penn World Table)
+  concepto: eco.laboral.ocupacion
+  definicion: >
+    Personas que trabajan en la economía en promedio durante el año, asalariadas o no, con o sin contrato.
+  unidad: millones de personas
+  facetas: {tipo_medicion: estimacion_modelada, cadena: resultado, ritmo: estructural, direccion_normativa: neutral, cobertura: [mundo]}
+  series: [pwt:emp]
+  rangos_validos: {min: 0, max: 2000}
+  atipicos: {z: 8.0, cambio_minimo: 0.20}
+  notas_interpretacion: >
+    Combina estimaciones de la CEPAL, la OIT y otras bases según el país y el año. En México, antes de los
+    noventa se apoya en censos cada diez años; el de 1980 se ha criticado por contar trabajadores de más.
+  preguntas: [D1]
+  fecha_alta: 2026-12-31

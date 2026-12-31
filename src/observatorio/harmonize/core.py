@@ -52,6 +52,7 @@ STATUS_MAP: dict[str, dict[str, str]] = {
     "inegi_enr": {"": "A", "P": "P"},  # P = nacimientos recientes que aún se siguen registrando
     "onu_wpp_ind": {"E": "E", "F": "F"},  # E = estimación de la ONU; F = proyección (variante media)
     "vdem": {"": "A"},
+    "pwt": {"": "A"},
     "banxico_remesas": {"": "A"},
     "banxico_fiscal": {"": "A"},
     "banxico_comercio": {"": "A"},

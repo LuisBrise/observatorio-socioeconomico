@@ -1,6 +1,6 @@
 ---
 title: "México en el largo plazo"
-subtitle: "¿Cómo ha cambiado México desde 1990 y cómo ha cambiado su posición respecto a América Latina y a otras economías?"
+subtitle: "¿Cómo ha cambiado México en las últimas décadas y cómo ha cambiado su posición respecto a América Latina y a otras economías?"
 ---
 
 ::: {.callout-note appearance="minimal"}
@@ -17,6 +17,10 @@ tokens = themeTokens(Generators)
 // OJS exige rutas literales en FileAttachment: una celda por archivo.
 alc = FileAttachment("../../data/d1/ingreso-pc-alc/data.json").json()
 alcProv = FileAttachment("../../data/d1/ingreso-pc-alc/provenance.json").json()
+cre = FileAttachment("../../data/d1/crecimiento-mex/data.json").json().catch(() => null)
+creProv = FileAttachment("../../data/d1/crecimiento-mex/provenance.json").json().catch(() => null)
+pos = FileAttachment("../../data/d1/posicion-alc/data.json").json().catch(() => null)
+posProv = FileAttachment("../../data/d1/posicion-alc/provenance.json").json().catch(() => null)
 rel = FileAttachment("../../data/d1/ingreso-relativo-contraste/data.json").json()
 relProv = FileAttachment("../../data/d1/ingreso-relativo-contraste/provenance.json").json()
 dep = FileAttachment("../../data/d1/dependencia-mex/data.json").json()
@@ -68,6 +72,29 @@ html`<div class="obs-chart">
   ${charts.multiplesReferencia(rel, { tokens, width, unidad: "% de EE.UU." })}
   ${charts.procedencia(relProv, { csv: [["datos (CSV)", "../../data/d1/ingreso-relativo-contraste/relativo.csv"]] })}
   ${charts.advertencias(relProv)}
+</div>`
+```
+
+## ¿De dónde viene el crecimiento de cada década?
+
+[ANÁLISIS]{.obs-tag} El PIB por persona sube si cada ocupado produce más, si una proporción mayor de adultos trabaja o si
+hay más adultos por cada menor de 15 años. Las tres partes suman el total. Es una cuenta que **reparte** el crecimiento; no
+dice qué lo causó.
+
+```{ojs}
+//| echo: false
+cre === null ? html`` : charts.fraseCrecimiento(cre)
+```
+
+```{ojs}
+//| echo: false
+cre === null ? html`<p class="obs-sub">Datos pendientes de publicación.</p>` : html`<div class="obs-chart">
+  <h3>Crecimiento del PIB por persona de México y sus tres partes</h3>
+  <p class="obs-sub">Puntos porcentuales al año en cada periodo · misma escala en las cuatro columnas</p>
+  ${charts.panelesCrecimiento(cre, { tokens, width })}
+  ${charts.procedencia(creProv, { csv: [["por periodo (CSV)", "../../data/d1/crecimiento-mex/partes.csv"],
+                                         ["segunda fuente (CSV)", "../../data/d1/crecimiento-mex/contraste.csv"]] })}
+  ${charts.advertencias(creProv)}
 </div>`
 ```
 
@@ -177,6 +204,37 @@ html`<div class="obs-chart">
   ${charts.advertencias(t10alcProv)}
 </div>`
 ```
+
+## ¿En qué cambió la posición de México en la región?
+
+[ANÁLISIS]{.obs-tag} Cada fila dice a qué porcentaje de los demás países de América Latina y el Caribe **supera** México,
+en 2000 y en el último dato. Superar significa tener un valor más alto, no uno mejor: en homicidios, subir es tener más
+homicidios que más países.
+
+```{ojs}
+//| echo: false
+pos === null ? html`` : charts.frasePosicion(pos)
+```
+
+```{ojs}
+//| echo: false
+pos === null ? html`<p class="obs-sub">Datos pendientes de publicación.</p>` : html`<div class="obs-chart">
+  <h3>Países de la región con un valor menor que el de México</h3>
+  <p class="obs-sub">% de los demás países con dato en ambos años</p>
+  ${charts.posicionRegional(pos, { tokens, width })}
+  ${charts.procedencia(posProv, { csv: [["posiciones (CSV)", "../../data/d1/posicion-alc/posiciones.csv"],
+                                         ["países (CSV)", "../../data/d1/posicion-alc/paises.csv"]] })}
+  ${charts.advertencias(posProv)}
+</div>`
+```
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## ¿Cuándo es firme un cambio?
+
+Cuando va en la misma dirección en todas estas pruebas: con cualquier año inicial de 1998 a 2002, con cualquiera de los
+tres últimos años de México y también si solo se compara con países de más de 10 millones de habitantes. Si alguna
+prueba cambia el sentido, la gráfica lo muestra en gris y no se saca una conclusión.
+:::
 
 ## Advertencias generales
 

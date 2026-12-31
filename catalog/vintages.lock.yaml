@@ -115,6 +115,12 @@ datasets:
     retrieved_at: '2026-10-06T23:37:28Z'
     source_declared_version: null
     validation_status: ok
+  pwt:
+    vintage: 2026-12-31T143116Z
+    content_sha256: 0e406c9e4a6f6eeee757814a0afae892d3d2946fe998b414dc27859c7f64f31b
+    retrieved_at: '2026-12-31T14:31:16Z'
+    source_declared_version: 2.0 (2025-10-10)
+    validation_status: advertencia
   rnpdno:
     vintage: 2026-12-30T010951Z
     content_sha256: c4fa842b79017931d691a87588a0a94d13200fede9dee7b64c021015f76ae84d
@@ -146,11 +152,11 @@ datasets:
     source_declared_version: null
     validation_status: ok
   wb_wdi:
-    vintage: 2026-12-21T190729Z
-    content_sha256: 3baa8d9d2d958a6ae944cca8d1c85d3c7d82c96ab859313a92696d42bd038863
-    retrieved_at: '2026-12-21T19:07:29Z'
+    vintage: 2026-12-31T140540Z
+    content_sha256: f7b65fa9129b5e770ea6e9f32222d4caf69ac385dcc8e621d232e33ddcc00dd1
+    retrieved_at: '2026-12-31T14:05:40Z'
     source_declared_version: '2026-12-16'
-    validation_status: advertencia
+    validation_status: ok
   wid:
     vintage: 2026-12-07T225940Z
     content_sha256: f6ce3cdccc018d9edc31a182fe40b68c3b468caf0c72ea36b501e079a9acce79

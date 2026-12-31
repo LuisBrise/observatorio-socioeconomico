@@ -28,7 +28,8 @@ def test_end_to_end_builds_charts_with_provenance(env):
     assert {"MEX", "G.wb_wdi.LCN"} <= set(obs["geo_id"].unique())
 
     charts = d1.build(paths, cat)
-    assert charts == ["d1/ingreso-pc-alc", "d1/ingreso-relativo-contraste", "d1/dependencia-mex"]
+    assert charts == ["d1/ingreso-pc-alc", "d1/ingreso-relativo-contraste", "d1/dependencia-mex",
+                      "d1/posicion-alc"]
     prov = json.loads((paths.site_data / "d1/ingreso-pc-alc/provenance.json").read_text())
     s = prov["series"][0]
     assert s["vintage"] == pr.vintage and len(s["raw_content_sha256"]) == 64
@@ -108,7 +109,8 @@ def test_outlier_is_flagged_not_removed(env):
     assert out and any(d["geo_id"] == "CHL" for d in out[0]["details"])
     obs = pl.read_parquet(next(paths2.processed.rglob(f"vintage={pr2.vintage}/part-0.parquet")))
     # Una observación por cada serie de WDI del catálogo: el atípico se conserva.
-    assert obs.filter((pl.col("geo_id") == "CHL") & (pl.col("period") == "2010")).height == 5
+    chile = obs.filter((pl.col("geo_id") == "CHL") & (pl.col("period") == "2010"))
+    assert chile.height == len(cat.datasets["wb_wdi"].series)
 
 
 def test_group_rule_resolves_from_data(env):

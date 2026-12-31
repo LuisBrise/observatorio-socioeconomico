@@ -52,10 +52,10 @@ respecto a América Latina y a otras economías comparables?
 |---|---|---|---|---|
 | 1.1 | Ingreso per cápita relativo | **Serie anotada**: México resaltado; países de ALC en gris tenue; banda de rango intercuartil regional; crisis anotadas (1982, 1994–95, 2008–09, 2020) | Dónde está la línea de México respecto a la banda regional, y cómo cambia esa posición | PPA 2021, dólares constantes; composición de ALC; cobertura |
 | 1.2 | Convergencia con EE.UU. | **Línea** del PIB per cápita de México como % del de EE.UU. (y de pares seleccionados) | Si la distancia se cierra, se abre o se mantiene | Mismo deflactor y PPA; Maddison para antes de 1990 |
-| 1.3 | Fuentes del crecimiento | **Cascada** por década: productividad laboral, tasa de empleo, proporción en edad de trabajar | Qué componente domina en cada década | Es una identidad contable, no una explicación causal |
+| 1.3 | Fuentes del crecimiento (implementado como barras por periodo y componente; ver D-041) | **Cascada** por década: productividad laboral, tasa de empleo, proporción en edad de trabajar | Qué componente domina en cada década | Es una identidad contable, no una explicación causal |
 | 1.4 | Transición demográfica | **Pirámides en *small multiples*** (1980, 2000, 2024, 2050) + **razón de dependencia con abanico** de proyección | El cambio de forma de la pirámide; dónde termina el bono demográfico y con qué incertidumbre | Las proyecciones son de la ONU (WPP 2024), con intervalos del 80 % y el 95 % |
 | 1.5 | Bienestar y desigualdad | **Dispersión conectada**: Gini vs PIB per cápita para países de ALC (trayectorias 2000–hoy), México resaltado | La dirección de la trayectoria de México respecto a las demás | Encuestas de ingreso vs consumo; comparación con WID en una nota |
-| 1.6 | Posición relativa | **Gráfica de pendiente** 2000 → último dato del percentil de México en ALC para 8–10 indicadores | Qué líneas suben y cuáles bajan | Mismos indicadores, mismas fuentes y misma regla de ventana |
+| 1.6 | Posición relativa (implementado con una fila por indicador; ver D-042) | **Gráfica de pendiente** 2000 → último dato del percentil de México en ALC para 8–10 indicadores | Qué líneas suben y cuáles bajan | Mismos indicadores, mismas fuentes y misma regla de ventana |
 
 **Advertencias anticipadas:** revisiones de PPA; incertidumbre del Maddison para los años
 antiguos; la descomposición contable no identifica causas; pobreza con definiciones distintas.

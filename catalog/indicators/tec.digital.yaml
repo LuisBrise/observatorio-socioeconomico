@@ -1,0 +1,14 @@
+- id: tec.digital.acceso.usuarios_internet
+  nombre: Personas que usan internet
+  concepto: tec.digital.acceso
+  definicion: Personas que usaron internet en los últimos tres meses, desde cualquier lugar, como porcentaje de la población.
+  unidad: "% de la población"
+  facetas: {tipo_medicion: encuesta, cadena: resultado, ritmo: estructural, direccion_normativa: mas_es_mejor, cobertura: [mundo]}
+  series: [wb_wdi:IT.NET.USER.ZS]
+  rangos_validos: {min: 0, max: 100}
+  atipicos: {z: 8.0, cambio_minimo: 0.5, piso: 10.0}
+  notas_interpretacion: >
+    La Unión Internacional de Telecomunicaciones usa encuestas de cada país y estima los años sin encuesta. No
+    mide la calidad ni la velocidad de la conexión.
+  preguntas: [D1]
+  fecha_alta: 2026-12-31

@@ -3,10 +3,10 @@
 Sistema reproducible para analizar la evolución política, económica y social de
 **México**, **América Latina y el Caribe** y **el mundo**: pasado, presente y escenarios futuros.
 
-> **Estado:** pipeline completo con datos reales de seis fuentes (Banco Mundial WDI y PIP, FMI WEO,
+> **Estado:** pipeline completo con datos reales de doce fuentes (Banco Mundial WDI y PIP, FMI WEO, Penn World Table,
 > proyecciones probabilísticas de ONU WPP 2024, medición oficial de pobreza y defunciones por homicidio de INEGI, CEPAL, WID, SESNSP y el registro de personas desaparecidas), validación, revisión de atípicos, comparación entre
-> fuentes y dashboard D1 en Quarto (ingreso, contraste internacional, transición demográfica, pobreza
-> y desigualdad) primera versión de D2 (Pulso de México: mapa de percentiles, lista de cambios inusuales, precios, política monetaria, tipo de cambio, remesas, actividad, empleo, comercio exterior, finanzas públicas, seguridad, percepción, política e instituciones, y demografía), primera parte de D3 (democracia e instituciones en ALC, con V-Dem y su incertidumbre) y primera parte de D4 (homicidios en México, ALC y regiones del mundo; INEGI vs SESNSP; mujeres asesinadas y feminicidio;
+> fuentes y dashboard D1 en Quarto (ingreso, contraste internacional, fuentes del crecimiento, transición demográfica, pobreza,
+> desigualdad y posición de México en la región), primera versión de D2 (Pulso de México: mapa de percentiles, lista de cambios inusuales, precios, política monetaria, tipo de cambio, remesas, actividad, empleo, comercio exterior, finanzas públicas, seguridad, percepción, política e instituciones, y demografía), primera parte de D3 (democracia e instituciones en ALC, con V-Dem y su incertidumbre) y primera parte de D4 (homicidios en México, ALC y regiones del mundo; INEGI vs SESNSP; mujeres asesinadas y feminicidio;
 > personas desaparecidas).
 > Sitio: se publica con GitHub Actions en https://luisbrise.github.io/observatorio-socioeconomico/
 > (ver [guía](docs/guias/publicar-sitio.md)).

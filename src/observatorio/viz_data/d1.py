@@ -9,6 +9,7 @@ from observatorio.paths import Paths
 from observatorio.pipeline import indicator_values, load_current
 from observatorio.transform import LineageStep, get_transform
 from observatorio.transform.groups import resolve_group
+from observatorio.viz_data import d1_crecimiento, d1_posicion
 from observatorio.viz_data.common import ChartSpec, write_chart
 
 PIB_PC = "eco.actividad.ingreso_pc.pib_pc_ppa"
@@ -149,6 +150,8 @@ def build(paths: Paths, catalog: Catalog) -> list[str]:
                 extra={"foco": FOCO, "minimo": minimo})
     built.append(spec3.chart_id)
     built += _bienestar(paths, catalog, obs, alc)
+    built += d1_crecimiento.build(paths, catalog, obs)
+    built += d1_posicion.build(paths, catalog, obs, alc, grandes)
     return built
 
 

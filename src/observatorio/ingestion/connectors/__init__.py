@@ -6,6 +6,7 @@ from observatorio.ingestion.base import Connector
 from observatorio.ingestion.connectors.archivos import FileDownload
 from observatorio.ingestion.connectors.banxico_sie import BanxicoSIE
 from observatorio.ingestion.connectors.cepal import CEPALSTAT
+from observatorio.ingestion.connectors.dataverse import Dataverse
 from observatorio.ingestion.connectors.fmi_weo import IMFWEO
 from observatorio.ingestion.connectors.inegi_bie import INEGIBIE
 from observatorio.ingestion.connectors.inegi_tabulados import INEGITabulados
@@ -31,6 +32,7 @@ CONNECTORS: dict[str, type] = {
     SESNSP.name: SESNSP,
     SHCP.name: SHCP,
     VDem.name: VDem,
+    Dataverse.name: Dataverse,
 }
 
 

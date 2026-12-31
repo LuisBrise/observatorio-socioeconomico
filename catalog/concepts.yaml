@@ -13,6 +13,7 @@
       conceptos:
         - {id: dem.mortalidad.longevidad, nombre: Longevidad}
         - {id: dem.mortalidad.defunciones, nombre: Defunciones}
+        - {id: dem.mortalidad.infancia, nombre: Mortalidad en la infancia}
     - id: dem.fecundidad
       nombre: Fecundidad
       conceptos:
@@ -39,6 +40,7 @@
       nombre: Mercado laboral
       conceptos:
         - {id: eco.laboral.desocupacion, nombre: Desocupación}
+        - {id: eco.laboral.ocupacion, nombre: Ocupación}
     - id: eco.fiscal
       nombre: Finanzas públicas
       conceptos:
@@ -74,7 +76,10 @@
         - {id: bie.desigualdad.ingreso, nombre: Desigualdad del ingreso}
     - {id: bie.ingreso_hogares, nombre: Ingreso de los hogares}
     - {id: bie.salud, nombre: Salud}
-    - {id: bie.educacion, nombre: Educación}
+    - id: bie.educacion
+      nombre: Educación
+      conceptos:
+        - {id: bie.educacion.terminacion, nombre: Terminación escolar}
     - {id: bie.vivienda, nombre: Vivienda y servicios}
     - {id: bie.proteccion, nombre: Protección social}
     - {id: bie.movilidad, nombre: Movilidad social}
@@ -142,7 +147,10 @@
   subdimensiones:
     - {id: tec.id, nombre: Investigación y desarrollo}
     - {id: tec.innovacion, nombre: Innovación}
-    - {id: tec.digital, nombre: Digitalización}
+    - id: tec.digital
+      nombre: Digitalización
+      conceptos:
+        - {id: tec.digital.acceso, nombre: Acceso y uso de internet}
     - {id: tec.ia, nombre: Inteligencia artificial}
 - id: int
   nombre: Inserción internacional y geopolítica

@@ -75,6 +75,7 @@ Agrupadas por el dashboard que alimentan (ver [09 · Dashboards](09-dashboards-i
 | Fuente | Qué aporta | Acceso | Frecuencia | Limitaciones a tener en cuenta |
 |---|---|---|---|---|
 | **Banco Mundial · WDI** | Base comparativa: PIB, población, salud, educación, empleo | API v2 / descarga masiva | Varias veces al año | Compilación; huecos; PPA revisadas en 2024 (ICP 2021). |
+| **Penn World Table 11.0 (octubre de 2025)** · incorporada | PIB real y personas ocupadas de 185 economías desde 1950 | Excel en dataverse.nl | Cada varios años | Compiladora: en México el empleo viene de la CEPAL (hasta 2003) y de la OIT (desde 2019). Antes de los noventa se apoya en censos cada diez años. |
 | **Banco Mundial · PIP** | Pobreza y desigualdad comparables entre países | API | Varias veces al año | Mezcla encuestas de ingreso y de consumo; nuevas líneas desde junio de 2025 (US$3.00 / 4.20 / 8.30, PPA 2021). |
 | **FMI · World Economic Outlook** | Macroeconomía + **pronósticos** (abril y octubre) | Nuevo portal SDMX (`api.imf.org`); la API heredada se retiró en noviembre de 2025 | Semestral | Archivar cada edición para evaluar pronósticos; las cifras de los años recientes son estimaciones. |
 | **ONU · World Population Prospects 2024** | Población, estructura por edad, fecundidad, mortalidad, **proyecciones probabilísticas** (intervalos del 80 % y del 95 %) | Descarga masiva CSV | Cada ~2 años | Estimaciones modeladas; pueden diferir de CONAPO e INEGI. |
@@ -131,6 +132,7 @@ Agrupadas por el dashboard que alimentan (ver [09 · Dashboards](09-dashboards-i
 | **IHME (GBD)** | Licencia no comercial; registro. | Usar si la licencia es compatible con el sitio. |
 | **International IDEA (GSoD)** | Sin licencia propia para la base; sus términos generales limitan copiar y distribuir. | Citar cifras puntuales con su enlace (`catalog/citas/`); la base completa requiere autorización. |
 | **Freedom House** | Uso no comercial con cita; la base se entrega por solicitud. | Citar cifras puntuales con su enlace; la base completa requiere hacer la solicitud. |
+| **Penn World Table** | CC BY 4.0. | Citar Feenstra, Inklaar y Timmer (2015), *American Economic Review* 105(10), 3150-3182. |
 | **V-Dem** | CC BY-SA 4.0. | Los datos y gráficas derivados se publican con la misma licencia. |
 | **EIU Democracy Index** | Derechos de autor. | Citar resultados publicados; no redistribuir la base. |
 | **UN Comtrade** | Clave de API y cuotas. | Descargas incrementales; caché. |

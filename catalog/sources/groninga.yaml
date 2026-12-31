@@ -1,0 +1,15 @@
+id: groninga
+nombre: Centro de Crecimiento y Desarrollo de Groninga (GGDC)
+tipo: centro_de_investigacion
+url: https://www.rug.nl/ggdc/
+evaluacion:
+  mandato: Centro de investigación de la Universidad de Groninga (Países Bajos) dedicado al crecimiento económico
+    comparado; publica la Penn World Table junto con la Universidad de California en Davis.
+  metodologia: Reúne cuentas nacionales oficiales, encuestas de precios del ICP, empleo y capital de muchas fuentes,
+    y publica cómo se combinan, los programas de cálculo y de dónde sale cada dato.
+  revisiones: Una versión nueva cada varios años; cada una recalcula toda la historia y se conserva la anterior.
+  continuidad: Series anuales desde 1950 para 185 economías; la versión 11.0 es de octubre de 2025.
+  independencia: Académica; la versión 11.0 tuvo financiamiento de un organismo público del Reino Unido.
+  primaria_o_compiladora: Compiladora. El empleo procede de la CEPAL, la OIT y otras bases, así que no es una
+    medición independiente de ellas.
+fecha_alta: '2026-12-31'

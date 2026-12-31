@@ -261,3 +261,74 @@ def percentil_historico(values: pl.DataFrame, desde: str, trimestral: bool = Fal
 def tasa_a_porcentaje(values: pl.DataFrame, por: float = 100_000) -> pl.DataFrame:
     """Tasa por cada `por` habitantes → de cada 100 habitantes."""
     return values.with_columns(pl.col("value") * 100 / por)
+
+
+def dato_cercano(values: pl.DataFrame, anio: int, tolerancia: int) -> dict[str, tuple[str, float]]:
+    """Por geografía anual, el dato más cercano a `anio` dentro de ±`tolerancia` (en empate, el anterior)."""
+    v = (values.with_columns(pl.col("period").cast(pl.Int32).alias("_y"))
+         .with_columns((pl.col("_y") - anio).abs().alias("_d")).filter(pl.col("_d") <= tolerancia)
+         .sort("geo_id", "_d", "_y").group_by("geo_id", maintain_order=True).first())
+    return {g: (p, x) for g, p, x in v.select("geo_id", "period", "value").iter_rows()}
+
+
+@transform("posicion_grupo", 1)
+def posicion_grupo(values: pl.DataFrame, miembros: list[str], foco: str, inicio: int, fin: int,
+                   tolerancia: int = 2) -> dict | None:
+    """Posición de `foco` en un grupo en dos años: % de los demás con un valor menor (empates, la mitad).
+
+    Solo cuentan los países con dato en ambos años, para que la posición no cambie porque entren o salgan
+    países. No dice si un valor alto es favorable.
+    """
+    v = values.filter(pl.col("geo_id").is_in(miembros))
+    a, b = dato_cercano(v, inicio, tolerancia), dato_cercano(v, fin, tolerancia)
+    if foco not in a or foco not in b:
+        return None
+    paises = sorted(set(a) & set(b))
+    otros = [g for g in paises if g != foco]
+    if not otros:
+        return None
+
+    def lugar(datos: dict[str, tuple[str, float]]) -> dict:
+        x = datos[foco][1]
+        menores = sum(datos[g][1] < x for g in otros)
+        iguales = sum(datos[g][1] == x for g in otros)
+        valores = sorted(datos[g][1] for g in paises)
+        k = len(valores)
+        return {"periodo": datos[foco][0], "valor": x, "menores": menores, "iguales": iguales,
+                "posicion": (menores + iguales / 2) / len(otros) * 100,
+                "mediana": (valores[(k - 1) // 2] + valores[k // 2]) / 2}
+
+    return {"inicio": lugar(a), "fin": lugar(b), "otros": len(otros),
+            "paises": [{"geo_id": g, "periodo_inicio": a[g][0], "valor_inicio": a[g][1],
+                        "periodo_fin": b[g][0], "valor_fin": b[g][1]} for g in paises]}
+
+
+@transform("descomposicion_ingreso", 1)
+def descomposicion_ingreso(pib: pl.DataFrame, ocupados: pl.DataFrame, poblacion: pl.DataFrame,
+                           menores_15: pl.DataFrame, tramos: list[tuple[int, int]]) -> pl.DataFrame:
+    """Reparte el crecimiento anual del PIB por persona de una geografía entre tres partes que suman el total.
+
+    PIB/población = PIB/ocupados × ocupados/población de 15+ × población de 15+/población. Los cambios son
+    diferencias de logaritmos × 100 entre años (casi iguales a % anual), para que la suma sea exacta.
+    `menores_15` es el porcentaje de la población de 0 a 14 años. Es una identidad: reparte, no explica.
+    """
+    d = pib.select("period", pl.col("value").alias("y"))
+    for nombre, serie in (("e", ocupados), ("n", poblacion), ("j", menores_15)):
+        d = d.join(serie.select("period", pl.col("value").alias(nombre)), on="period", how="inner")
+    if d["period"].is_duplicated().any():
+        raise ValueError("descomposicion_ingreso: se espera una sola geografía")
+    adultos = pl.col("n") * (1 - pl.col("j") / 100)
+    logs = {int(p): v for p, *v in d.select(
+        "period", (pl.col("y") / pl.col("n")).log().alias("total"),
+        (pl.col("y") / pl.col("e")).log().alias("productividad"),
+        (pl.col("e") / adultos).log().alias("ocupacion"),
+        (adultos / pl.col("n")).log().alias("edad")).iter_rows()}
+    filas = []
+    for a, b in tramos:
+        if a in logs and b in logs:
+            c = [(z - x) / (b - a) * 100 for x, z in zip(logs[a], logs[b], strict=True)]
+            filas.append({"desde": a, "hasta": b, "total": c[0], "productividad": c[1], "ocupacion": c[2],
+                          "edad": c[3]})
+    return pl.DataFrame(filas, schema={"desde": pl.Int64, "hasta": pl.Int64, "total": pl.Float64,
+                                       "productividad": pl.Float64, "ocupacion": pl.Float64,
+                                       "edad": pl.Float64})

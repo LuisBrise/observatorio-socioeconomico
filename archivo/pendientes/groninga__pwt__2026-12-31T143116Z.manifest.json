@@ -1,0 +1,37 @@
+{
+  "source_id": "groninga",
+  "dataset_id": "pwt",
+  "vintage": "2026-12-31T143116Z",
+  "retrieved_at": "2026-12-31T14:31:16Z",
+  "content_sha256": "0e406c9e4a6f6eeee757814a0afae892d3d2946fe998b414dc27859c7f64f31b",
+  "files": [
+    {
+      "name": "ficha.json",
+      "sha256": "5572393775fa8f534cbe147c3c6305f70fd156aa7dec9e232c6804b0bdb8018e",
+      "bytes": 13461,
+      "url": "https://dataverse.nl/api/datasets/:persistentId/?persistentId=doi:10.34894/FABVLR",
+      "params": {},
+      "content_type": "application/json"
+    },
+    {
+      "name": "pwt110.xlsx",
+      "sha256": "7b337e94f39dfe304bc459e433f8ce0624496c812707ae0c924888f5142b3ab3",
+      "bytes": 5839841,
+      "url": "https://dataverse.nl/api/access/datafile/554105",
+      "params": {},
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    }
+  ],
+  "source_declared_version": "2.0 (2025-10-10)",
+  "license": {
+    "nombre": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "redistribucion": "permitida_con_atribucion"
+  },
+  "connector": {
+    "name": "dataverse",
+    "version": "0.1.0",
+    "git_sha": "9476af1b658611031297dc754c7e21c493aaa1b5"
+  },
+  "previous_vintage": null
+}

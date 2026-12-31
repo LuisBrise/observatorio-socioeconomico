@@ -41,7 +41,18 @@ def synthetic_value(code: str, geo: str, year: int) -> float | None:
         return 65 + (seed % 10) + 0.2 * t
     if code == "VC.IHR.PSRC.P5":
         return 5 + (seed % 20) + 0.1 * t
-    # PIB per cápita
+    if code == "SP.POP.0014.TO.ZS":
+        return 38 - 0.4 * t + (seed % 5)
+    if code == "SL.EMP.TOTL.SP.ZS":
+        return 55 + (seed % 8) + 0.1 * t
+    if code == "SH.DYN.MORT":
+        return (30 + seed % 20) * 0.97 ** t
+    if code == "SE.SEC.CMPT.LO.ZS":
+        return 40 + (seed % 15) + 1.0 * t
+    if code == "IT.NET.USER.ZS":
+        return min(95.0, 2.0 * t + (seed % 5))
+    if code != "NY.GDP.PCAP.PP.KD":  # PIB per cápita
+        raise ValueError(f"falta un valor sintético para {code}")
     if geo == "VEN" and year >= 2015:
         return None  # hueco realista
     return (8000 + 300 * (seed % 40)) * (1.015 ** t) * (1 + 0.02 * math.sin(t + seed))

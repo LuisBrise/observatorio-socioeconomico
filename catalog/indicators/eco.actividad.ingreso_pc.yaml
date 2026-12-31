@@ -44,3 +44,20 @@
     Estados Unidos: el indicador es relativo.
   preguntas: [D1]
   fecha_alta: 2026-10-03
+
+- id: eco.actividad.pib.real_pwt
+  nombre: PIB real a precios nacionales constantes (Penn World Table)
+  concepto: eco.actividad.pib
+  definicion: >
+    Producto interno bruto a precios constantes de cada país, expresado en dólares de 2021. Su crecimiento es el de
+    las cuentas nacionales oficiales.
+  unidad: millones de dólares de 2021
+  facetas: {tipo_medicion: cuentas_nacionales, cadena: resultado, ritmo: estructural, direccion_normativa: neutral, cobertura: [mundo]}
+  series: [pwt:rgdpna]
+  rangos_validos: {min: 0, max: 200000000}
+  atipicos: {z: 6.0, cambio_minimo: 0.20}
+  notas_interpretacion: >
+    Sirve para comparar el crecimiento de un país en el tiempo. Para comparar niveles entre países se usan
+    las medidas en paridad de poder adquisitivo.
+  preguntas: [D1]
+  fecha_alta: 2026-12-31

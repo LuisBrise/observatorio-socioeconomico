@@ -1,0 +1,49 @@
+id: pwt
+nombre: Penn World Table (versión 11.0)
+fuente: groninga
+conector: dataverse
+url: https://www.rug.nl/ggdc/productivity/pwt/
+acceso:
+  metodo: descarga_masiva
+  endpoint: https://dataverse.nl/api/datasets/:persistentId/?persistentId=doi:10.34894/FABVLR
+  credenciales: ninguna
+  formato: Excel
+licencia:
+  nombre: CC BY 4.0
+  url: https://creativecommons.org/licenses/by/4.0/
+  redistribucion: permitida_con_atribucion
+cobertura:
+  geografica: 185 economías
+  temporal: 1950–2023 (varía por país)
+  poblacion: Economía total
+frecuencia: anual
+rezago_tipico_dias: 730
+calendario: Una versión nueva cada varios años, sin fecha fija y con otra dirección. No se consulta cada semana.
+metodologia: https://www.rug.nl/ggdc/productivity/pwt/pwt-documentation
+revisiones: >
+  Cada versión recalcula toda la historia. No se deben mezclar valores de versiones distintas.
+limitaciones: >
+  El empleo combina fuentes que cambian según el país y el año. En México, el total de 1950 a 2003 procede de
+  estimaciones de la CEPAL basadas en censos y encuestas espaciados: los años intermedios son interpolaciones. Desde
+  2019 procede de la OIT. Las horas trabajadas en México antes de 1990 casi no tienen medición propia.
+rupturas_conocidas:
+  - serie: pwt:emp
+    fecha: "2019"
+    descripcion: >
+      En México, la fuente del empleo pasa en 2019 de la base de transformación económica (ETD) a la OIT.
+archivos:
+  - https://dataverse.nl/api/access/datafile/554105
+series:
+  - codigo: rgdpna
+    indicador: eco.actividad.pib.real_pwt
+    unidad: millones de dólares de 2021
+    origen: groninga_cuentas_nacionales
+  - codigo: emp
+    indicador: eco.laboral.ocupacion.personas_pwt
+    unidad: millones de personas
+    origen: groninga_empleo
+umbrales:
+  revision_advertencia_pct: 5.0
+  revision_advertencia_share: 0.25
+  caida_cobertura_pct: 2.0
+fecha_alta: 2026-12-31

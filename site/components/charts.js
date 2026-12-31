@@ -1076,6 +1076,156 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
   const veces = (n, total, unidad) => (n === total ? `en los ${fmtNum.format(total)} ${unidad} con datos`
     : `en ${fmtNum.format(n)} de los ${fmtNum.format(total)} ${unidad} con datos`);
 
+  // Gráfica 1.3 · Crecimiento del PIB por persona de México por periodo, repartido en tres partes que suman el total.
+  // Barras desde cero en la misma escala; línea delgada = rango al mover un año el inicio o el final.
+  const PARTES_CRECIMIENTO = [["total", "PIB por persona"], ["productividad", "Productividad por ocupado"],
+    ["ocupacion", "Proporción que trabaja"], ["edad", "Edad de trabajar"]];
+  const puntos = (v) => (v > 0.04999 ? "+" : v < -0.04999 ? "−" : "") + Math.abs(v).toFixed(1);
+
+  function panelesCrecimiento(data, { tokens: t = DEFAULT_TOKENS, width = 720 } = {}) {
+    const angosto = width < 620, columnas = angosto ? 2 : 4, etiqueta = 74, sep = 12, der = 34, paso = 27;
+    const area = (width - etiqueta - sep * (columnas - 1)) / columnas;
+    const tramo = (f) => `${f.desde}–${f.hasta}`;
+    const todos = data.partes.flatMap((f) => PARTES_CRECIMIENTO.flatMap(([k]) => [f[`${k}_min`], f[`${k}_max`]]));
+    const dominio = [Math.min(...todos, 0) - 0.1, Math.max(...todos, 0) + 0.1], alto = data.partes.length * paso + 22;
+    const panel = ([clave, titulo], i) => {
+      const primero = i % columnas === 0, izq = primero ? etiqueta : 0;
+      const filas = data.partes.map((f, k) => ({ ...f, v: f[clave], a: f[`${clave}_min`], b: f[`${clave}_max`], y: k * paso + paso / 2,
+        otra: data.contraste.find((c) => c.hasta === f.hasta) }));
+      const conOtra = filas.filter((f) => f.otra);
+      const fig = Plot.plot({
+        document: doc, width: area + izq, height: alto, marginLeft: izq, marginRight: der, marginTop: 0, marginBottom: 0,
+        style: baseStyle(t), x: { domain: dominio, axis: null }, y: { domain: [0, alto], range: [0, alto], axis: null },
+        marks: [
+          Plot.link([-2, 2, 4], { x1: (v) => v, x2: (v) => v, y1: 0, y2: filas.length * paso, stroke: t.grid }),
+          Plot.rect(filas, { x1: 0, x2: "v", y1: (f) => f.y - 6, y2: (f) => f.y + 6, fill: clave === "total" ? t.ink2 : t.focus }),
+          Plot.link([0], { x1: 0, x2: 0, y1: 0, y2: filas.length * paso, stroke: t.axis }),
+          Plot.link(filas, { x1: "a", x2: "b", y1: "y", y2: "y", stroke: t.muted, strokeWidth: 1.5 }),
+          Plot.dot(conOtra, { x: (f) => f.otra[clave], y: "y", r: 4, fill: t.surface, stroke: t.compare, strokeWidth: 2 }),
+          ...(primero ? [Plot.text(filas, { y: "y", text: tramo, frameAnchor: "left", dx: -etiqueta, textAnchor: "start", fill: t.ink2 })] : []),
+          Plot.text(filas, { y: "y", text: (f) => puntos(f.v), frameAnchor: "right", dx: der - 2, textAnchor: "end", fill: t.ink,
+            fontVariant: "tabular-nums" }),
+          Plot.text([-2, 0, 2, 4], { x: (v) => v, y: () => alto - 9, text: (v) => `${v < 0 ? "−" : ""}${Math.abs(v)}`, fill: t.muted }),
+          Plot.tip(filas, Plot.pointer({ x: "v", y: "y", fill: t.surface, stroke: t.axis, maxRadius: 90, lineWidth: 22,
+            title: (f) => `${titulo}, ${tramo(f)}\nPenn World Table: ${puntos(f.v)} puntos al año\nSi se mueve un año: de ${puntos(f.a)} a ${puntos(f.b)}` +
+              (f.otra ? `\nOIT y Banco Mundial${f.otra.desde !== f.desde ? ` (desde ${f.otra.desde})` : ""}: ${puntos(f.otra[clave])}` : "") })),
+        ],
+      });
+      fig.setAttribute("role", "img");
+      fig.setAttribute("aria-label", `${titulo}, puntos porcentuales al año: ` + filas.map((f) => `${tramo(f)}, ${puntos(f.v)}`).join("; ") + ".");
+      return el("div", { style: `width:${area + izq}px` }, [el("p", { class: "obs-panel-title",
+        style: `margin:.3rem 0 .2rem ${izq}px;line-height:1.2;min-height:2.4em;display:flex;align-items:flex-end`, text: titulo }), fig]);
+    };
+    const celda = (tag, texto, clase) => el(tag, { text: texto, ...(clase ? { class: clase } : {}) });
+    const fila = (fuente, f) => el("tr", {}, [celda("td", tramo(f)), celda("td", fuente),
+      ...PARTES_CRECIMIENTO.map(([k]) => celda("td", puntos(f[k]), "num"))]);
+    return el("div", {}, [
+      el("div", { class: "obs-legend", role: "list" }, [
+        el("span", { role: "listitem", text: "Barra: Penn World Table" }),
+        el("span", { role: "listitem" }, [el("i", { style: "display:inline-block;width:8px;height:8px;border-radius:50%;" +
+          `border:2px solid ${t.compare}` }), "OIT y Banco Mundial, desde 1991"]),
+        el("span", { role: "listitem" }, [el("i", { style: `display:inline-block;width:16px;height:0;border-top:2px solid ${t.muted}` }),
+          "Rango al mover un año el inicio o el final"])]),
+      el("div", { style: `display:flex;flex-wrap:wrap;gap:.6rem ${sep}px` }, PARTES_CRECIMIENTO.map(panel)),
+      el("details", {}, [
+        el("summary", { text: "Ver las dos fuentes en una tabla" }),
+        el("div", { class: "obs-tabla" }, el("table", {}, [
+          el("thead", {}, el("tr", {}, [celda("th", "Periodo"), celda("th", "Fuente"), ...PARTES_CRECIMIENTO.map(([, n]) => celda("th", n, "num"))])),
+          el("tbody", {}, [...data.partes.map((f) => fila("Penn World Table", f)),
+            ...[...data.contraste, ...data.reciente].map((f) => fila("OIT y Banco Mundial", f))]),
+        ])),
+      ]),
+    ]);
+  }
+
+  function fraseCrecimiento(data) {
+    const [antes, despues] = data.largos, v = (x) => Math.abs(x).toFixed(1);
+    const aporte = (f) => listar([["productividad", "la productividad"], ["ocupacion", "la proporción de personas que trabaja"],
+      ["edad", "la mayor proporción de población en edad de trabajar"]].map(([k, n]) =>
+      Math.abs(f[k]) < 0.05 ? `${n} casi no cambió` : `${n} ${f[k] > 0 ? "sumó" : "restó"} ${v(f[k])}`));
+    const total = (f) => `${f.total > 0 ? "creció" : "cayó"} ${v(f.total)} % al año`;
+    return el("p", {}, [
+      el("strong", { text: `Entre ${antes.desde} y ${antes.hasta} el PIB por persona ${total(antes)}; entre ${despues.desde} y ${despues.hasta}, ${v(despues.total)} %. ` }),
+      `En la primera etapa, ${aporte(antes)}. En la segunda, ${aporte(despues)}. Las cifras son puntos porcentuales al año.`]);
+  }
+
+  // Gráfica 1.6 · Posición de México en ALC: 2000 y último dato. Arriba = valor más alto que más países, no mejor.
+  // El color separa los cambios que se sostienen con otros años y entre países grandes; no dice si convienen.
+  const valorPos = (f, v) => `${v.toLocaleString("en-US", { minimumFractionDigits: f.decimales, maximumFractionDigits: f.decimales })}` +
+    (f.unidad === "%" ? " %" : ` ${f.unidad}`);
+
+  function posicionRegional(data, { tokens: t = DEFAULT_TOKENS, width = 720 } = {}) {
+    const angosto = width < 620, izq = angosto ? 14 : 200, der = 84, paso = angosto ? 44 : 30;
+    const pct = (v) => `${Math.round(v)}`;
+    const panel = (filas, color, conEje) => {
+      const alto = filas.length * paso + (conEje ? 24 : 4), y = (d) => filas.indexOf(d) * paso + (angosto ? 29 : paso / 2);
+      const fig = Plot.plot({
+        document: doc, width, height: alto, marginLeft: izq, marginRight: der, marginTop: 0, marginBottom: 0,
+        style: baseStyle(t), x: { domain: [0, 100], axis: null }, y: { domain: [0, alto], range: [0, alto], axis: null },
+        marks: [
+          Plot.link([0, 25, 50, 75, 100], { x1: (v) => v, x2: (v) => v, y1: 0, y2: filas.length * paso, stroke: t.grid }),
+          Plot.link(filas, { x1: "posicion_inicio", x2: "posicion_fin", y1: y, y2: y, stroke: color, strokeWidth: 2.5 }),
+          Plot.dot(filas, { x: "posicion_inicio", y, r: 4, fill: t.surface, stroke: color, strokeWidth: 2 }),
+          Plot.dot(filas, { x: "posicion_fin", y, r: 5.5, fill: color, stroke: t.surface, strokeWidth: 1.5 }),
+          Plot.text(filas, angosto
+            ? { text: "nombre", y: (d) => y(d) - 17, frameAnchor: "left", dx: -14, textAnchor: "start", fill: t.ink2, stroke: t.surface, strokeWidth: 4 }
+            : { text: "nombre", y, frameAnchor: "left", dx: -12, textAnchor: "end", fill: t.ink2 }),
+          Plot.text(filas, { text: (f) => `${pct(f.posicion_inicio)} → ${pct(f.posicion_fin)} %`, y, frameAnchor: "right", dx: der - 4,
+            textAnchor: "end", fill: t.ink, fontVariant: "tabular-nums" }),
+          ...(conEje ? [Plot.text([0, 50, 100], { x: (v) => v, y: () => filas.length * paso + 13, text: (v) => `${v} %`, fill: t.muted })] : []),
+          Plot.tip(filas, Plot.pointer({ x: "posicion_fin", y, fill: t.surface, stroke: t.axis, maxRadius: 120, lineWidth: angosto ? 20 : 34,
+            title: (f) => `${f.nombre}\n${f.periodo_inicio}: ${valorPos(f, f.valor_inicio)}, más que ${f.menores_inicio} de ${f.otros} países\n` +
+              `${f.periodo_fin}: ${valorPos(f, f.valor_fin)}, más que ${f.menores_fin} de ${f.otros} países` })),
+        ],
+      });
+      fig.setAttribute("role", "img");
+      fig.setAttribute("aria-label", "Porcentaje de países de América Latina y el Caribe con un valor menor que México: " +
+        filas.map((f) => `${f.nombre}, de ${pct(f.posicion_inicio)} a ${pct(f.posicion_fin)}`).join("; ") + ".");
+      return fig;
+    };
+    const si = data.posiciones.filter((f) => f.firme), no = data.posiciones.filter((f) => !f.firme);
+    const celda = (tag, texto, clase) => el(tag, { text: texto, ...(clase ? { class: clase } : {}) });
+    const orden = (a, b) => (a.posicion_fin - a.posicion_inicio) - (b.posicion_fin - b.posicion_inicio);
+    si.sort(orden); no.sort(orden);
+    const punto = (relleno, texto) => el("span", { role: "listitem" }, [el("i", { style: "display:inline-block;width:9px;height:9px;" +
+      `border-radius:50%;border:2px solid ${t.ink2};background:${relleno ? t.ink2 : "transparent"}` }), texto]);
+    return el("div", {}, [
+      el("div", { class: "obs-legend", role: "list" }, [punto(false, "2000"), punto(true, "Último dato")]),
+      el("p", { class: "obs-panel-title", text: `Cambio firme (${si.length})` }), si.length ? panel(si, t.focus, false) : null,
+      el("p", { class: "obs-panel-title", style: "margin-top:.6rem", text: `Sin un cambio firme (${no.length})` }),
+      no.length ? panel(no, t.muted, true) : null,
+      el("details", {}, [
+        el("summary", { text: "Ver los valores y la posición en una tabla" }),
+        el("div", { class: "obs-tabla" }, el("table", {}, [
+          el("thead", {}, el("tr", {}, [celda("th", "Indicador"), celda("th", "México, alrededor de 2000", "num"),
+            celda("th", "México, último dato", "num"), celda("th", "Mediana, 2000", "num"), celda("th", "Mediana, último", "num"),
+            celda("th", "Más que… en 2000", "num"), celda("th", "Más que… hoy", "num"), celda("th", "¿Firme?")])),
+          el("tbody", {}, data.posiciones.map((f) => el("tr", {}, [celda("td", f.nombre),
+            celda("td", `${valorPos(f, f.valor_inicio)} (${f.periodo_inicio})`, "num"),
+            celda("td", `${valorPos(f, f.valor_fin)} (${f.periodo_fin})`, "num"),
+            celda("td", valorPos(f, f.mediana_inicio), "num"), celda("td", valorPos(f, f.mediana_fin), "num"),
+            celda("td", `${f.menores_inicio} de ${f.otros} países`, "num"), celda("td", `${f.menores_fin} de ${f.otros} países`, "num"),
+            celda("td", f.firme ? "Sí" : "No")]))),
+        ])),
+      ]),
+    ]);
+  }
+
+  const enFrase = (nombre) => nombre.replace(/^\p{Lu}(?=\p{Ll})/u, (c) => c.toLowerCase());
+
+  function frasePosicion(data) {
+    const f = data.posiciones, si = f.filter((d) => d.firme);
+    const mueve = (d) => `${enFrase(d.nombre)} (de ${Math.round(d.posicion_inicio)} a ${Math.round(d.posicion_fin)} %)`;
+    const baja = si.filter((d) => d.posicion_fin < d.posicion_inicio), sube = si.filter((d) => d.posicion_fin > d.posicion_inicio);
+    if (!si.length) return el("p", {}, [el("strong", { text: `En ninguno de los ${f.length} indicadores cambió la posición de México de forma firme.` })]);
+    const partes = [baja.length ? `bajó en ${listar(baja.map(mueve))}` : "", sube.length ? `subió en ${listar(sube.map(mueve))}` : ""].filter(Boolean);
+    const avanzan = baja.filter((d) => d.valor_fin > d.valor_inicio);
+    return el("p", {}, [
+      el("strong", { text: `La posición de México cambió de forma firme en ${si.length} de ${f.length} indicadores: ` }),
+      `${partes.join("; ")}.` + (avanzan.length ? ` Bajar de posición no siempre es retroceder: en ${listar(avanzan.map((d) => enFrase(d.nombre)))}, ` +
+        "el valor de México aumentó, pero el de otros países aumentó más." : "")]);
+  }
+
   // Gráfica 2.2 · Cambios en 12 meses, del más al menos inusual para su propia historia. Cada fila se mide en
   // desviaciones habituales de ese indicador: así se comparan unidades distintas. El color marca lo que destaca
   // después de corregir por mirar muchos indicadores, no si conviene.
@@ -1525,7 +1675,7 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
       (resto ? `, aunque aclara que ${resto.replace(/\)$/, "")}: está cerca del umbral entre ambas categorías.` : ".")]);
   }
 
-  return { listaCambios, fraseCambios, barrasEleccion, fraseParticipacion, panelesAutoridades, fraseAutoridades, panelesExpertos, fraseExpertos,
+  return { panelesCrecimiento, fraseCrecimiento, posicionRegional, frasePosicion, listaCambios, fraseCambios, barrasEleccion, fraseParticipacion, panelesAutoridades, fraseAutoridades, panelesExpertos, fraseExpertos,
     panelesPropios, fraseEconomia, fraseCercania, fraseDelitos, tablaInegiOnu, fraseInegiOnu, fraseNacimientos, panelesIntervalo, cambioIntervalos, tablaFuentes, fraseFuentes, fraseDemocracia, mapaPercentiles, legend, serieDistribucion, multiplesReferencia, abanico, lineasTramos, pesas,
     panelesDefiniciones, dosFuentes, seriePreliminar, barrasEstatus, lineasSeries, puntosOrdenados, dispersion,
     serieMensual, tarjetas, procedencia, advertencias };

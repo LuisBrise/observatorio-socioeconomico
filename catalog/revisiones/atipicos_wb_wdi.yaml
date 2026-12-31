@@ -1373,3 +1373,1870 @@
   nota: 'Islas Turcas y Caicos: 3.061e+04 → 1.97e+04 (-35.6 %, z=-7). Desplome del turismo por la pandemia de COVID-19 en una economía muy dependiente de él.'
   revisado_por: claude (propuesta; requiere confirmación humana)
   fecha: 2026-12-30
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: ABW
+  periodo: '2000'
+  resolucion: valor_real
+  nota: 'Aruba: 4.506 → 15.44 (+242.7 %, z=27). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: AND
+  periodo: '2004'
+  resolucion: valor_real
+  nota: 'Andorra: 13.55 → 26.84 (+98.1 %, z=21). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: ARE
+  periodo: '1999'
+  resolucion: valor_real
+  nota: 'Emiratos Árabes Unidos: 6.908 → 14.94 (+116.3 %, z=13). Despegue del uso de internet desde un nivel bajo; la
+    magnitud exacta depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: AUS
+  periodo: '1997'
+  resolucion: valor_real
+  nota: 'Australia: 3.275 → 16.37 (+399.8 %, z=24). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: AUS
+  periodo: '1998'
+  resolucion: valor_real
+  nota: 'Australia: 16.37 → 30.81 (+88.2 %, z=9). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: BEL
+  periodo: '1999'
+  resolucion: valor_real
+  nota: 'Bélgica: 7.887 → 13.77 (+74.6 %, z=9). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: BEL
+  periodo: '2000'
+  resolucion: valor_real
+  nota: 'Bélgica: 13.77 → 29.43 (+113.7 %, z=13). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: BHR
+  periodo: '2001'
+  resolucion: valor_real
+  nota: 'Baréin: 6.154 → 15.04 (+144.4 %, z=13). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: BIH
+  periodo: '2004'
+  resolucion: valor_real
+  nota: 'Bosnia y Herzegovina: 3.965 → 15.47 (+290.1 %, z=16). Despegue del uso de internet desde un nivel bajo; la magnitud
+    exacta depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: BMU
+  periodo: '1996'
+  resolucion: valor_real
+  nota: 'Islas Bermudas: 6.838 → 16.2 (+136.9 %, z=16). Despegue del uso de internet desde un nivel bajo; la magnitud
+    exacta depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: BRB
+  periodo: '2001'
+  resolucion: valor_real
+  nota: 'Barbados: 3.974 → 11.94 (+200.4 %, z=12). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: BRB
+  periodo: '2002'
+  resolucion: valor_real
+  nota: 'Barbados: 11.94 → 27.84 (+133.2 %, z=9). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: CAN
+  periodo: '1997'
+  resolucion: valor_real
+  nota: 'Canadá: 6.76 → 15.07 (+123.0 %, z=17). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: CHE
+  periodo: '1997'
+  resolucion: valor_real
+  nota: 'Suiza: 4.55 → 15.1 (+231.9 %, z=29). Despegue del uso de internet desde un nivel bajo; la magnitud exacta depende
+    de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: CHL
+  periodo: '2000'
+  resolucion: valor_real
+  nota: 'Chile: 4.103 → 16.6 (+304.5 %, z=12). Despegue del uso de internet desde un nivel bajo; la magnitud exacta depende
+    de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: CYM
+  periodo: '2005'
+  resolucion: valor_real
+  nota: 'Islas Caimán: 3.949 → 38.03 (+863.1 %, z=98). Despegue del uso de internet desde un nivel bajo; la magnitud
+    exacta depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: DEU
+  periodo: '1999'
+  resolucion: valor_real
+  nota: 'Alemania: 9.878 → 20.85 (+111.0 %, z=18). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: DNK
+  periodo: '1997'
+  resolucion: valor_real
+  nota: 'Dinamarca: 5.715 → 11.38 (+99.2 %, z=15). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: DNK
+  periodo: '1998'
+  resolucion: valor_real
+  nota: 'Dinamarca: 11.38 → 22.67 (+99.2 %, z=15). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: EST
+  periodo: '1998'
+  resolucion: valor_real
+  nota: 'Estonia: 5.706 → 10.8 (+89.2 %, z=10). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: EST
+  periodo: '2000'
+  resolucion: valor_real
+  nota: 'Estonia: 14.5 → 28.58 (+97.1 %, z=10). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: FIN
+  periodo: '1995'
+  resolucion: valor_real
+  nota: 'Finlandia: 4.915 → 13.9 (+182.8 %, z=23). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: FRO
+  periodo: '1998'
+  resolucion: valor_real
+  nota: 'Islas Feroe: 4.601 → 11.34 (+146.4 %, z=12). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: FRO
+  periodo: '1999'
+  resolucion: valor_real
+  nota: 'Islas Feroe: 11.34 → 22.3 (+96.7 %, z=9). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: GBR
+  periodo: '1998'
+  resolucion: valor_real
+  nota: 'Reino Unido: 7.385 → 13.67 (+85.1 %, z=10). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: GIB
+  periodo: '2000'
+  resolucion: valor_real
+  nota: 'Gibraltar: 5.937 → 19.13 (+222.2 %, z=18). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: GNB
+  periodo: '2016'
+  resolucion: dudoso
+  nota: 'Guinea-Bisáu: 6.1 → 13.8 (+126.2 %, z=11). Salto tardío o desde un nivel ya alto: puede venir de la primera
+    encuesta tras años de estimaciones.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: GRD
+  periodo: '2002'
+  resolucion: valor_real
+  nota: 'Granada: 5.128 → 14.76 (+187.8 %, z=21). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: GRL
+  periodo: '1998'
+  resolucion: valor_real
+  nota: 'Groenlandia: 7.955 → 14.65 (+84.2 %, z=26). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: GUM
+  periodo: '2000'
+  resolucion: valor_real
+  nota: 'Guam: 8.497 → 16.11 (+89.6 %, z=22). Despegue del uso de internet desde un nivel bajo; la magnitud exacta depende
+    de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: HKG
+  periodo: '1997'
+  resolucion: valor_real
+  nota: 'Hong Kong: 4.749 → 10.52 (+121.5 %, z=9). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: ISL
+  periodo: '1997'
+  resolucion: valor_real
+  nota: 'Islandia: 14.81 → 27.48 (+85.6 %, z=28). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: ISR
+  periodo: '1998'
+  resolucion: valor_real
+  nota: 'Israel: 4.399 → 10.31 (+134.3 %, z=9). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: ITA
+  periodo: '1999'
+  resolucion: valor_real
+  nota: 'Italia: 4.559 → 14.38 (+215.4 %, z=13). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: KNA
+  periodo: '2002'
+  resolucion: valor_real
+  nota: 'San Cristóbal y Nieves: 7.715 → 21.15 (+174.2 %, z=11). Despegue del uso de internet desde un nivel bajo; la
+    magnitud exacta depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: KOR
+  periodo: '1999'
+  resolucion: valor_real
+  nota: 'Corea del Sur: 6.782 → 23.55 (+247.3 %, z=31). Despegue del uso de internet desde un nivel bajo; la magnitud
+    exacta depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: KOR
+  periodo: '2000'
+  resolucion: dudoso
+  nota: 'Corea del Sur: 23.55 → 44.7 (+89.8 %, z=16). Salto tardío o desde un nivel ya alto: puede venir de la primera
+    encuesta tras años de estimaciones.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: LTU
+  periodo: '2002'
+  resolucion: valor_real
+  nota: 'Lituania: 7.179 → 17.69 (+146.4 %, z=13). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: LVA
+  periodo: '2002'
+  resolucion: valor_real
+  nota: 'Letonia: 7.219 → 21.94 (+203.9 %, z=20). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: MKD
+  periodo: '2002'
+  resolucion: valor_real
+  nota: 'Macedonia del Norte: 3.468 → 17.33 (+399.7 %, z=17). Despegue del uso de internet desde un nivel bajo; la magnitud
+    exacta depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: NLD
+  periodo: '1999'
+  resolucion: dudoso
+  nota: 'Países Bajos: 22.24 → 39.18 (+76.1 %, z=9). Salto tardío o desde un nivel ya alto: puede venir de la primera
+    encuesta tras años de estimaciones.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: NOR
+  periodo: '1996'
+  resolucion: valor_real
+  nota: 'Noruega: 6.423 → 18.25 (+184.1 %, z=24). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: NOR
+  periodo: '1999'
+  resolucion: dudoso
+  nota: 'Noruega: 22.56 → 40 (+77.3 %, z=13). Salto tardío o desde un nivel ya alto: puede venir de la primera encuesta
+    tras años de estimaciones.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: NZL
+  periodo: '1997'
+  resolucion: valor_real
+  nota: 'Nueva Zelanda: 8.042 → 14.6 (+81.6 %, z=36). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: NZL
+  periodo: '1998'
+  resolucion: valor_real
+  nota: 'Nueva Zelanda: 14.6 → 31.64 (+116.7 %, z=48). Despegue del uso de internet desde un nivel bajo; la magnitud
+    exacta depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: PAK
+  periodo: '2024'
+  resolucion: dudoso
+  nota: 'Pakistán: 18.93 → 57.25 (+202.4 %, z=8). Salto tardío o desde un nivel ya alto: puede venir de la primera encuesta
+    tras años de estimaciones.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: PHL
+  periodo: '2010'
+  resolucion: dudoso
+  nota: 'Filipinas: 9 → 25 (+177.8 %, z=10). Salto tardío o desde un nivel ya alto: puede venir de la primera encuesta
+    tras años de estimaciones.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: PSE
+  periodo: '2005'
+  resolucion: valor_real
+  nota: 'Palestina: 4.401 → 16 (+263.7 %, z=14). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: SMR
+  periodo: '1999'
+  resolucion: valor_real
+  nota: 'San Marino: 1.409 → 42.8 (+2938.8 %, z=81). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: SOM
+  periodo: '2020'
+  resolucion: dudoso
+  nota: 'Somalia: 2.731 → 15.02 (+450.0 %, z=13). Salto tardío o desde un nivel ya alto: puede venir de la primera encuesta
+    tras años de estimaciones.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: SVK
+  periodo: '2002'
+  resolucion: valor_real
+  nota: 'Eslovaquia: 12.53 → 40.14 (+220.4 %, z=13). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: SVN
+  periodo: '2001'
+  resolucion: valor_real
+  nota: 'Eslovenia: 15.11 → 30.18 (+99.7 %, z=9). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: SWE
+  periodo: '1997'
+  resolucion: valor_real
+  nota: 'Suecia: 9.044 → 23.73 (+162.4 %, z=11). Despegue del uso de internet desde un nivel bajo; la magnitud exacta
+    depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:IT.NET.USER.ZS
+  geo: TTO
+  periodo: '2001'
+  resolucion: valor_real
+  nota: 'Trinidad y Tobago: 7.721 → 15.38 (+99.2 %, z=14). Despegue del uso de internet desde un nivel bajo; la magnitud
+    exacta depende de estimaciones de la UIT.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: ARG
+  periodo: '1999'
+  resolucion: ruptura_metodologica
+  nota: 'Argentina: 17.92 → 80.35 (+348.3 %, z=46). El dato anterior y el de 1999 no son comparables: cambió la estructura
+    de grados del país y la clasificación internacional.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: BEL
+  periodo: '1993'
+  resolucion: dudoso
+  nota: 'Bélgica: 49.88 → 104.2 (+109.0 %, z=42). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: BGR
+  periodo: '2015'
+  resolucion: dudoso
+  nota: 'Bulgaria: 95.55 → 48.17 (-49.6 %, z=-31). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: BGR
+  periodo: '2018'
+  resolucion: dudoso
+  nota: 'Bulgaria: 48.84 → 99.89 (+104.5 %, z=32). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: BIH
+  periodo: '2012'
+  resolucion: dudoso
+  nota: 'Bosnia y Herzegovina: 112.3 → 85.71 (-23.7 %, z=-7). Registros escolares con huecos y cambios de clasificación
+    de grados; el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: BLR
+  periodo: '2008'
+  resolucion: dudoso
+  nota: 'Bielorrusia: 141.8 → 107.9 (-23.9 %, z=-7). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: BOL
+  periodo: '1990'
+  resolucion: dudoso
+  nota: 'Bolivia: 35.14 → 48.42 (+37.8 %, z=6). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: BRN
+  periodo: '2004'
+  resolucion: dudoso
+  nota: 'Brunéi: 70.2 → 103.5 (+47.5 %, z=6). Registros escolares con huecos y cambios de clasificación de grados; el
+    salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: BTN
+  periodo: '1998'
+  resolucion: dudoso
+  nota: 'Bután: 5.826 → 18.15 (+211.5 %, z=11). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: BWA
+  periodo: '1988'
+  resolucion: dudoso
+  nota: 'Botsuana: 38.49 → 18.76 (-51.3 %, z=-15). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: BWA
+  periodo: '1989'
+  resolucion: dudoso
+  nota: 'Botsuana: 18.76 → 58.68 (+212.8 %, z=24). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: BWA
+  periodo: '1991'
+  resolucion: dudoso
+  nota: 'Botsuana: 55.88 → 75.51 (+35.1 %, z=6). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: CHN
+  periodo: '2007'
+  resolucion: dudoso
+  nota: 'China: 64.88 → 103 (+58.8 %, z=16). Registros escolares con huecos y cambios de clasificación de grados; el
+    salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: CPV
+  periodo: '2003'
+  resolucion: dudoso
+  nota: 'Cabo Verde: 20.79 → 50.56 (+143.3 %, z=7). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: CUB
+  periodo: '1978'
+  resolucion: dudoso
+  nota: 'Cuba: 24.53 → 49.94 (+103.6 %, z=12). Registros escolares con huecos y cambios de clasificación de grados; el
+    salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: DEU
+  periodo: '2015'
+  resolucion: dudoso
+  nota: 'Alemania: 73.61 → 57.75 (-21.5 %, z=-9). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: FJI
+  periodo: '2003'
+  resolucion: dudoso
+  nota: 'Fiyi: 56.13 → 80.82 (+44.0 %, z=7). Registros escolares con huecos y cambios de clasificación de grados; el
+    salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: G.wb_wdi.CEB
+  periodo: '1971'
+  resolucion: dudoso
+  nota: 'G.wb_wdi.CEB: 53.19 → 88.16 (+65.7 %, z=34). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: G.wb_wdi.CEB
+  periodo: '1978'
+  resolucion: dudoso
+  nota: 'G.wb_wdi.CEB: 89.45 → 54.95 (-38.6 %, z=-33). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: G.wb_wdi.CEB
+  periodo: '1979'
+  resolucion: dudoso
+  nota: 'G.wb_wdi.CEB: 54.95 → 89.15 (+62.2 %, z=33). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: G.wb_wdi.CEB
+  periodo: '1988'
+  resolucion: dudoso
+  nota: 'G.wb_wdi.CEB: 88.03 → 58.95 (-33.0 %, z=-28). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: G.wb_wdi.CEB
+  periodo: '1989'
+  resolucion: dudoso
+  nota: 'G.wb_wdi.CEB: 58.95 → 89.56 (+51.9 %, z=28). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: G.wb_wdi.CEB
+  periodo: '2024'
+  resolucion: dudoso
+  nota: 'G.wb_wdi.CEB: 103.3 → 76.48 (-25.9 %, z=-21). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: GAB
+  periodo: '2019'
+  resolucion: dudoso
+  nota: 'Gabón: 20.17 → 54.13 (+168.3 %, z=7). Registros escolares con huecos y cambios de clasificación de grados; el
+    salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: GMB
+  periodo: '1999'
+  resolucion: dudoso
+  nota: 'Gambia: 19.08 → 31.97 (+67.6 %, z=9). Registros escolares con huecos y cambios de clasificación de grados; el
+    salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: GUY
+  periodo: '1978'
+  resolucion: dudoso
+  nota: 'Guyana: 46.88 → 71.64 (+52.8 %, z=6). Registros escolares con huecos y cambios de clasificación de grados; el
+    salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: HND
+  periodo: '2005'
+  resolucion: dudoso
+  nota: 'Honduras: 24.65 → 43.09 (+74.8 %, z=7). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: HTI
+  periodo: '2025'
+  resolucion: dudoso
+  nota: 'Haití: 27.43 → 84.25 (+207.1 %, z=12). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: IDN
+  periodo: '1984'
+  resolucion: dudoso
+  nota: 'Indonesia: 12.8 → 36.01 (+181.4 %, z=17). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: JOR
+  periodo: '2002'
+  resolucion: dudoso
+  nota: 'Jordania: 58.45 → 83.84 (+43.4 %, z=11). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: JPN
+  periodo: '1982'
+  resolucion: dudoso
+  nota: 'Japón: 123.9 → 85.86 (-30.7 %, z=-12). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: KNA
+  periodo: '2007'
+  resolucion: dudoso
+  nota: 'San Cristóbal y Nieves: 93.81 → 122.2 (+30.2 %, z=8). Registros escolares con huecos y cambios de clasificación
+    de grados; el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: KWT
+  periodo: '2024'
+  resolucion: dudoso
+  nota: 'Kuwait: 85.33 → 49.02 (-42.6 %, z=-7). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: LAO
+  periodo: '1988'
+  resolucion: dudoso
+  nota: 'Laos: 2.047 → 21.75 (+962.5 %, z=29). Registros escolares con huecos y cambios de clasificación de grados; el
+    salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: LBN
+  periodo: '2014'
+  resolucion: dudoso
+  nota: 'Líbano: 60.95 → 46.9 (-23.0 %, z=-7). Registros escolares con huecos y cambios de clasificación de grados; el
+    salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: LCA
+  periodo: '1999'
+  resolucion: dudoso
+  nota: 'Santa Lucía: 44.9 → 73.02 (+62.6 %, z=10). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: LKA
+  periodo: '1976'
+  resolucion: dudoso
+  nota: 'Sri Lanka: 57.85 → 7.187 (-87.6 %, z=-42). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: LKA
+  periodo: '1977'
+  resolucion: dudoso
+  nota: 'Sri Lanka: 7.187 → 20.07 (+179.2 %, z=20). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: LKA
+  periodo: '1979'
+  resolucion: dudoso
+  nota: 'Sri Lanka: 20.07 → 77.21 (+284.7 %, z=27). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: LKA
+  periodo: '1982'
+  resolucion: dudoso
+  nota: 'Sri Lanka: 62.09 → 39.04 (-37.1 %, z=-10). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: LKA
+  periodo: '1983'
+  resolucion: dudoso
+  nota: 'Sri Lanka: 39.04 → 70.29 (+80.0 %, z=12). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: LSO
+  periodo: '1973'
+  resolucion: dudoso
+  nota: 'Lesoto: 6.497 → 12.27 (+88.8 %, z=7). Registros escolares con huecos y cambios de clasificación de grados; el
+    salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: LUX
+  periodo: '1975'
+  resolucion: dudoso
+  nota: 'Luxemburgo: 19.7 → 39.48 (+100.4 %, z=10). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: LUX
+  periodo: '1985'
+  resolucion: dudoso
+  nota: 'Luxemburgo: 55.41 → 24.55 (-55.7 %, z=-11). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: LUX
+  periodo: '2006'
+  resolucion: dudoso
+  nota: 'Luxemburgo: 21.18 → 96.95 (+357.8 %, z=21). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: MDG
+  periodo: '1985'
+  resolucion: dudoso
+  nota: 'Madagascar: 9.703 → 18.1 (+86.6 %, z=6). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: MLI
+  periodo: '2001'
+  resolucion: dudoso
+  nota: 'Malí: 4.543 → 14.29 (+214.5 %, z=7). Registros escolares con huecos y cambios de clasificación de grados; el
+    salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: MLT
+  periodo: '1972'
+  resolucion: dudoso
+  nota: 'Malta: 20.8 → 30.1 (+44.7 %, z=8). Registros escolares con huecos y cambios de clasificación de grados; el salto
+    puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: MLT
+  periodo: '1975'
+  resolucion: dudoso
+  nota: 'Malta: 31.77 → 46.99 (+47.9 %, z=8). Registros escolares con huecos y cambios de clasificación de grados; el
+    salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: MLT
+  periodo: '1981'
+  resolucion: dudoso
+  nota: 'Malta: 52.87 → 38.17 (-27.8 %, z=-7). Registros escolares con huecos y cambios de clasificación de grados; el
+    salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: MMR
+  periodo: '1999'
+  resolucion: dudoso
+  nota: 'Myanmar: 12.91 → 31.56 (+144.5 %, z=9). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: MNG
+  periodo: '1997'
+  resolucion: dudoso
+  nota: 'Mongolia: 107.8 → 57.81 (-46.4 %, z=-7). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: MWI
+  periodo: '1995'
+  resolucion: dudoso
+  nota: 'Malaui: 24.58 → 47.58 (+93.6 %, z=7). Registros escolares con huecos y cambios de clasificación de grados; el
+    salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: MWI
+  periodo: '2005'
+  resolucion: dudoso
+  nota: 'Malaui: 31.67 → 17.69 (-44.1 %, z=-7). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: NAM
+  periodo: '2019'
+  resolucion: dudoso
+  nota: 'Namibia: 81.35 → 55.13 (-32.2 %, z=-6). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: NAM
+  periodo: '2020'
+  resolucion: dudoso
+  nota: 'Namibia: 55.13 → 91.54 (+66.1 %, z=8). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: OMN
+  periodo: '1983'
+  resolucion: dudoso
+  nota: 'Omán: 3.857 → 19.08 (+394.6 %, z=14). Registros escolares con huecos y cambios de clasificación de grados; el
+    salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: PAN
+  periodo: '2004'
+  resolucion: dudoso
+  nota: 'Panamá: 57.77 → 45.09 (-22.0 %, z=-9). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: PAN
+  periodo: '2006'
+  resolucion: dudoso
+  nota: 'Panamá: 46.88 → 65.3 (+39.3 %, z=11). Registros escolares con huecos y cambios de clasificación de grados; el
+    salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: POL
+  periodo: '2022'
+  resolucion: dudoso
+  nota: 'Polonia: 101 → 132.7 (+31.4 %, z=14). Registros escolares con huecos y cambios de clasificación de grados; el
+    salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: POL
+  periodo: '2024'
+  resolucion: dudoso
+  nota: 'Polonia: 127.7 → 55 (-56.9 %, z=-43). Registros escolares con huecos y cambios de clasificación de grados; el
+    salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: PSE
+  periodo: '2024'
+  resolucion: dudoso
+  nota: 'Palestina: 91.21 → 49.9 (-45.3 %, z=-12). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: RWA
+  periodo: '2012'
+  resolucion: dudoso
+  nota: 'Ruanda: 1.659 → 38.35 (+2211.8 %, z=22). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: SAU
+  periodo: '2005'
+  resolucion: dudoso
+  nota: 'Arabia Saudí: 43.24 → 81.8 (+89.2 %, z=9). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: SLE
+  periodo: '2001'
+  resolucion: dudoso
+  nota: 'Sierra Leona: 7.903 → 21.41 (+171.0 %, z=7). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: STP
+  periodo: '2025'
+  resolucion: dudoso
+  nota: 'Santo Tomé y Príncipe: 64.85 → 25.37 (-60.9 %, z=-6). Registros escolares con huecos y cambios de clasificación
+    de grados; el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: SUR
+  periodo: '1981'
+  resolucion: dudoso
+  nota: 'Surinam: 29.24 → 14.58 (-50.1 %, z=-7). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: SYC
+  periodo: '1974'
+  resolucion: dudoso
+  nota: 'Seychelles: 8.54 → 23.09 (+170.4 %, z=12). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: SYC
+  periodo: '1980'
+  resolucion: dudoso
+  nota: 'Seychelles: 43.21 → 96.14 (+122.5 %, z=10). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: SYR
+  periodo: '2013'
+  resolucion: dudoso
+  nota: 'Siria: 67.41 → 49.77 (-26.2 %, z=-8). Registros escolares con huecos y cambios de clasificación de grados; el
+    salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: THA
+  periodo: '2015'
+  resolucion: dudoso
+  nota: 'Tailandia: 26.87 → 81.16 (+202.1 %, z=37). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: TUR
+  periodo: '2008'
+  resolucion: dudoso
+  nota: 'Turquía: 40.24 → 93.71 (+132.9 %, z=13). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: UGA
+  periodo: '1995'
+  resolucion: dudoso
+  nota: 'Uganda: 4.148 → 10.07 (+142.8 %, z=14). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: UGA
+  periodo: '2002'
+  resolucion: dudoso
+  nota: 'Uganda: 10.07 → 18.45 (+83.2 %, z=9). Registros escolares con huecos y cambios de clasificación de grados; el
+    salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: UKR
+  periodo: '2009'
+  resolucion: dudoso
+  nota: 'Ucrania: 101.9 → 62.86 (-38.3 %, z=-17). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: UKR
+  periodo: '2010'
+  resolucion: dudoso
+  nota: 'Ucrania: 62.86 → 116.8 (+85.8 %, z=22). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: VEN
+  periodo: '1973'
+  resolucion: dudoso
+  nota: 'Venezuela: 19.79 → 28.86 (+45.9 %, z=8). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: VNM
+  periodo: '1999'
+  resolucion: dudoso
+  nota: 'Vietnam: 11.8 → 64.06 (+442.7 %, z=32). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: VUT
+  periodo: '1998'
+  resolucion: dudoso
+  nota: 'Vanuatu: 46.23 → 25.06 (-45.8 %, z=-6). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SE.SEC.CMPT.LO.ZS
+  geo: ZWE
+  periodo: '2012'
+  resolucion: dudoso
+  nota: 'Zimbabue: 52.51 → 68.88 (+31.2 %, z=9). Registros escolares con huecos y cambios de clasificación de grados;
+    el salto puede ser de medición y no de escolaridad.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: ARM
+  periodo: '1988'
+  resolucion: valor_real
+  nota: 'Armenia: 55.2 → 101.6 (+84.1 %, z=153). Coincide con el terremoto de Spitak (1988); la fuente suma las muertes
+    de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: ARM
+  periodo: '1989'
+  resolucion: valor_real
+  nota: 'Armenia: 101.6 → 50.8 (-50.0 %, z=-150). Coincide con el terremoto de Spitak (1988); la fuente suma las muertes
+    de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: BDI
+  periodo: '1972'
+  resolucion: valor_real
+  nota: 'Burundi: 250 → 317.5 (+27.0 %, z=7). Coincide con las matanzas de 1972; la fuente suma las muertes de cada crisis
+    a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: BGD
+  periodo: '1971'
+  resolucion: valor_real
+  nota: 'Bangladés: 271 → 367 (+35.4 %, z=16). Coincide con la guerra de independencia (1971); la fuente suma las muertes
+    de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: BGD
+  periodo: '1972'
+  resolucion: valor_real
+  nota: 'Bangladés: 367 → 228.8 (-37.7 %, z=-20). Coincide con la guerra de independencia (1971); la fuente suma las
+    muertes de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: BHS
+  periodo: '2019'
+  resolucion: valor_real
+  nota: 'Bahamas: 13.5 → 24.3 (+80.0 %, z=36). Coincide con el huracán Dorian (2019); la fuente suma las muertes de cada
+    crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: BHS
+  periodo: '2020'
+  resolucion: valor_real
+  nota: 'Bahamas: 24.3 → 13.3 (-45.3 %, z=-35). Coincide con el huracán Dorian (2019); la fuente suma las muertes de
+    cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: BIH
+  periodo: '1992'
+  resolucion: valor_real
+  nota: 'Bosnia y Herzegovina: 16.9 → 62.3 (+268.6 %, z=31). Coincide con la guerra de 1992–1995; la fuente suma las
+    muertes de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: BIH
+  periodo: '1994'
+  resolucion: valor_real
+  nota: 'Bosnia y Herzegovina: 63.4 → 14 (-77.9 %, z=-34). Coincide con la guerra de 1992–1995; la fuente suma las muertes
+    de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: BIH
+  periodo: '1995'
+  resolucion: valor_real
+  nota: 'Bosnia y Herzegovina: 14 → 20.1 (+43.6 %, z=9). Coincide con la guerra de 1992–1995; la fuente suma las muertes
+    de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: BIH
+  periodo: '1996'
+  resolucion: valor_real
+  nota: 'Bosnia y Herzegovina: 20.1 → 12.4 (-38.3 %, z=-11). Coincide con la guerra de 1992–1995; la fuente suma las
+    muertes de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: CAF
+  periodo: '2009'
+  resolucion: dudoso
+  nota: 'República Centroafricana: 135.5 → 489.3 (+261.1 %, z=100). Pico de una estimación modelada en un país con registros
+    escasos; no identifiqué el evento que lo explica.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: CAF
+  periodo: '2010'
+  resolucion: dudoso
+  nota: 'República Centroafricana: 489.3 → 150.7 (-69.2 %, z=-89). Pico de una estimación modelada en un país con registros
+    escasos; no identifiqué el evento que lo explica.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: CAF
+  periodo: '2014'
+  resolucion: dudoso
+  nota: 'República Centroafricana: 134.2 → 186.8 (+39.2 %, z=27). Pico de una estimación modelada en un país con registros
+    escasos; no identifiqué el evento que lo explica.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: CAF
+  periodo: '2015'
+  resolucion: dudoso
+  nota: 'República Centroafricana: 186.8 → 113.7 (-39.1 %, z=-37). Pico de una estimación modelada en un país con registros
+    escasos; no identifiqué el evento que lo explica.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: CAF
+  periodo: '2019'
+  resolucion: dudoso
+  nota: 'República Centroafricana: 120.2 → 254.7 (+111.9 %, z=59). Pico de una estimación modelada en un país con registros
+    escasos; no identifiqué el evento que lo explica.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: CAF
+  periodo: '2020'
+  resolucion: dudoso
+  nota: 'República Centroafricana: 254.7 → 124.2 (-51.2 %, z=-54). Pico de una estimación modelada en un país con registros
+    escasos; no identifiqué el evento que lo explica.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: CAF
+  periodo: '2021'
+  resolucion: dudoso
+  nota: 'República Centroafricana: 124.2 → 178.7 (+43.9 %, z=29). Pico de una estimación modelada en un país con registros
+    escasos; no identifiqué el evento que lo explica.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: CAF
+  periodo: '2022'
+  resolucion: dudoso
+  nota: 'República Centroafricana: 178.7 → 424.6 (+137.6 %, z=68). Pico de una estimación modelada en un país con registros
+    escasos; no identifiqué el evento que lo explica.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: CAF
+  periodo: '2023'
+  resolucion: dudoso
+  nota: 'República Centroafricana: 424.6 → 92.6 (-78.2 %, z=-116). Pico de una estimación modelada en un país con registros
+    escasos; no identifiqué el evento que lo explica.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: ERI
+  periodo: '1983'
+  resolucion: valor_real
+  nota: 'Eritrea: 189.4 → 284 (+49.9 %, z=28). Coincide con la hambruna y la guerra de los años ochenta; la fuente suma
+    las muertes de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: ERI
+  periodo: '1986'
+  resolucion: valor_real
+  nota: 'Eritrea: 274.2 → 175.4 (-36.0 %, z=-27). Coincide con la hambruna y la guerra de los años ochenta; la fuente
+    suma las muertes de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: ETH
+  periodo: '1983'
+  resolucion: valor_real
+  nota: 'Etiopía: 235.8 → 323.3 (+37.1 %, z=15). Coincide con la hambruna de 1983–1985.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: ETH
+  periodo: '1987'
+  resolucion: valor_real
+  nota: 'Etiopía: 299.5 → 215.1 (-28.2 %, z=-12). Coincide con la hambruna de 1983–1985.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: ETH
+  periodo: '2021'
+  resolucion: valor_real
+  nota: 'Etiopía: 51.5 → 70.4 (+36.7 %, z=15). Coincide con la guerra de Tigray (2020–2022).'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: HND
+  periodo: '1998'
+  resolucion: valor_real
+  nota: 'Honduras: 42.6 → 65.5 (+53.8 %, z=61). Coincide con el huracán Mitch (1998); la fuente suma las muertes de cada
+    crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: HND
+  periodo: '1999'
+  resolucion: valor_real
+  nota: 'Honduras: 65.5 → 39 (-40.5 %, z=-62). Coincide con el huracán Mitch (1998); la fuente suma las muertes de cada
+    crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: HTI
+  periodo: '2010'
+  resolucion: valor_real
+  nota: 'Haití: 80.2 → 137.7 (+71.7 %, z=146). Coincide con el terremoto de enero de 2010; la fuente suma las muertes
+    de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: HTI
+  periodo: '2011'
+  resolucion: valor_real
+  nota: 'Haití: 137.7 → 76.5 (-44.4 %, z=-144). Coincide con el terremoto de enero de 2010; la fuente suma las muertes
+    de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: KHM
+  periodo: '1979'
+  resolucion: valor_real
+  nota: 'Camboya: 518.7 → 207.3 (-60.0 %, z=-21). Coincide con el fin del régimen del Jemer Rojo (1979); la fuente suma
+    las muertes de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: LBN
+  periodo: '1976'
+  resolucion: valor_real
+  nota: 'Líbano: 57.1 → 209.1 (+266.2 %, z=47). Coincide con la guerra civil (1975–1990); la fuente suma las muertes
+    de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: LBN
+  periodo: '1977'
+  resolucion: valor_real
+  nota: 'Líbano: 209.1 → 81.5 (-61.0 %, z=-32). Coincide con la guerra civil (1975–1990); la fuente suma las muertes
+    de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: LBN
+  periodo: '1982'
+  resolucion: valor_real
+  nota: 'Líbano: 72.9 → 125.7 (+72.4 %, z=20). Coincide con la guerra civil (1975–1990); la fuente suma las muertes de
+    cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: LBN
+  periodo: '1983'
+  resolucion: valor_real
+  nota: 'Líbano: 125.7 → 54.5 (-56.6 %, z=-28). Coincide con la guerra civil (1975–1990); la fuente suma las muertes
+    de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: LBN
+  periodo: '1989'
+  resolucion: valor_real
+  nota: 'Líbano: 56.4 → 33.5 (-40.6 %, z=-17). Coincide con la guerra civil (1975–1990); la fuente suma las muertes de
+    cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: LBY
+  periodo: '2023'
+  resolucion: valor_real
+  nota: 'Libia: 10.4 → 31.7 (+204.8 %, z=56). Coincide con la inundación de Derna (2023); la fuente suma las muertes
+    de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: LBY
+  periodo: '2024'
+  resolucion: valor_real
+  nota: 'Libia: 31.7 → 9.8 (-69.1 %, z=-54). Coincide con la inundación de Derna (2023); la fuente suma las muertes de
+    cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: LKA
+  periodo: '2004'
+  resolucion: valor_real
+  nota: 'Sri Lanka: 15.2 → 29 (+90.8 %, z=37). Coincide con el tsunami de diciembre de 2004.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: LKA
+  periodo: '2005'
+  resolucion: valor_real
+  nota: 'Sri Lanka: 29 → 14 (-51.7 %, z=-37). Coincide con el tsunami de diciembre de 2004.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: LKA
+  periodo: '2009'
+  resolucion: valor_real
+  nota: 'Sri Lanka: 12 → 21.5 (+79.2 %, z=34). Coincide con el final de la guerra civil (2009).'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: LKA
+  periodo: '2010'
+  resolucion: valor_real
+  nota: 'Sri Lanka: 21.5 → 11.2 (-47.9 %, z=-33). Coincide con el final de la guerra civil (2009).'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: MDG
+  periodo: '1980'
+  resolucion: dudoso
+  nota: 'Madagascar: 169.2 → 245.2 (+44.9 %, z=13). Pico de una estimación modelada en un país con registros escasos;
+    no identifiqué el evento que lo explica.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: MDG
+  periodo: '1984'
+  resolucion: dudoso
+  nota: 'Madagascar: 239.5 → 177.5 (-25.9 %, z=-9). Pico de una estimación modelada en un país con registros escasos;
+    no identifiqué el evento que lo explica.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: MMR
+  periodo: '2008'
+  resolucion: valor_real
+  nota: 'Myanmar: 70.8 → 101.7 (+43.6 %, z=45). Coincide con el ciclón Nargis (2008); la fuente suma las muertes de cada
+    crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: MMR
+  periodo: '2009'
+  resolucion: valor_real
+  nota: 'Myanmar: 101.7 → 65.1 (-36.0 %, z=-49). Coincide con el ciclón Nargis (2008); la fuente suma las muertes de
+    cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: MWI
+  periodo: '2001'
+  resolucion: valor_real
+  nota: 'Malaui: 171 → 239 (+39.8 %, z=13). Coincide con la hambruna de 2001–2002; la fuente suma las muertes de cada
+    crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: MWI
+  periodo: '2002'
+  resolucion: valor_real
+  nota: 'Malaui: 239 → 143.2 (-40.1 %, z=-17). Coincide con la hambruna de 2001–2002; la fuente suma las muertes de cada
+    crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: NGA
+  periodo: '1968'
+  resolucion: valor_real
+  nota: 'Nigeria: 305.4 → 406.8 (+33.2 %, z=16). Coincide con la guerra de Biafra (1967–1970); la fuente suma las muertes
+    de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: NGA
+  periodo: '1971'
+  resolucion: valor_real
+  nota: 'Nigeria: 387.4 → 276.3 (-28.7 %, z=-17). Coincide con la guerra de Biafra (1967–1970); la fuente suma las muertes
+    de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: PRK
+  periodo: '1995'
+  resolucion: valor_real
+  nota: 'Corea del Norte: 42.5 → 107.7 (+153.4 %, z=29). Coincide con la hambruna de los años noventa; la fuente suma
+    las muertes de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: PRK
+  periodo: '2003'
+  resolucion: valor_real
+  nota: 'Corea del Norte: 97.8 → 34.5 (-64.7 %, z=-31). Coincide con la hambruna de los años noventa; la fuente suma
+    las muertes de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: PSE
+  periodo: '2023'
+  resolucion: valor_real
+  nota: 'Palestina: 14.1 → 41.9 (+197.2 %, z=111). Coincide con la guerra en Gaza (desde octubre de 2023); la fuente
+    suma las muertes de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: RWA
+  periodo: '1994'
+  resolucion: valor_real
+  nota: 'Ruanda: 192.8 → 389 (+101.8 %, z=12). Coincide con el genocidio de 1994; la fuente suma las muertes de cada
+    crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: RWA
+  periodo: '1995'
+  resolucion: valor_real
+  nota: 'Ruanda: 389 → 218.4 (-43.9 %, z=-9). Coincide con el genocidio de 1994; la fuente suma las muertes de cada crisis
+    a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: SDN
+  periodo: '1988'
+  resolucion: valor_real
+  nota: 'Sudán: 137.5 → 297 (+116.0 %, z=49). Coincide con la guerra civil y las hambrunas de 1988 y 1998; la fuente
+    suma las muertes de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: SDN
+  periodo: '1989'
+  resolucion: valor_real
+  nota: 'Sudán: 297 → 133.2 (-55.2 %, z=-48). Coincide con la guerra civil y las hambrunas de 1988 y 1998; la fuente
+    suma las muertes de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: SDN
+  periodo: '1998'
+  resolucion: valor_real
+  nota: 'Sudán: 111.8 → 148.3 (+32.6 %, z=19). Coincide con la guerra civil y las hambrunas de 1988 y 1998; la fuente
+    suma las muertes de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: SDN
+  periodo: '1999'
+  resolucion: valor_real
+  nota: 'Sudán: 148.3 → 105.3 (-29.0 %, z=-20). Coincide con la guerra civil y las hambrunas de 1988 y 1998; la fuente
+    suma las muertes de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: SOM
+  periodo: '1991'
+  resolucion: valor_real
+  nota: 'Somalia: 180.4 → 366.5 (+103.2 %, z=37). Coincide con la guerra civil y las hambrunas de 1991–1992, 2011 y 2022;
+    la fuente suma las muertes de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: SOM
+  periodo: '1994'
+  resolucion: valor_real
+  nota: 'Somalia: 368.3 → 173.2 (-53.0 %, z=-38). Coincide con la guerra civil y las hambrunas de 1991–1992, 2011 y 2022;
+    la fuente suma las muertes de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: SOM
+  periodo: '2011'
+  resolucion: valor_real
+  nota: 'Somalia: 186.7 → 363.1 (+94.5 %, z=35). Coincide con la guerra civil y las hambrunas de 1991–1992, 2011 y 2022;
+    la fuente suma las muertes de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: SOM
+  periodo: '2012'
+  resolucion: valor_real
+  nota: 'Somalia: 363.1 → 185.4 (-48.9 %, z=-34). Coincide con la guerra civil y las hambrunas de 1991–1992, 2011 y 2022;
+    la fuente suma las muertes de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: SOM
+  periodo: '2022'
+  resolucion: valor_real
+  nota: 'Somalia: 111 → 143.1 (+28.9 %, z=14). Coincide con la guerra civil y las hambrunas de 1991–1992, 2011 y 2022;
+    la fuente suma las muertes de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: SOM
+  periodo: '2023'
+  resolucion: valor_real
+  nota: 'Somalia: 143.1 → 104.3 (-27.1 %, z=-16). Coincide con la guerra civil y las hambrunas de 1991–1992, 2011 y 2022;
+    la fuente suma las muertes de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: SSD
+  periodo: '1987'
+  resolucion: valor_real
+  nota: 'Sudán del Sur: 265 → 357.8 (+35.0 %, z=10). Coincide con la guerra civil y las hambrunas de 1988 y 1998, y la
+    guerra iniciada en 2013; la fuente suma las muertes de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: SSD
+  periodo: '1988'
+  resolucion: valor_real
+  nota: 'Sudán del Sur: 357.8 → 780.9 (+118.3 %, z=24). Coincide con la guerra civil y las hambrunas de 1988 y 1998,
+    y la guerra iniciada en 2013; la fuente suma las muertes de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: SSD
+  periodo: '1989'
+  resolucion: valor_real
+  nota: 'Sudán del Sur: 780.9 → 305.7 (-60.9 %, z=-28). Coincide con la guerra civil y las hambrunas de 1988 y 1998,
+    y la guerra iniciada en 2013; la fuente suma las muertes de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: SSD
+  periodo: '1994'
+  resolucion: valor_real
+  nota: 'Sudán del Sur: 330.6 → 227.6 (-31.2 %, z=-11). Coincide con la guerra civil y las hambrunas de 1988 y 1998,
+    y la guerra iniciada en 2013; la fuente suma las muertes de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: SSD
+  periodo: '1998'
+  resolucion: valor_real
+  nota: 'Sudán del Sur: 250.9 → 430.8 (+71.7 %, z=17). Coincide con la guerra civil y las hambrunas de 1988 y 1998, y
+    la guerra iniciada en 2013; la fuente suma las muertes de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: SSD
+  periodo: '1999'
+  resolucion: valor_real
+  nota: 'Sudán del Sur: 430.8 → 189 (-56.1 %, z=-25). Coincide con la guerra civil y las hambrunas de 1988 y 1998, y
+    la guerra iniciada en 2013; la fuente suma las muertes de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: SSD
+  periodo: '2014'
+  resolucion: valor_real
+  nota: 'Sudán del Sur: 97.2 → 182.6 (+87.9 %, z=20). Coincide con la guerra civil y las hambrunas de 1988 y 1998, y
+    la guerra iniciada en 2013; la fuente suma las muertes de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: SSD
+  periodo: '2015'
+  resolucion: valor_real
+  nota: 'Sudán del Sur: 182.6 → 240.8 (+31.9 %, z=9). Coincide con la guerra civil y las hambrunas de 1988 y 1998, y
+    la guerra iniciada en 2013; la fuente suma las muertes de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: SSD
+  periodo: '2018'
+  resolucion: valor_real
+  nota: 'Sudán del Sur: 292 → 133.7 (-54.2 %, z=-24). Coincide con la guerra civil y las hambrunas de 1988 y 1998, y
+    la guerra iniciada en 2013; la fuente suma las muertes de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: SSD
+  periodo: '2019'
+  resolucion: valor_real
+  nota: 'Sudán del Sur: 133.7 → 96.7 (-27.7 %, z=-10). Coincide con la guerra civil y las hambrunas de 1988 y 1998, y
+    la guerra iniciada en 2013; la fuente suma las muertes de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: SYR
+  periodo: '1983'
+  resolucion: valor_real
+  nota: 'Siria: 71 → 50.9 (-28.3 %, z=-24). Coincide con los conflictos de 1982 y de 2011 en adelante; la fuente suma
+    las muertes de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: SYR
+  periodo: '2012'
+  resolucion: valor_real
+  nota: 'Siria: 21.6 → 34.2 (+58.3 %, z=43). Coincide con los conflictos de 1982 y de 2011 en adelante; la fuente suma
+    las muertes de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: TLS
+  periodo: '2000'
+  resolucion: valor_real
+  nota: 'Timor Oriental: 200.6 → 111.5 (-44.4 %, z=-36). Coincide con la violencia posterior al referéndum de 1999; la
+    fuente suma las muertes de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: TUR
+  periodo: '2023'
+  resolucion: valor_real
+  nota: 'Turquía: 10.2 → 13.8 (+35.3 %, z=14). Coincide con los terremotos de febrero de 2023; la fuente suma las muertes
+    de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: TUR
+  periodo: '2024'
+  resolucion: valor_real
+  nota: 'Turquía: 13.8 → 9.6 (-30.4 %, z=-12). Coincide con los terremotos de febrero de 2023; la fuente suma las muertes
+    de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: VEN
+  periodo: '2016'
+  resolucion: dudoso
+  nota: 'Venezuela: 19.1 → 24.2 (+26.7 %, z=17). La fuente repite 24.2 de 2016 en adelante: es una estimación sin datos
+    nuevos, no una medición de cada año.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: VNM
+  periodo: '1975'
+  resolucion: valor_real
+  nota: 'Vietnam: 109.9 → 78.5 (-28.6 %, z=-18). Coincide con el fin de la guerra (1975); la fuente suma las muertes
+    de cada crisis a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SH.DYN.MORT
+  geo: WSM
+  periodo: '2009'
+  resolucion: valor_real
+  nota: 'Samoa: 19 → 25.3 (+33.2 %, z=20). Coincide con el tsunami de 2009; la fuente suma las muertes de cada crisis
+    a su estimación.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SL.EMP.TOTL.SP.ZS
+  geo: ALB
+  periodo: '1992'
+  resolucion: valor_real
+  nota: 'Albania: 61.27 → 48.55 (-20.8 %, z=-6). Coincide con la transición poscomunista.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SL.EMP.TOTL.SP.ZS
+  geo: BHS
+  periodo: '2020'
+  resolucion: valor_real
+  nota: 'Bahamas: 67.45 → 59.9 (-11.2 %, z=-10). Coincide con la pandemia de COVID-19 (caída en 2020) y la recuperación
+    posterior.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SL.EMP.TOTL.SP.ZS
+  geo: BLZ
+  periodo: '2020'
+  resolucion: dudoso
+  nota: 'Belice: 63.41 → 48.8 (-23.1 %, z=-18). Coincide con la pandemia, pero también pudo cambiar la definición de
+    ocupación de su encuesta: no lo pude separar.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SL.EMP.TOTL.SP.ZS
+  geo: CHL
+  periodo: '2020'
+  resolucion: valor_real
+  nota: 'Chile: 58.35 → 50.2 (-14.0 %, z=-11). Coincide con la pandemia de COVID-19 (caída en 2020) y la recuperación
+    posterior.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SL.EMP.TOTL.SP.ZS
+  geo: ECU
+  periodo: '2020'
+  resolucion: valor_real
+  nota: 'Ecuador: 63.66 → 56.36 (-11.5 %, z=-7). Coincide con la pandemia de COVID-19 (caída en 2020) y la recuperación
+    posterior.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SL.EMP.TOTL.SP.ZS
+  geo: LCA
+  periodo: '2020'
+  resolucion: valor_real
+  nota: 'Santa Lucía: 58.06 → 40.18 (-30.8 %, z=-13). Coincide con la pandemia de COVID-19 (caída en 2020) y la recuperación
+    posterior.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SL.EMP.TOTL.SP.ZS
+  geo: LCA
+  periodo: '2021'
+  resolucion: valor_real
+  nota: 'Santa Lucía: 40.18 → 52.06 (+29.6 %, z=9). Coincide con la pandemia de COVID-19 (caída en 2020) y la recuperación
+    posterior.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SL.EMP.TOTL.SP.ZS
+  geo: MNE
+  periodo: '2022'
+  resolucion: dudoso
+  nota: 'Montenegro: 40.14 → 47.24 (+17.7 %, z=23). Salto de una estimación modelada; puede venir de un cambio de encuesta
+    o de definición.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SL.EMP.TOTL.SP.ZS
+  geo: PAN
+  periodo: '2020'
+  resolucion: valor_real
+  nota: 'Panamá: 64.22 → 56.66 (-11.8 %, z=-11). Coincide con la pandemia de COVID-19 (caída en 2020) y la recuperación
+    posterior.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SL.EMP.TOTL.SP.ZS
+  geo: PER
+  periodo: '2020'
+  resolucion: valor_real
+  nota: 'Perú: 74.75 → 63.98 (-14.4 %, z=-9). Coincide con la pandemia de COVID-19 (caída en 2020) y la recuperación
+    posterior.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SL.EMP.TOTL.SP.ZS
+  geo: PSE
+  periodo: '2001'
+  resolucion: valor_real
+  nota: 'Palestina: 35.98 → 28.75 (-20.1 %, z=-9). Coincide con la segunda intifada (desde septiembre de 2000).'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SL.EMP.TOTL.SP.ZS
+  geo: SEN
+  periodo: '2016'
+  resolucion: dudoso
+  nota: 'Senegal: 42.41 → 47.88 (+12.9 %, z=27). Salto de una estimación modelada; puede venir de un cambio de encuesta
+    o de definición.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SL.EMP.TOTL.SP.ZS
+  geo: SYR
+  periodo: '2012'
+  resolucion: valor_real
+  nota: 'Siria: 39.66 → 33.79 (-14.8 %, z=-13). Coincide con la guerra iniciada en 2011.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SL.EMP.TOTL.SP.ZS
+  geo: UGA
+  periodo: '2012'
+  resolucion: dudoso
+  nota: 'Uganda: 77.33 → 67.44 (-12.8 %, z=-17). Salto de una estimación modelada; puede venir de un cambio de encuesta
+    o de definición.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SL.EMP.TOTL.SP.ZS
+  geo: UGA
+  periodo: '2013'
+  resolucion: dudoso
+  nota: 'Uganda: 67.44 → 82.91 (+22.9 %, z=26). Salto de una estimación modelada; puede venir de un cambio de encuesta
+    o de definición.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SL.EMP.TOTL.SP.ZS
+  geo: VEN
+  periodo: '2020'
+  resolucion: valor_real
+  nota: 'Venezuela: 51.91 → 44.55 (-14.2 %, z=-7). Coincide con la pandemia de COVID-19 (caída en 2020) y la recuperación
+    posterior.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SL.EMP.TOTL.SP.ZS
+  geo: YEM
+  periodo: '2015'
+  resolucion: valor_real
+  nota: 'Yemen: 31.99 → 26.33 (-17.7 %, z=-13). Coincide con la guerra iniciada en 2014–2015.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SP.POP.0014.TO.ZS
+  geo: MAF
+  periodo: '2019'
+  resolucion: dudoso
+  nota: 'San Martín (zona francesa): 23.68 → 20.14 (-14.9 %, z=-11). Población muy pequeña; no identifiqué la causa.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
+- serie: wb_wdi:SP.POP.0014.TO.ZS
+  geo: QAT
+  periodo: '2007'
+  resolucion: valor_real
+  nota: 'Catar: 20.17 → 16.36 (-18.9 %, z=-11). Coincide con la llegada masiva de trabajadores migrantes adultos.'
+  revisado_por: claude (propuesta; requiere confirmación humana)
+  fecha: 2026-12-31
