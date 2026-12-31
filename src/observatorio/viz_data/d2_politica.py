@@ -250,6 +250,8 @@ def _expertos(paths: Paths, catalog: Catalog, obs: pl.DataFrame) -> str:
             "Tribunales: V-Dem evalúa si el Ejecutivo acata las sentencias y si los tribunales actúan con "
             "independencia. La encuesta pregunta si las juezas y los jueces son efectivos y si son "
             "corruptos.",
+            "El reporte de INEGI de la edición 2025 muestra la corrupción en trámites solo desde 2017. Los "
+            "datos de 2013 y 2015 vienen de su API, que no advierte un cambio de método.",
             "La banda es el margen de incertidumbre de V-Dem (68 %). Las encuestas también tienen margen de "
             "error, pero la API de INEGI no lo incluye.",
             "Existe un debate académico sobre si los juicios de expertos exageran el retroceso democrático "
