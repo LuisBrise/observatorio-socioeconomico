@@ -1,0 +1,152 @@
+{
+ "generado": "2026-12-31",
+ "vintages": {
+  "banxico_comercio": "2026-12-30T031000Z",
+  "banxico_fiscal": "2026-12-30T020804Z",
+  "banxico_remesas": "2026-12-30T013126Z",
+  "banxico_sie": "2026-12-30T010323Z",
+  "inegi_bie_coyuntura": "2026-12-30T005953Z",
+  "inegi_enco": "2026-12-30T194511Z",
+  "inegi_pib": "2026-12-30T020805Z",
+  "sesnsp_victimas": "2026-12-30T010954Z",
+  "shcp_deuda": "2026-12-30T023803Z"
+ },
+ "calibracion": {
+  "ingenua": {
+   "paseo": 0.138,
+   "persistente": 0.26
+  },
+  "regla": {
+   "paseo": 0.095,
+   "persistente": 0.09
+  },
+  "unidades": {
+   "paseo": 0.075,
+   "persistente": 0.04
+  },
+  "mediana": {
+   "paseo": 0.085,
+   "persistente": 0.11
+  }
+ },
+ "igae_2020_04": {
+  "regla": 0.0005,
+  "unidades": 0.1038,
+  "mediana": 0.0005
+ },
+ "retro": {
+  "desde": "2015-01",
+  "hasta": "2026-12",
+  "desde_texto": "ene 2015",
+  "hasta_texto": "dic 2026",
+  "meses": 144,
+  "con_alguno": 29,
+  "episodios": [
+   {
+    "id": "inflacion",
+    "etiqueta": "Inflación anual (%)",
+    "desde": "2017-06",
+    "hasta": "2017-08",
+    "texto": "jun 2017 a ago 2017"
+   },
+   {
+    "id": "confianza",
+    "etiqueta": "Confianza del consumidor",
+    "desde": "2019-02",
+    "hasta": "2019-03",
+    "texto": "feb 2019 a mar 2019"
+   },
+   {
+    "id": "confianza",
+    "etiqueta": "Confianza del consumidor",
+    "desde": "2020-04",
+    "hasta": "2020-06",
+    "texto": "abr 2020 a jun 2020"
+   },
+   {
+    "id": "igae_sa",
+    "etiqueta": "Actividad económica, IGAE",
+    "desde": "2020-04",
+    "hasta": "2020-06",
+    "texto": "abr 2020 a jun 2020"
+   },
+   {
+    "id": "desocupacion",
+    "etiqueta": "Tasa de desocupación (%)",
+    "desde": "2020-06",
+    "hasta": "2020-06",
+    "texto": "jun 2020"
+   },
+   {
+    "id": "balanza",
+    "etiqueta": "Balanza comercial (% del PIB)",
+    "desde": "2020-09",
+    "hasta": "2021-02",
+    "texto": "sep 2020 a feb 2021"
+   },
+   {
+    "id": "balanza",
+    "etiqueta": "Balanza comercial (% del PIB)",
+    "desde": "2021-04",
+    "hasta": "2021-05",
+    "texto": "abr 2021 a may 2021"
+   },
+   {
+    "id": "igae_sa",
+    "etiqueta": "Actividad económica, IGAE",
+    "desde": "2021-04",
+    "hasta": "2021-05",
+    "texto": "abr 2021 a may 2021"
+   },
+   {
+    "id": "inflacion",
+    "etiqueta": "Inflación anual (%)",
+    "desde": "2021-04",
+    "hasta": "2021-04",
+    "texto": "abr 2021"
+   },
+   {
+    "id": "balanza",
+    "etiqueta": "Balanza comercial (% del PIB)",
+    "desde": "2021-10",
+    "hasta": "2022-08",
+    "texto": "oct 2021 a ago 2022"
+   },
+   {
+    "id": "costo_financiero",
+    "etiqueta": "Costo de la deuda (% de ingresos)",
+    "desde": "2021-11",
+    "hasta": "2021-11",
+    "texto": "nov 2021"
+   },
+   {
+    "id": "inflacion",
+    "etiqueta": "Inflación anual (%)",
+    "desde": "2021-11",
+    "hasta": "2021-12",
+    "texto": "nov 2021 a dic 2021"
+   },
+   {
+    "id": "importaciones",
+    "etiqueta": "Importaciones",
+    "desde": "2022-02",
+    "hasta": "2022-02",
+    "texto": "feb 2022"
+   },
+   {
+    "id": "petrolera",
+    "etiqueta": "Balanza petrolera (% del PIB)",
+    "desde": "2024-03",
+    "hasta": "2024-03",
+    "texto": "mar 2024"
+   },
+   {
+    "id": "petrolera",
+    "etiqueta": "Balanza petrolera (% del PIB)",
+    "desde": "2024-05",
+    "hasta": "2024-05",
+    "texto": "may 2024"
+   }
+  ]
+ }
+}

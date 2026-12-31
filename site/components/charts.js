@@ -1076,6 +1076,98 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
   const veces = (n, total, unidad) => (n === total ? `en los ${fmtNum.format(total)} ${unidad} con datos`
     : `en ${fmtNum.format(n)} de los ${fmtNum.format(total)} ${unidad} con datos`);
 
+  // Gráfica 2.2 · Cambios en 12 meses, del más al menos inusual para su propia historia. Cada fila se mide en
+  // desviaciones habituales de ese indicador: así se comparan unidades distintas. El color marca lo que destaca
+  // después de corregir por mirar muchos indicadores, no si conviene.
+  const cambioTxt = (f, v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(f.decimales)} ${f.unidad}`;
+  const unaDeCada = (p) => fmtNum.format(Math.round(1 / p));
+
+  function listaCambios(data, { tokens: t = DEFAULT_TOKENS, width = 720 } = {}) {
+    const angosto = width < 620, izq = angosto ? 2 : 250, der = angosto ? 74 : 96, paso = angosto ? 42 : 28;
+    const filas = data.filas.map((f) => {
+      const pos = (v) => (v - f.habitual) / f.desviacion;
+      return { ...f, x: pos(f.cambio), x1: pos(f.bajo), x2: pos(f.alto) };
+    });
+    const tope = Math.max(...filas.flatMap((f) => [Math.abs(f.x), Math.abs(f.x1), Math.abs(f.x2)])) * 1.06;
+    const grafica = (rows, conEje) => {
+      const alto = rows.length * paso + (conEje ? 26 : 6);
+      const y = (d) => rows.indexOf(d) * paso + (angosto ? 28 : paso / 2);
+      const fig = Plot.plot({
+        document: doc, width, height: alto, marginLeft: izq, marginRight: der, marginTop: 0, marginBottom: 0,
+        style: baseStyle(t),
+        x: { domain: [-tope, tope], axis: null }, y: { axis: null, domain: [0, alto], range: [0, alto] },
+        marks: [
+          Plot.link([0], { x1: 0, x2: 0, y1: 0, y2: rows.length * paso, stroke: t.axis }),
+          Plot.link(rows, { x1: "x1", x2: "x2", y1: y, y2: y, stroke: t.band, strokeWidth: 10, strokeLinecap: "round" }),
+          Plot.dot(rows, { x: "x", y, r: 5, fill: (d) => (d.destaca ? t.focus : t.ink2), stroke: t.surface, strokeWidth: 1.5 }),
+          Plot.text(rows, angosto
+            ? { text: "etiqueta", y: (d) => y(d) - 17, frameAnchor: "left", textAnchor: "start", fill: t.ink2, stroke: t.surface, strokeWidth: 4 }
+            : { text: "etiqueta", y, frameAnchor: "left", dx: -10, textAnchor: "end", fill: t.ink2 }),
+          Plot.text(rows, { text: (d) => cambioTxt(d, d.cambio), y, frameAnchor: "right", dx: der - 4, textAnchor: "end",
+            fill: t.ink, fontVariant: "tabular-nums", fontWeight: (d) => (d.destaca ? 600 : 400) }),
+          ...(conEje ? [[angosto ? "← menor" : "← menor de lo habitual", -1, "start"],
+            [angosto ? "mayor →" : "mayor de lo habitual →", 1, "end"]].map(([texto, lado, ancla]) =>
+            Plot.text([texto], { text: (d) => d, x: () => lado * tope, y: () => rows.length * paso + 14, fill: t.muted, textAnchor: ancla })) : []),
+          Plot.tip(rows, Plot.pointer({ x: "x", y, fill: t.surface, stroke: t.axis, maxRadius: 80, lineWidth: angosto ? 20 : 34,
+            title: (d) => `${d.etiqueta}\n12 meses a ${d.periodo_texto}: ${cambioTxt(d, d.cambio)}\nHabitual: ${cambioTxt(d, d.habitual)}\n` +
+              `9 de cada 10 veces: de ${cambioTxt(d, d.bajo)} a ${cambioTxt(d, d.alto)}\nPor azar: 1 de cada ${unaDeCada(d.p)} veces` })),
+        ],
+      });
+      fig.setAttribute("role", "img");
+      fig.setAttribute("aria-label", `Cambios en 12 meses, del más al menos inusual: ` +
+        rows.map((d) => `${d.etiqueta}, ${cambioTxt(d, d.cambio)}`).join("; ") + ".");
+      return fig;
+    };
+    const si = filas.filter((f) => f.destaca), no = filas.filter((f) => !f.destaca);
+    const celda = (tag, texto, clase) => el(tag, { text: texto, ...(clase ? { class: clase } : {}) });
+    const punto = (color, texto) => el("span", { role: "listitem" }, [el("i", { style: "display:inline-block;width:10px;" +
+      `height:10px;border-radius:50%;background:${color}` }), texto]);
+    const episodios = new Map();
+    for (const e of data.retro.episodios) episodios.set(e.etiqueta, [...(episodios.get(e.etiqueta) ?? []), e.texto]);
+    return el("div", {}, [
+      el("div", { class: "obs-legend", role: "list" }, [punto(t.focus, "Destaca"), punto(t.ink2, "No destaca"),
+        el("span", { role: "listitem" }, [el("i", { class: "obs-key-band", style: `background:${t.band}` }),
+          "Donde estuvo 9 de cada 10 veces"]), el("span", { role: "listitem", text: "Línea: lo habitual" }),
+        el("span", { role: "listitem", text: "Derecha: cambio en 12 meses" })]),
+      el("p", { class: "obs-panel-title", text: `Destacan (${si.length})` }),
+      si.length ? grafica(si, false) : el("p", { class: "obs-sub", style: "margin:.1rem 0 .8rem", text: "Ninguno en sus últimos datos." }),
+      no.length ? el("p", { class: "obs-panel-title", text: `No destacan (${no.length}), del más al menos inusual` }) : null,
+      no.length ? grafica(no, true) : null,
+      el("details", {}, [
+        el("summary", { text: "Ver los cambios en una tabla" }),
+        el("div", { class: "obs-tabla" }, el("table", {}, [
+          el("thead", {}, el("tr", {}, [celda("th", "Indicador"), celda("th", "12 meses a"), celda("th", "Cambio", "num"),
+            celda("th", "Habitual", "num"), celda("th", "9 de cada 10 veces", "num"), celda("th", "Por azar, 1 de cada", "num")])),
+          el("tbody", {}, filas.map((f) => el("tr", {}, [celda("td", f.etiqueta), celda("td", f.periodo_texto),
+            celda("td", cambioTxt(f, f.cambio), "num"), celda("td", cambioTxt(f, f.habitual), "num"),
+            celda("td", `${cambioTxt(f, f.bajo)} a ${cambioTxt(f, f.alto)}`, "num"), celda("td", unaDeCada(f.p), "num")]))),
+        ])),
+      ]),
+      el("details", {}, [
+        el("summary", { text: `Ver qué habría señalado la misma regla desde ${data.retro.desde.slice(0, 4)}` }),
+        el("p", { class: "obs-sub", text: `Aplicada mes a mes de ${data.retro.desde_texto} a ${data.retro.hasta_texto}, con los datos hasta cada mes, señala algo en ${data.retro.con_alguno} de ` +
+          `${data.retro.meses} meses. Usa las cifras de hoy, ya revisadas, no las que se conocían entonces.` }),
+        el("div", { class: "obs-tabla" }, el("table", {}, [
+          el("thead", {}, el("tr", {}, [celda("th", "Indicador"), celda("th", "Meses señalados")])),
+          el("tbody", {}, [...episodios].map(([k, v]) => el("tr", {}, [celda("td", k), celda("td", v.join("; "))]))),
+        ])),
+      ]),
+    ]);
+  }
+
+  function fraseCambios(data) {
+    const n = data.filas.length, si = data.filas.filter((f) => f.destaca), a = data.filas[0];
+    const nombre = (f) => f.etiqueta.replace(/ \(.*\)$/, "").replace(/^\p{Lu}(?=\p{Ll})/u, (c) => c.toLowerCase());
+    const detalle = (f) => `${nombre(f)} (${cambioTxt(f, f.cambio)}; lo habitual es ${cambioTxt(f, f.habitual)})`;
+    if (si.length) {
+      return el("p", {}, [el("strong", { text: `${si.length === 1 ? "Destaca" : "Destacan"} ${si.length} de ${n} indicadores: ` }),
+        `${listar(si.map(detalle))}.`]);
+    }
+    return el("p", {}, [el("strong", { text: `Ninguno de los ${n} indicadores destaca en sus últimos datos. ` }),
+      `El cambio menos común es el de ${detalle(a)}. Por azar, uno así de alejado saldría 1 de cada ${unaDeCada(a.p)} veces; ` +
+      `al mirar ${n} indicadores a la vez, no es raro encontrar alguno.`]);
+  }
+
   // D2 · Participación electoral: una barra por elección; el color separa las presidenciales de las intermedias.
   function barrasEleccion(data, { tokens: t = DEFAULT_TOKENS, width = 720 } = {}) {
     const color = (d) => (d.tipo === "presidencial" ? t.focus : t.compare);
@@ -1172,7 +1264,9 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
     ]);
   }
 
-  const listar = (xs) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} y ${xs.at(-1)}`);
+  // «y» pasa a «e» antes del sonido i: «exportaciones e importaciones».
+  const listar = (xs) => (xs.length < 2 ? xs.join("")
+    : `${xs.slice(0, -1).join(", ")} ${/^h?[ií](?!e)/i.test(xs.at(-1)) ? "e" : "y"} ${xs.at(-1)}`);
 
   function fraseAutoridades(data) {
     const p = data.paneles, a = p[0], z = p.at(-1), n = fmtNum.format;
@@ -1431,7 +1525,7 @@ export function createCharts({ Plot, document: doc = globalThis.document }) {
       (resto ? `, aunque aclara que ${resto.replace(/\)$/, "")}: está cerca del umbral entre ambas categorías.` : ".")]);
   }
 
-  return { barrasEleccion, fraseParticipacion, panelesAutoridades, fraseAutoridades, panelesExpertos, fraseExpertos,
+  return { listaCambios, fraseCambios, barrasEleccion, fraseParticipacion, panelesAutoridades, fraseAutoridades, panelesExpertos, fraseExpertos,
     panelesPropios, fraseEconomia, fraseCercania, fraseDelitos, tablaInegiOnu, fraseInegiOnu, fraseNacimientos, panelesIntervalo, cambioIntervalos, tablaFuentes, fraseFuentes, fraseDemocracia, mapaPercentiles, legend, serieDistribucion, multiplesReferencia, abanico, lineasTramos, pesas,
     panelesDefiniciones, dosFuentes, seriePreliminar, barrasEstatus, lineasSeries, puntosOrdenados, dispersion,
     serieMensual, tarjetas, procedencia, advertencias };

@@ -69,12 +69,19 @@ La clasificación es una etiqueta **analítica** (no un dato) y se muestra con s
 
 Para cada indicador:
 
-1. Se calcula el cambio en una ventana (p. ej., 12 meses o 3 años).
-2. Se compara con la distribución histórica de cambios de la misma longitud en esa serie
-   (excluyendo periodos con rupturas conocidas).
-3. Se obtiene un valor p empírico y se corrige por comparaciones múltiples (Benjamini–Hochberg)
-   sobre todos los indicadores evaluados.
-4. Se exige una longitud mínima de la serie.
+1. Se calcula el cambio en 12 meses, solo entre datos comparables: si hubo una ruptura metodológica, se usan
+   los posteriores a ella.
+2. Se mide cuánto se aleja de lo habitual en esa serie: distancia a la mediana de sus cambios anteriores,
+   dividida entre el promedio de esas distancias. Los 12 meses evaluados no entran en la referencia.
+3. Se simulan 10 000 historias con la persistencia y las sacudidas de la serie (modelo autorregresivo de dos
+   rezagos). El valor p es la proporción de ellas que se aleja tanto o más.
+4. Se corrige por comparaciones múltiples (Benjamini–Hochberg, 10 %) sobre todos los indicadores evaluados.
+5. Se exigen al menos 60 cambios mensuales seguidos de referencia.
+
+La primera versión de este método contaba cuántos cambios del pasado habían sido tan grandes. Se descartó porque
+los cambios a 12 meses de meses vecinos se parecen: con series simuladas donde no pasa nada, señalaba algo en
+14 % a 26 % de los casos en lugar del 10 % prometido. Las pruebas están en
+[`analyses/resultados/2026-12-31_cambios_inusuales.md`](../../analyses/resultados/2026-12-31_cambios_inusuales.md).
 
 La salida es una lista ordenada de **cambios inusuales respecto a la historia de cada serie**,
 no de "alarmas". Un cambio inusual no es necesariamente bueno ni malo.

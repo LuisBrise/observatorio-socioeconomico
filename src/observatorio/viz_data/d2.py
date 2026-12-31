@@ -19,7 +19,7 @@ from observatorio.ingestion.base import RawStore
 from observatorio.paths import Paths
 from observatorio.pipeline import indicator_values, load_current, read_lock
 from observatorio.transform import LineageStep, get_transform
-from observatorio.viz_data import d2_demografia, d2_percepcion, d2_politica
+from observatorio.viz_data import d2_cambios, d2_demografia, d2_percepcion, d2_politica
 from observatorio.viz_data.common import ChartSpec, write_chart
 
 VENTANA = "2005-01"  # inicio común de la historia de referencia (la ENOE empieza en 2005)
@@ -57,6 +57,8 @@ class Tarjeta:
     dolares: bool = False     # la serie base está en dólares (para el monto que acompaña al porcentaje)
     advertencias: tuple[str, ...] = ()
     corto: str = ""           # etiqueta en el mapa de percentiles; vacía = no aparece en el mapa
+    # Etiqueta en la lista de cambios inusuales: None = la del mapa; vacía = no aparece en la lista.
+    en_cambios: str | None = None
 
 
 def _mes(period: str) -> str:
@@ -239,11 +241,12 @@ SECCIONES: dict[str, tuple[str, list[Tarjeta]]] = {
     "actividad": ("Actividad económica", [
         Tarjeta("igae", "IGAE: variación anual (serie original)", "eco.actividad.coyuntura.igae_var_anual",
                 "eco.actividad.coyuntura.igae", "%", derivar="var12",
-                corto="Actividad económica, IGAE (cambio anual)",
+                corto="Actividad económica, IGAE (cambio anual)", en_cambios="",
                 nota="Aproximación mensual al PIB. La serie original compara meses con distinto número de "
                      "días hábiles."),
         Tarjeta("igae_sa", "IGAE desestacionalizado", "eco.actividad.coyuntura.igae_sa",
                 "eco.actividad.coyuntura.igae_sa", "índice 2018 = 100", cambio_en="%",
+                en_cambios="Actividad económica, IGAE",
                 nota="INEGI reestima la serie desestacionalizada cada mes: los meses recientes cambian. "
                      "Es un índice con tendencia: no se muestra percentil histórico.", percentil=False),
     ]),
@@ -459,13 +462,43 @@ def _mapa(paths: Paths, catalog: Catalog, mapa: dict[str, list]) -> str:
     return spec.chart_id
 
 
-def build(paths: Paths, catalog: Catalog) -> list[str]:
-    obs = load_current(paths)
-    lock = read_lock(paths)
-
+def _lector(obs: pl.DataFrame, catalog: Catalog) -> Callable[[str], pl.DataFrame]:
     def leer(ind_id: str) -> pl.DataFrame:
         return indicator_values(obs, catalog, ind_id).select("geo_id", "period", "period_start", "value")
 
+    return leer
+
+
+def _rupturas(obs: pl.DataFrame, sid: str) -> list[str]:
+    return sorted(obs.filter((pl.col("series_id") == sid) & (pl.col("obs_status") == "B"))
+                  ["period"].unique().to_list())
+
+
+def series_cambios(obs: pl.DataFrame, catalog: Catalog, lock: dict) -> list[d2_cambios.SerieCambio]:
+    """Las tarjetas mensuales, con el mismo valor y el mismo tipo de cambio que muestran."""
+    leer, series = _lector(obs, catalog), []
+    for titulo, tarjetas in SECCIONES.values():
+        for t in tarjetas:
+            etiqueta = t.corto if t.en_cambios is None else t.en_cambios
+            sids = [catalog.indicators[i].series[0] for i in (t.base, *t.insumos)]
+            if not etiqueta or any(x.split(":", 1)[0] not in lock for x in sids):
+                continue
+            valores, _, unidad, pasos = _derivar(t, leer)
+            ultimo = valores["period"].max()
+            series.append(d2_cambios.SerieCambio(
+                id=t.id, etiqueta=etiqueta, seccion=titulo,
+                unidad=unidad if t.cambio_en == "abs" else t.cambio_en,
+                decimales=1 if t.cambio_en == "%" else t.decimales, periodo_texto=_mes(ultimo),
+                indicador=t.indicador, valores=valores,
+                ruptura=next((r for r in _rupturas(obs, sids[0]) if r <= ultimo), None),
+                indicadores=[t.indicador, t.base, *t.insumos], series=sids, pasos=pasos))
+    return series
+
+
+def build(paths: Paths, catalog: Catalog) -> list[str]:
+    obs = load_current(paths)
+    lock = read_lock(paths)
+    leer = _lector(obs, catalog)
     built = []
     mapa: dict[str, list] = {"filas": [], "celdas": [], "pasos": [], "indicadores": [], "series": []}
     for seccion, (titulo, tarjetas) in SECCIONES.items():
@@ -477,8 +510,7 @@ def build(paths: Paths, catalog: Catalog) -> list[str]:
             sid = sids[0]
             valores, mensual, unidad, pasos = _derivar(t, leer)
             transformaciones += pasos
-            rupturas = sorted(obs.filter((pl.col("series_id") == sid) & (pl.col("obs_status") == "B"))
-                              ["period"].unique().to_list())
+            rupturas = _rupturas(obs, sid)
             ctx = _contexto(valores, t.cambio_en, rupturas, t.percentil, t.trimestral)
             en_curso = not obs.filter((pl.col("series_id") == sid) & (pl.col("obs_status") == "P")
                                       & (pl.col("period") == ctx["periodo"])).is_empty()
@@ -533,6 +565,7 @@ def build(paths: Paths, catalog: Catalog) -> list[str]:
         built.append(spec.chart_id)
     if mapa["filas"]:
         built.append(_mapa(paths, catalog, mapa))
+    built += d2_cambios.build(paths, catalog, series_cambios(obs, catalog, lock), VENTANA)
     for seccion in (d2_percepcion, d2_politica, d2_demografia):
         built += seccion.build(paths, catalog, obs)
     return built

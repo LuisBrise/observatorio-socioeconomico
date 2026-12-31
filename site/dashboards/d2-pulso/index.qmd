@@ -22,6 +22,8 @@ tokens = themeTokens(Generators)
 // OJS exige rutas literales en FileAttachment: una celda por archivo.
 mapa = FileAttachment("../../data/d2/mapa/data.json").json().catch(() => null)
 mapaProv = FileAttachment("../../data/d2/mapa/provenance.json").json().catch(() => null)
+cam = FileAttachment("../../data/d2/cambios/data.json").json().catch(() => null)
+camProv = FileAttachment("../../data/d2/cambios/provenance.json").json().catch(() => null)
 pre = FileAttachment("../../data/d2/precios/data.json").json().catch(() => null)
 preProv = FileAttachment("../../data/d2/precios/provenance.json").json().catch(() => null)
 act = FileAttachment("../../data/d2/actividad/data.json").json().catch(() => null)
@@ -75,6 +77,40 @@ mapa === null ? html`<p class="obs-sub">Datos pendientes de publicación.</p>` :
   ${charts.advertencias(mapaProv)}
 </div>`
 ```
+
+## ¿Qué cambió de forma inusual?
+
+[ANÁLISIS]{.obs-tag} El mapa dice si un indicador está **alto o bajo**. Esta lista dice si se **movió** más de lo que
+suele moverse: compara su cambio en los últimos 12 meses con los cambios de su propia historia. **Inusual no quiere decir
+malo ni bueno.**
+
+```{ojs}
+//| echo: false
+cam === null ? html`` : charts.fraseCambios(cam)
+```
+
+```{ojs}
+//| echo: false
+cam === null ? html`<p class="obs-sub">Datos pendientes de publicación.</p>` : html`<div class="obs-chart">
+  ${charts.listaCambios(cam, { tokens, width })}
+  ${charts.procedencia(camProv, { csv: [["cambios (CSV)", "../../data/d2/cambios/filas.csv"]] })}
+  ${charts.advertencias(camProv)}
+</div>`
+```
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## ¿Cómo se decide qué destaca?
+
+1. Se mide cuánto se aleja el último cambio de lo habitual en ese indicador, según su historia anterior.
+2. Se simulan 10 000 historias que se mueven igual que ese indicador y se cuenta en cuántas el último cambio se aleja
+   tanto o más. Si son muy pocas, el cambio es difícil de atribuir al azar.
+3. Al mirar muchos indicadores, alguno parecerá raro por pura suerte. Por eso se exige más cuantos más se miran
+   (corrección de Benjamini–Hochberg): de lo que se señale, se espera que como mucho una décima parte sea falsa alarma.
+
+La regla se probó con series simuladas donde no pasa nada y con los datos de México desde 2015. El
+[informe](https://github.com/LuisBrise/observatorio-socioeconomico/blob/HEAD/analyses/resultados/2026-12-31_cambios_inusuales.md)
+explica las pruebas y las versiones descartadas.
+:::
 
 ## Precios y política monetaria
 
